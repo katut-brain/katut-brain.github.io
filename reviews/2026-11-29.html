@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-11-29 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2026-11-29 の振り返り</h1>
+  <div class="meta">Blenderによる「AIではない」フォトリアルCG空間のReel 3件</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>この日の3件はすべて Blender で作られたフォトリアルな空間・映像で、通奏低音は「本物らしさを、誰が・どうやって保証するのか」という問いだった。walt. は「NO AI. Just Blender」「100% CGI・0% 生成AI」とわざわざ宣言し、Gourav Mohanty は「Blenderでリアリズムは到達できるか」と問い、Veyd Segments は実在の家具を Blender の部屋に置いて現物とCGの境界をあえて混ぜる。写実がAIでも手作業でも出せる時代に、価値の根拠が「見た目」から「作り方の申告」へ移りつつあることが見える。</p>
+    <p>ドメインとしては建築・インテリア×3DCG×プロダクトデザインの交差点で、「作りたい」軸（自分の空間表現をBlenderで詰める）が活性化した日。Veyd Segments は 11/24 にも保存されており、3D/CG空間への関心は今週 11/23・24・28・29 の4日に現れている。</p>
+    <ul class="pts">
+      <li><b>「生成AI 0%」の申告</b>：手作業のCGであることが付加価値として宣言されるようになり、制作過程を示すこと自体が作品の一部になるという含意がある</li>
+      <li><b>現物×CG空間のハイブリッド</b>：Veyd Segments は実在家具をCGの部屋に置くことで、撮影セット不要の空間提案を成立させる。建築学生にとってはポートフォリオの見せ方への問いを立てる</li>
+      <li><b>写実の判定を観客に委ねる</b>：「本物に見える？」という呼びかけは、リアルさがもはや技術目標ではなく、観る側との駆け引きになっていることを示す</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>自分の空間作品で「AIを使っていない」ことを示すなら、完成画像ではなく制作過程のどの部分を見せれば説得力が出るか？</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">Blenderでの写実インテリア</div>
+    <ul class="ilist">
+      <li><a href="https://www.blenderguru.com/posts/interior-architecture" target="_blank" rel="noopener"><b>How to Make Interiors（Blender Guru）</b></a> <span>→ 図面が無くてもデザインコンセプトから組み立て、照明・リアルな素材・窓外の木までを2部構成で扱うインテリア講座。大理石床やタイルのテクスチャ、PBRノードグループも配布されており、Veyd Segments 的な部屋を自作する最短の入口になる。</span></li>
+    </ul>
+    <div class="ntag">「AIで作っていない」の示し方</div>
+    <ul class="ilist">
+      <li><a href="https://www.itsnicethat.com/articles/ori-peer-this-film-was-not-made-with-ai-animation-illustration-project-310326" target="_blank" rel="noopener"><b>Humans only! This website invites artists to animate anti-AI disclaimers for everyone to use（It's Nice That）</b></a> <span>→ 3Dアニメーターの Ori Peer は、映画祭で自作の3D映画を生成AI製と疑われ、制作過程の録画で潔白を証明した。それを機に「AIなし」の表示をアーティストが作って共有する企画を始めた。完成品ではなく制作過程が証拠になるという点は、walt. の「NO AI」宣言を裏付ける具体策になる。</span></li>
+    </ul>
+  </section>
+
+  <h2>🏠 3DCG・空間（3件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DffYqU9oajA/?lqvp=dmR3YXZtajUza2d1" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-2.cdninstagram.com/v/t51.71878-15/890188856_2204452860494585_2358333288242140939_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=vYxhO8z17nQQ7kNvwFYrl_I&amp;_nc_oc=AdpHR2jP5IsBnTz-DQxJDj3IoMyHNqxhv50eUFJr8D8ozoeRMrjdYVzd67OljV-dLzw&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-2.cdninstagram.com&amp;_nc_gid=OXhH6GGKQQnprl7KtUV47Q&amp;_nc_ss=7b70f&amp;_nc_ct=RQosPBUKFQgAAAA&amp;oh=00_AQULhcrnMsTOhu9D3BuRTEkfkk51-Zbukh2606pEQkgHsQ&amp;oe=6B11808F" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">Veyd Segments：実在の家具を、Blenderの部屋「DHOMA」に置く</div><div class="vdesc">Gemini Stool・Gemini Bench・Tetra Side Table・Fragment Wall Cabinet は実在の家具プロダクトで、それを囲む部屋だけが Blender で組んだシリーズ「DHOMA」。現物とCGの空間を混ぜてブランドの世界観を見せる手法で、コメントで制作チュートリアル3本を配布している。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 11/29 14:13</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DffYqU9oajA/?lqvp=dmR3YXZtajUza2d1" data-title="Veyd Segments：実在の家具を、Blenderの部屋「DHOMA」に置く" data-rid="1947170762">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DgD56yduc5h/?avpt=MTBpOGMzNDk4aDJjZw==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-2.cdninstagram.com/v/t51.82787-15/919208450_18112451042575319_3243549654009642876_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=bn5lQESEEF4Q7kNvwEem7tV&amp;_nc_oc=AdqGFRWpgiLhQrH-5syhBP3V_VqskvQGSzWXfn8ayIlM0CItPqIG0BO-1GU_6u0-XKg&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-2.cdninstagram.com&amp;_nc_gid=d2cKFru5fea6NI3Hvmks_A&amp;_nc_ss=7b70f&amp;_nc_ct=RQosPBUKFQwAAAA&amp;oh=00_AQVcAgxJq5zvZ_5U8couWvo9CB9AmfJhPDvOA1ov6KqL_g&amp;oe=6B11AB74" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">walt.：「NO AI. Just Blender」――実写に見える完全3D環境</div><div class="vdesc">実写映像ではなく Blender で作り込んだ完全な3D環境だと明言し、「100% CGI・生成AI 0%」を掲げる。狙いはCGと現実の境界をぼかすことで、「本物に見える？」と観る側に判定を委ねる構図。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 11/29 15:56</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgD56yduc5h/?avpt=MTBpOGMzNDk4aDJjZw==" data-title="walt.：「NO AI. Just Blender」――実写に見える完全3D環境" data-rid="1947262686">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DfUC6jAMtex/?knvt=MTVpMmJkbDNkd2kxdw==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-2.cdninstagram.com/v/t51.71878-15/886551211_3029720350719171_8086527438741302786_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=tvQKJdFPd4QQ7kNvwENbb3Q&amp;_nc_oc=AdplqIyBItf-0EW2Ho1pUFQyTmaU-uyr9U2MmlfnBkclD2Cd6ZwJZo8BQuL1KrjI3r8&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-2.cdninstagram.com&amp;_nc_gid=0Xlryln1558yYYZdUMpL7A&amp;_nc_ss=7b70f&amp;_nc_ct=RQosPBUKFQQAAAA&amp;oh=00_AQUli4TJE3mU6Tu6BMwz-y_esAHPoeS1daEUFmLxiFL11w&amp;oe=6B121243" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">Gourav Mohanty：Blenderでリアリズムは到達できるか</div><div class="vdesc">「Can Blender achieve realism」という問いだけを添えたフォトリアル検証のReel。キャプションは問いとハッシュタグのみで、具体的な設定や手法は書かれていない。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 11/29 22:06</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DfUC6jAMtex/?knvt=MTVpMmJkbDNkd2kxdw==" data-title="Gourav Mohanty：Blenderでリアリズムは到達できるか" data-rid="1947625132">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain
+<p class="notegen-warn">⚠️ Instagram Reel の動画取得が全滅（5件中0件成功・内訳: exception:ClientError:404 5件）。中継サービスの死亡を疑うこと</p>
+<!-- run-timing schema=v2 status=complete target=2026-11-29 run_id=adc88b4e saves=3 step1_s=13 step2_s=15 step2_5_s=34 step3_s=5 step4_s=59 step4_5_s=58 step5_s=4 step7_s=1 total_s=189 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>
