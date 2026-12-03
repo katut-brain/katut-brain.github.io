@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-03 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2026-12-03 の振り返り</h1>
+  <div class="meta">図面・都市データから建物を「立ち上げ直す」日 — 6件（建築・3D 3／AIツール 2／映像 1）</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>この日の通奏低音は「既にあるデータから、現実の建物をもう一度立ち上げる」こと。SeaGate氏は官庁営繕の2D図面43枚をGeminiに読ませて2,893部材のIFC色分けビューアに組み直し、Yuuki Honda氏はPLATEAUと航空写真から母校の周辺をBlenderで再構成した。どちらも「生成AIに絵を描かせる」のではなく、「根拠のある3Dモデルの中をカメラや情報が動く」ことに価値を置いている点が共通する。グラン・パレを“空っぽ”で撮った写真も、器としての建築だけを抜き出す行為として同じ線上にある。</p>
+    <p>ドメインの接続でいえば、建築（BIM・都市モデル）×AIエージェントが中心で、Claude CodeをiPhoneから触るためのSill＋Tailscaleは、その制作環境をどこでも回すための足回りにあたる。今日活性化したのは「知る/紹介」より明確に「作りたい」軸。図面→3Dの関心は 11/26（図面管理ツール）・11/30（3D CAD上のAI設計レビュー）・12/02（2D図面→3D CADサービス）に続き、この関心は今週4日続いている。翌日未明（12/4）の保存2件を含む。</p>
+    <ul class="pts">
+      <li><b>根拠図面付きBIMビューア</b>：部材ごとに「どの図面に書いてあるか」まで辿れるなら、モデルの正しさを人が検証できる——AI生成モデルの信頼性は形の精度より出典の追跡可能性で担保される、という含意がある。</li>
+      <li><b>PLATEAU×Blender</b>：公開都市データ＋航空写真で、個人の思い出の場所を形の崩れない映像にできる。建築学生にとって敷地模型やプレゼン動画の前段がほぼ無償で手に入る、という含意がある。</li>
+      <li><b>空のグラン・パレ</b>：用途が抜けたときに光と構造だけが残る——建築の「器」の価値をどう見せるかへの問いを立てる。</li>
+      <li><b>Sill＋Tailscale</b>：重いBlender/Claude Code作業をMacに置いたまま外から回せる。制作の場所の制約が外れる。</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>図面43枚から起こした2,893部材のうち、図面に根拠のない「AIの推測で埋めた部材」をどう見分けて表示すれば、それをBIMと呼べるだけの信頼が成り立つのか？</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">2D図面→3D／BIMの自動生成</div>
+    <ul class="ilist">
+      <li><a href="https://research.tuni.fi/cme-en/livecol/make-a-bim-turns-2d-drawings-into-3d-models-with-the-help-of-ai/" target="_blank" rel="noopener"><b>Make a BIM turns 2D drawings into 3D models with the help of AI</b></a> <span>→ PDF図面からIFCモデルを生成するクラウドAIでも「壁が抜けて窓だけ残る」ような誤りが起き、再生成や修正依頼が前提。外壁/内壁の判別精度や図面の個人情報除去も課題で、SeaGate氏が「根拠別の色分け」を入れた理由がまさにここにある。</span></li>
+    </ul>
+    <div class="ntag">PLATEAU（3D都市モデル）の現在地</div>
+    <ul class="ilist">
+      <li><a href="https://www.mlit.go.jp/plateau/journal/j0108/" target="_blank" rel="noopener"><b>第4回 PLATEAU自治体交流会 in 大阪・堺（イベントレポート）</b></a> <span>→ 自治体側の活用は盛土規制・防災・景観審査・都市計画など行政実務が中心。母校をBlenderで映像化するような個人の表現利用は、公式事例の外側で広がっている。</span></li>
+    </ul>
+  </section>
+
+  <h2>🏗️ 建築・3D（3件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/sigmode21/status/2127970605991702832" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/media/HYgR_KIbsAAkNX_?format=jpg&amp;name=medium" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">2D図面→3D→Webビューア、根拠図面付きの「BIMっぽい」庁舎モデル</div><div class="vdesc">Gemini Neonで官庁営繕BIMサンプル（庁舎棟）の43枚の図面からBlenderで3D化し、GLB→Webビューアに書き出してGoogleサイトで公開。添付画像では2,893部材を「敷地・外構」から「駐輪場・植栽」まで8段階の施工ステップで積み上げ、IfcColumn 126・IfcBeam 252などIFCクラス別に表示切替できる。窓AW3をクリックすると材料（アルミ形材＋Low-E複層ガラス）・寸法・根拠図面（A-401/402建具表、A-110/111立面図）まで出る。「必要な情報がオンデマンドで見えればBIMと言っていいのでは」という問題提起。</div><div class="vsaved">保存 12/3 15:58</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/sigmode21/status/2127970605991702832" data-title="2D図面→3D→Webビューア、根拠図面付きの「BIMっぽい」庁舎モデル" data-rid="1953754981">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.threads.com/share/BARTau1kFZ" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra5-1.cdninstagram.com/v/t51.71878-15/941234393_1157181373737468_8139758389357072159_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=pNWI3kxMX9QQ7kNvwHakDtF&amp;_nc_oc=Ado-fIh5-T_y_z_4j7q9PDtbJEzsIHBNCpdO2goPPX-2swykia35K46vbRxrBUJ5lfs&amp;_nc_zt=23&amp;_nc_ht=scontent-fra5-1.cdninstagram.com&amp;_nc_gid=2Dyga3aOQJ5jidBmWlmy_A&amp;_nc_ss=7c30f&amp;_nc_ct=RQosPBUKFQoAAAA&amp;oh=00_AQWcSS9FyGWjoz6dEkYxXU5ijule7Isn5YqhwS2sRVlYWQ&amp;oe=6B16A885" onerror="this.remove()"><span class="ph">Threads</span></div>
+        <div class="vbody"><div class="vtitle">PLATEAU＋航空写真で母校周辺をBlender再現、空撮風30秒動画に</div><div class="vdesc">国交省の3D都市モデルPLATEAUと航空写真から、三木市立吉川中学校の周辺（正門〜体育館）を写真と突き合わせてBlenderで3D化。制作はMuseに指示して作らせたもので、カメラが実際に3Dモデル内を飛んで描画するため、生成動画と違って建物の形が崩れない点を強調している。※画像の内容は未取得 ※音声の内容は未取得</div><div class="vsaved">保存 12/3 12:11</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.threads.com/share/BARTau1kFZ" data-title="PLATEAU＋航空写真で母校周辺をBlender再現、空撮風30秒動画に" data-rid="1953633436">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/p/DfospyxjbKD/?img_index=6&amp;gwpx=MXMzeGVza2s1c3Jh" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-2.cdninstagram.com/v/t51.82787-15/902592124_18643622179011168_769645136058071580_n.jpg?stp=c480.0.1440.1440a_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=107&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=KoXhroCh2hAQ7kNvwEF0gvP&amp;_nc_oc=AdquCL9HJULhqTztMIbfqDC6l_zO8V2EWDhtMtzWw5n9Pv8WKUxdMDiOB19IKgfGuIc&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-2.cdninstagram.com&amp;_nc_gid=1Oypr7TZnpgrzPR0yFdkHg&amp;_nc_ss=7b70f&amp;_nc_ct=RQosPBUKFQIAAAA&amp;oh=00_AQUryDPRV-bQRbcuo3AsfhAy2eHr2vCh6WP9c_hid7D0Wg&amp;oe=6B169B2A" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">空のグラン・パレ、ガラス屋根の下に光だけが残る（Charly Broyez）</div><div class="vdesc">パリのグラン・パレの身廊を、展示会と展示会の「あいだ」の空っぽの状態で撮った建築写真（2025年、Chatillon Architectes の依頼）。見本市が来ては去り、壁が建っては消えても光だけが残る——Paris Photo 開催に合わせ「パリ最大のカメラ・ルシダ」と呼ぶ。保存時のメモは「綺麗な建築パース」だが、中身はCGではなく写真。</div><div class="vsaved">保存 12/3 12:35</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/p/DfospyxjbKD/?img_index=6&amp;gwpx=MXMzeGVza2s1c3Jh" data-title="空のグラン・パレ、ガラス屋根の下に光だけが残る（Charly Broyez）" data-rid="1953643571">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <h2>🤖 AIツール・学び（2件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/shupeiman/status/2128137103938904444?a=zwAjRA9y92pg0gFtBVc&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fshupeiman%2Fstatus%2F2128137103938904444%3Fa%3DzwAjRA9y92pg0gFtBVc%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Claude Code×Mac：無料OSS「Sill」＋Tailscaleで iPhone から遠隔操作</div><div class="vdesc">オープンソースのリモートデスクトップ「Sill」にフルスクリーンと、Mac画面をiPhoneに出し続けるPinP機能が追加（引用元 @applechinfo）。Tailscaleと組めばMacBookを置いたまま外からClaude Codeのセッションを触れる、という1,200いいねの推し投稿。</div><div class="vsaved">保存 12/3 10:54</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/shupeiman/status/2128137103938904444?a=zwAjRA9y92pg0gFtBVc&amp;s=12" data-title="Claude Code×Mac：無料OSS「Sill」＋Tailscaleで iPhone から遠隔操作" data-rid="1953583147">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DgZ0nsJhdCC/?lqvp=Y2U0Zmg2aGdrMzBv" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-ams2-1.cdninstagram.com/v/t51.82787-15/935750034_18121623781879608_7646640946445763144_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=108&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=nmw7k81y2GcQ7kNvwHB2Wpg&amp;_nc_oc=AdpTg9dOT9ZiDzFsQ4yC8fyhVDJJM0gcPHg2jjWqJhdxSUCqsl8ZRbwPdBBKli208P8&amp;_nc_zt=23&amp;_nc_ht=scontent-ams2-1.cdninstagram.com&amp;_nc_gid=IuqJYLmd7EbV1ZYCqF1rLA&amp;_nc_ss=7bb02&amp;_nc_ct=RQosPBUKFQQAAAA&amp;oh=00_AQWGalsOOv2pVqdSGhfE_PA66_3OHbx1A_vNWnyZo6EXGg&amp;oe=6B177876" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">Kazu｜ゼロからのAI教科書 のリール</div><div class="vdesc">AI入門系アカウントのリール。今回は投稿ページ自体を取得できず（ログイン壁の可能性）、中身は保存時のタイトルしか分からない。※動画の内容は未取得</div><div class="vsaved">保存 12/4 02:10</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgZ0nsJhdCC/?lqvp=Y2U0Zmg2aGdrMzBv" data-title="Kazu｜ゼロからのAI教科書 のリール" data-rid="1954408207">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <h2>🎬 映像（1件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DgUAZc1uNz_/?avpt=b2Zsc2g3ZjRtY3J5" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra5-1.cdninstagram.com/v/t15.5256-10/936700345_1136810502587047_8061090380364192955_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=xGF1xw_WfyoQ7kNvwGVuCfW&amp;_nc_oc=Adr-MA0ZsOr-NIF1t5rUauRv_70H65c-2I85VJtsQx4eJYlMeJoXZ3w1G4LVwA5N_L0&amp;_nc_zt=23&amp;_nc_ht=scontent-fra5-1.cdninstagram.com&amp;_nc_gid=RpXUmL9PQIehrHpTfAfeMg&amp;_nc_ss=7bb02&amp;_nc_ct=RQosPBUKFQoAAAA&amp;oh=00_AQULY1a0h2bxI2EQucJOTFIB4sQAZfHgMYPh3UYaQ4xELA&amp;oe=6B178049" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">「3D」とコメントで…映像クリエイター Rossotti のリール</div><div class="vdesc">キャプションは「Comment “3D” 🤯」と #lupacreators のみで、コメントするとノウハウを送るタイプの投稿（2,309いいね・572コメント）。今回は動画の内容を取得できなかったため、何の3D表現かはまだ分からない。※動画の内容は未取得</div><div class="vsaved">保存 12/4 02:20</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgUAZc1uNz_/?avpt=b2Zsc2g3ZjRtY3J5" data-title="「3D」とコメントで…映像クリエイター Rossotti のリール" data-rid="1954412927">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain
+<p class="notegen-warn">⚠️ Instagram Reel の動画取得が全滅（1件中0件成功・内訳: exception:ClientError:404 1件）。中継サービスの死亡を疑うこと</p>
+<!-- run-timing schema=v2 status=complete target=2026-12-03 run_id=b303b253 saves=6 step1_s=14 step2_s=15 step2_5_s=389 step3_s=8 step4_s=200 step4_5_s=55 step5_s=4 step7_s=1 total_s=686 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>
