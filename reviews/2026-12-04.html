@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-04 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2026-12-04 の振り返り</h1>
+  <div class="meta">AIエージェントが建築・3D制作のアプリ群を横断して動かす、という像が主役の8件</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>この日の保存を貫いていたのは「設計・制作のパイプラインを、人ではなくエージェントが端から端まで回せるか」という問いだった。Hermes Agent が要件整理から Rhino・SAP2000・Blender・ComfyUI までをローカルで通すデモ、スマホ動画から研究室を丸ごと Blender に組み直すエージェント、Revit＋UE5＋AI、そして Gemini 契約で Colab の GPU をエージェントに使わせる話は、いずれも「ツールをどう使うか」から「ツール同士をつなぐ指揮をどう任せるか」へ関心が移っていることを示している。</p>
+    <p>一方で、LiDAR で山を描く作家の制作近況や、Photoshop で水面を描くイソメトリック・イラストの Tip は、同じ3D／レンダリング技術を作家の手の側から扱っている。AI×建築の「作りたい」軸が強く活性化した日で、検証用のセキュリティスキルや three-vrm の頼み方も、その作る側の道具立てとして並ぶ。2D図面→3D、PLATEAU×Blender など、AIで3D・建築モデルを起こす関心は今週5日続いている。翌日未明（12/5）の保存1件を含む。</p>
+    <ul class="pts">
+      <li><b>エージェントが複数アプリを横断</b>：Rhino→構造解析→Blender という建築の工程そのものがエージェントの手順書になりつつあり、設計者の役割は「操作」から「承認と演出」へ寄るという含意がある。</li>
+      <li><b>計算資源もエージェントが選ぶ</b>：Colab の GPU を CLI で渡しておけば、重いレンダリングを回す判断までエージェントに任せられる。ローカルかクラウドかは設計判断の一部になる。</li>
+      <li><b>作家の手と3D技術</b>：LiDAR を表現素材にする作家は、レンダリング待ちの時間をポートフォリオ設計に充てている。技術が表現の主題そのものになる例として、curator 視点で紹介する価値がある。</li>
+      <li><b>AIが書いたものは別のAIが疑う</b>：Cloudflare の穴探しスキルの「見つけた側とは別のAIが確かめる」構造は、建築エージェントの成果物レビューにも通じる問いを立てる。</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>Hermes のデモのように要件→モデル→構造→ビジュアルをエージェントが一気通貫で回すとき、設計者が必ず手元に残すべき「承認ポイント」は工程のどこか？</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">建築設計を横断するAIエージェント</div>
+    <ul class="ilist">
+      <li><a href="https://dev.to/jenueldev/nvidia-put-hermes-and-claude-on-an-rtx-spark-pc-then-the-agent-designed-a-house-3k5o" target="_blank" rel="noopener"><b>NVIDIA Put Hermes and Claude on an RTX Spark PC. Then the Agent Designed a House</b></a> <span>→ NVIDIAの別デモでは、エージェントがRhinoで敷地・セットバック・ボリュームを起こし、Blenderでレンダリング、FLUXで写真化まで進めたが、Hermesの枠組み自体はローカルでも推論はクラウドのClaudeに頼っており完全オフラインではなかった。筆者は実務で任せる前提として、ツール呼び出しの可視化・破壊的操作の事前確認・やり直しと再現性を挙げており、「承認ポイント」の問いに直結する。</span></li>
+    </ul>
+  </section>
+
+  <h2>🏗️ AI×建築・3D制作（4件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/shion_takk/status/2128513421369118962?a=4TE4YGwwAmZQmAeCJRM&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fshion_takk%2Fstatus%2F2128513421369118962%3Fa%3D4TE4YGwwAmZQmAeCJRM%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Hermes Agentが完全ローカルで建築提案をまとめるデモ</div><div class="vdesc">引用元 @NVIDIARTXSpark によれば、Nous Research の Hermes Agent が DGX Station 上で要件整理（Excel）→Rhino・FreeCADでモデリング→SAP2000で構造シミュレーション→Blender・ComfyUIでビジュアルまで1台のローカル環境で通す。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/4 18:47</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/shion_takk/status/2128513421369118962?a=4TE4YGwwAmZQmAeCJRM&amp;s=12" data-title="Hermes Agentが完全ローカルで建築提案をまとめるデモ" data-rid="1955148911">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/copyrebeldia/status/2128578145800565151?a=8thyuynidHludqoD0c8&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://jf.x.com/images/media-preview/2128578145800565151" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">スマホ10分の撮影から、AIエージェントが研究室をBlenderで丸ごと再構築</div><div class="vdesc">右側は3Dスキャンではなく、AIエージェントが組んだBlenderモデル。スマホで10分撮った研究室を、配線や椅子まで含めて1日で再構築したとし、リポジトリはGitHubで無料公開。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/4 19:02</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/copyrebeldia/status/2128578145800565151?a=8thyuynidHludqoD0c8&amp;s=12" data-title="スマホ10分の撮影から、AIエージェントが研究室をBlenderで丸ごと再構築" data-rid="1955156365">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.threads.com/share/BAW_kApFvs" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-ams2-1.cdninstagram.com/v/t51.82787-15/940769354_17997744480103771_5556704729925010619_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA0NDE2NzcyMjY2Nzg2MTQ2MQ%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMjQwMC5zZHIucmVndWxhcl9waG90by5DMy5CMSJ9&amp;_nc_ohc=IvJjyL0dmhwQ7kNvwFCBGby&amp;_nc_oc=AdpJgiCzukYkTjLRFJJ7g97c8XWbFRI_7CpRWtKUWOoc83dfJM0QlXUW7sDQYHpQ_6Y&amp;_nc_zt=23&amp;_nc_ht=scontent-ams2-1.cdninstagram.com&amp;_nc_gid=lSvqeAVfyOBDNlf6wWXVww&amp;_nc_ss=7c30f&amp;_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&amp;oh=00_AQWGbQ5L6_-0-eWxfcRVykidAUDytoKrxLP5v3gRei94Ug&amp;oe=6B17D5D7" onerror="this.remove()"><span class="ph">Threads</span></div>
+        <div class="vbody"><div class="vtitle">Revit + UE5 + AI の組み合わせ</div><div class="vdesc">Roman Safronov の投稿で、本文は「Revit + UE5 + Ai — Will this blow up?」の一行のみ。BIMモデルをUE5に持ち込みAIで仕上げる流れを示唆するが、画像・動画の中身はThreadsの仕様上取れない。※画像の内容は未取得 ※音声の内容は未取得</div><div class="vsaved">保存 12/4 09:27</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.threads.com/share/BAW_kApFvs" data-title="Revit + UE5 + AI の組み合わせ" data-rid="1954763004">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/supertask_jp/status/2128430879823601837?a=va9D072CPrpBKFN5s2c&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fsupertask_jp%2Fstatus%2F2128430879823601837%3Fa%3Dva9D072CPrpBKFN5s2c%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Gemini契約でColabのGPUが借りられる</div><div class="vdesc">引用元 @shion_takk の指摘：Gemini を契約していれば Google Colab でGPUを借りられ、Blenderの長時間レンダリングや環境シミュレーションに回せる。CLI経由なので一度設定すればエージェントが自分の判断で使う、という点が実務的な核心。</div><div class="vsaved">保存 12/4 09:10</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/supertask_jp/status/2128430879823601837?a=va9D072CPrpBKFN5s2c&amp;s=12" data-title="Gemini契約でColabのGPUが借りられる" data-rid="1954752551">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <h2>🎨 アート・ビジュアル表現（2件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DgfwRhnhaFD/?cnvx=MWZwcnR2aGwxM3U0aQ==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-2.cdninstagram.com/v/t51.82787-15/937223819_17970676809240369_6843189714857068255_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=105&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=m9rowue1jbIQ7kNvwF9yQA_&amp;_nc_oc=AdoNA6uDUaGKhWcBhwNBAAzYPAynN5biRyVPOk0BIA1UjBHXuqn2sUrq3kjkRJo9sfM&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-2.cdninstagram.com&amp;_nc_gid=LnFkiHy_K532qQRkKyZDcg&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVDAAAAA&amp;oh=00_AQWOnwLSytmGGWvIrUnFLDug5b5I-wOSX767hZRH3T2cgQ&amp;oe=6B18557F" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">Photoshopで水面を描くイラストのTip（Isométrika）</div><div class="vdesc">建築ビジュアライゼーション向けイソメトリック・イラストのスタジオが、Photoshopで水域（水面）を作る手順を紹介するReel。キャプションはタイトルとハッシュタグのみで、手順の詳細は今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/4 18:43</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgfwRhnhaFD/?cnvx=MWZwcnR2aGwxM3U0aQ==" data-title="Photoshopで水面を描くイラストのTip（Isométrika）" data-rid="1955144908">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DgAzlNJuBii/?evlk=MTk1dmE0aDdoYjBqZg==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t51.71878-15/916180247_1385980556756798_2716931308462248991_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=110&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=mKTnySKPFTAQ7kNvwEUUzV9&amp;_nc_oc=AdrLPsTcCMOPKOpuH0lN11evjFWLFF2ZbFVkTB-FArScfucV4-uxPXc6sZSrEL4L7Z4&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-1.cdninstagram.com&amp;_nc_gid=93Rob8uvqG7bI-3U-v3jrg&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVDgAAAA&amp;oh=00_AQXDZL6Fsosr9jrkOCBW1FijzyPx_83Pyk4QZln3aPScwg&amp;oe=6B186597" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">LiDARで描く山とキャビン──作家Tiphaineの制作近況</div><div class="vdesc">LiDARシリーズ「Ce que je cache」の新作（赤い尖峰ダイボナ）をレンダリング中で、GPUが塞がる間にA3プリント約20点＋スケノグラフィを見せるタブレットのポートフォリオを準備。Wikigoでピサロへの愛着とゴッホがキャビン連作の原点だったことに気づいたとも綴る。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/4 18:49</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgAzlNJuBii/?evlk=MTk1dmE0aDdoYjBqZg==" data-title="LiDARで描く山とキャビン──作家Tiphaineの制作近況" data-rid="1955149490">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <h2>🛠️ AI開発ツール（2件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DgfFa6OTlgj/?evlk=NjVibnp0ZXd6cm1p" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra5-1.cdninstagram.com/v/t51.82787-15/939222004_18137158795781838_6972214551897824792_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=Gnup94NXoxEQ7kNvwH7d0LT&amp;_nc_oc=AdqLZ1OYPAcPTZ0GKVhhTz-9HYnilm4lG9gXy_vtDra-hS8SFPIomiLEumW6SjvdOdc&amp;_nc_zt=23&amp;_nc_ht=scontent-fra5-1.cdninstagram.com&amp;_nc_gid=M_73s6e97G9eSOJnNefa_A&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVDgAAAA&amp;oh=00_AQWYsBHm_HL4dxQPu0rckMYhepO4tqW6eylJLSIBE6hhtw&amp;oe=6B187534" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">three-vrmでVRMモデルを動かす頼み方</div><div class="vdesc">頼み方は「three-vrmを使って、VRMモデルが手を振るアニメーションを作って」程度で十分。three.js・pixiv/three-vrm・Zdog の3つを素材として挙げている。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/4 19:07</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgfFa6OTlgj/?evlk=NjVibnp0ZXd6cm1p" data-title="three-vrmでVRMモデルを動かす頼み方" data-rid="1955158214">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DghVk87Tg6S/?gwpx=dnh3aDFvenBmOHll" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t51.82787-15/941691009_2615817102219179_5881858937838908546_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=107&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=7fdKDP_LpH8Q7kNvwFeXTFu&amp;_nc_oc=AdrkBCIj3N5bflugn4k-aIdaFDVch06Odg-jVuvX9mhOa4QNx9oT4JNe-wiUJnj_aeA&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-1.cdninstagram.com&amp;_nc_gid=stP_b3zJmcGymxfRd4SS0Q&amp;_nc_ss=7bb02&amp;_nc_ct=FQQ1Ciw8FQoVDAAAAA&amp;oh=00_AQVGBqTSMlaPvB0km3Rpo4SM7UEoSipDhSiZRYmE8YvbdA&amp;oe=6B1899F9" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">Cloudflare公開のアプリ穴探しスキル</div><div class="vdesc">AIは自分の書いたコードの検証が苦手、という前提から、①アプリ全体の入力箇所を洗い出す地図づくり→②各入力に探し役を送る→③見つけた穴を別AIが疑って確認、の3段構成。1回では半分ほどしか見つからないと作者自身が書くため、公開前に毎回回すのが要点。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/5 00:57</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DghVk87Tg6S/?gwpx=dnh3aDFvenBmOHll" data-title="Cloudflare公開のアプリ穴探しスキル" data-rid="1955665970">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain
+<p class="notegen-warn">⚠️ Instagram Reel の動画取得が全滅（6件中0件成功・内訳: exception:ClientError:404 6件）。中継サービスの死亡を疑うこと</p>
+<!-- run-timing schema=v2 status=complete target=2026-12-04 run_id=a54cc4f3 saves=8 step1_s=10 step2_s=17 step2_5_s=200 step3_s=7 step4_s=363 step4_5_s=64 step5_s=4 step7_s=1 total_s=666 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>
