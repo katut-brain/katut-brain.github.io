@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-05 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2026-12-05 の振り返り</h1>
+  <div class="meta">AIに「審美眼」を持たせる日——Rhinoの一発レンダー、デザイン専門LLM、サイト丸ごと再現（3件）</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>この日の3件を貫くのは「見た目の良し悪しの判断を、どこまで機械に預けられるか」という問いだ。Juice-1は審美眼そのものをモデルに学習させたと主張し、Craft Anythingは既存サイトの色・フォント・余白を計測して“正解の見た目”に収束するまで直させる。RhinoFrameは逆に、形は人が決め、光と天候の演出だけをAIに渡す。同じ「デザイン×AI」でも、判断を丸ごと渡すもの、参照を写させるもの、役割を切り分けるものと、委ね方の度合いがはっきり分かれている。</p>
+    <p>建築学生の立場から見ると、RhinoFrameの「ジオメトリはあなたのもの」という線引きは、作者性をどこに残すかという実務上の答えになっている。今日はツールを「知る・紹介する」軸が中心で、どれもすぐ手元で試せる無料枠がある点で「作りたい」軸にも半歩かかっている。3D/CAD×AIの保存は11/28から今週ほぼ連日続いており（11/28・29・30、12/2・3・4・5）、一過性の流行追いではなく育ちつつある関心と言える。</p>
+    <ul class="pts">
+      <li><b>形と光の分業</b>：RhinoFrameは同じ視点・同じ形状のまま時刻と天候だけを変える。プレゼン用の表現作業がプルダウン2つに縮むという含意がある</li>
+      <li><b>審美眼のモデル化</b>：Juice-1は「デザインの良し悪し」を専用モデルで判定・生成すると主張する。数値はすべて自社評価で、第三者の検証はまだ無い</li>
+      <li><b>参照の完全複製</b>：Craft Anythingは見た目の一致を目標に反復修正する。良い参照を写す力が手軽になるほど、何を参照に選ぶかが作り手の仕事になるという問いを立てる</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>RhinoFrameで同じ自作モデルを夕景と雪景色に描き分けたとき、講評で評価されるのは設計なのか演出なのか——形を固定したまま光だけ変えた比較は、設計の説明力を上げるのか、それとも演出で判断を曇らせるのか？</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">RhinoでのAIレンダリング</div>
+    <ul class="ilist">
+      <li><a href="https://howtorhino.com/rhinoframe/" target="_blank" rel="noopener"><b>RhinoFrame: AI rendering, built into Rhino | How to Rhino</b></a> <span>→ 公式ページでは、既定のGPT Image 2.6（雰囲気・ドラマ重視）とFLUX 3 Image（写真的で記述に忠実、余計な文字を入れない）をレンダーごとに選べる。無料のスターター枠のほか月29ドル／59ドルのプランがあり、形状を保つにはプロンプトでの指示が前提になっている点は押さえておきたい。</span></li>
+      <li><a href="https://www.vocus.cc/article/6985a4fbfd89780001e0d745" target="_blank" rel="noopener"><b>Rhino AI Render Plugin: Tools Compared (2026)</b></a> <span>→ Rhino Banana・ArkoAI・ReRender・Reimagicを比べ、差はRhino統合の深さ・速度・様式の制御にあると整理する。どれもクリーンな形状と明確なカメラビューを前提にしており、AIレンダーの質はモデリングの整理度に依存する。</span></li>
+    </ul>
+    <div class="ntag">デザインの審美眼モデル</div>
+    <ul class="ilist">
+      <li><a href="https://ainews247.org/story/346872" target="_blank" rel="noopener"><b>Juice-1 - AiNews247</b></a> <span>→ 専門家との判定一致82%、“スロップ（質の低い出力）”無しのページが92%（次点67%）という数字はいずれも開発元の発表で、ベンチ名や方法は示されていない。試すなら、自分の判断と食い違う箇所を記録して確かめるのが筋。</span></li>
+    </ul>
+  </section>
+
+  <h2>🏛 建築・3D（1件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DgDUwcgIFQZ/?evlk=M3k0N2k1cXZuZzFn" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-ord5-1.cdninstagram.com/v/t51.71878-15/917977216_1148702454195055_2859006620777946215_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=tpPv5YDupnwQ7kNvwH164Dg&amp;_nc_oc=Ado1-S33au07PDWKXU7I5BOxKBnlPbkFLp0MfklJluxFaQZOWDo2QSt6tLJIYlQnOtU&amp;_nc_zt=23&amp;_nc_ht=scontent-ord5-1.cdninstagram.com&amp;_nc_gid=xpWdsTW31h7Of3KhW6Wurw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVDgAAAA&amp;oh=00_AQWuFe3n53_zgcOm0V9tqL3tRQAzLYcwvkpSeCj7zr-1dQ&amp;oe=6B1A3D6F" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">RhinoFrame：Rhinoのビューポートから直接AIレンダリング</div><div class="vdesc">RhinoFrameでRhinoのビューポートをそのまま取り込み、素材・敷地・雰囲気を言葉で指定、時刻と天候を2つのプルダウンで選ぶだけでレンダリング。サヴォア邸・落水荘・BIGのKaktus Tower・Cloud of Luster Chapelを同じ視点のまま夕景・夜・雪へ切り替え、形状は動かさないと主張（Rhino 8/9、Win/Mac、無料試用）。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/5 10:22</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgDUwcgIFQZ/?evlk=M3k0N2k1cXZuZzFn" data-title="RhinoFrame：Rhinoのビューポートから直接AIレンダリング" data-rid="1956112702">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <h2>🤖 AI×デザインツール（2件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/yoshienagatomo/status/2129010734835356041?a=gl4pMsRWbyfubwyh-Zg&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fyoshienagatomo%2Fstatus%2F2129010734835356041%3Fa%3Dgl4pMsRWbyfubwyh-Zg%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">デザイン専門LLM「Juice-1」を試した感想</div><div class="vdesc">元Anthropicのデザイナー @skirano が出した「デザインの審美眼モデル」Juice-1を、長友好江さんが実際に試用。フォントと余白の扱いが良いという評価で、無料で試せる。引用元の発表は、自社ベンチでOpus・Fable・Astra・Gemini 4を上回ると主張。※動画の内容は未取得。</div><div class="vsaved">保存 12/5 15:30</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/yoshienagatomo/status/2129010734835356041?a=gl4pMsRWbyfubwyh-Zg&amp;s=12" data-title="デザイン専門LLM「Juice-1」を試した感想" data-rid="1956359527">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DgkKwdXSeEZ/?hvrq=OWZtamE2ZDFsZzF6" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/941269945_1716355113381935_1498380315090667307_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=108&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=CqLb2eUTW2EQ7kNvwG2_wtC&amp;_nc_oc=AdoonMHA9VQ4DJcxJA1Kk8Abck54mFD6ZgEWYvPSP3Hwm3Mi7ZycN1-7ANZCK9fx-II&amp;_nc_zt=23&amp;_nc_ht=scontent-ord5-1.cdninstagram.com&amp;_nc_gid=OpTZRPvUPliReTgdJi2b9w&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVDAAAAA&amp;oh=00_AQW40zMX_48frgSRGECcs6F7o9xmLIo4OpLYnOwX2n5r0Q&amp;oe=6B1A43FC" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">「Craft Anything」：既存サイトを解析してClaude Codeで作り直す無料アプリ</div><div class="vdesc">対象サイトを選んで「作り直して」と打つと、ページ構成・色・フォント・余白を記録し、Claude Codeが好きな言語で一から実装、元サイトと見比べて見た目がほぼ一致するまで修正を繰り返す5ステップ。無料・オープンソース。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/5 23:20</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgkKwdXSeEZ/?hvrq=OWZtamE2ZDFsZzF6" data-title="「Craft Anything」：既存サイトを解析してClaude Codeで作り直す無料アプリ" data-rid="1956661573">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain
+<p class="notegen-warn">⚠️ Instagram Reel の動画取得が全滅（4件中0件成功・内訳: instagram_relay_thumbnail_only 1件, exception:ClientError:404 3件）。中継サービスの死亡を疑うこと</p>
+<!-- run-timing schema=v2 status=complete target=2026-12-05 run_id=47e590ae saves=3 step1_s=12 step2_s=18 step2_5_s=205 step3_s=4 step4_s=118 step4_5_s=65 step5_s=3 step7_s=1 total_s=426 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>
