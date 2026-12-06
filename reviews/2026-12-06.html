@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-06 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style></head><body>
+<div class="wrap">
+<a class="back" href="../index.html">← 戻る</a>
+<h1>2026-12-06 の振り返り</h1>
+<div class="meta">AIエージェント周辺の道具と、3D・VFXをコードとオープンモデルで作る動きの13件</div>
+
+<section class="summary">
+<h2>まとめ</h2>
+<p>この日の保存は2本の流れに分かれる。一つはAIエージェントを「使う側の設計」の話で、Google MapsのMCP提供、Matt Pocockらの設定公開、利用上限を避ける9選、Skillsの総入れ替えと、モデルそのものより周辺の仕組みと設定に関心が寄っている。もう一つは3D・VFXで、ClaudeとBlenderのコード生成、ローカルのオープンモデルだけで組むクリーチャー生成機、LLMエージェントによる街並み3D化と、制作の手順をコードに預ける例が並んだ。「作りたい」より「知る・紹介したい」軸が強く働いた日で、前日以前の保存0件。</p>
+<ul class="pts">
+<li><b>道具より設定が資産になる</b>：AI設定の公開が31.8万スターを集め、Skillsも作り手次第で差が出ると語られており、再利用できる設定そのものが成果物になりつつあるという含意がある。</li>
+<li><b>制作をコードに預ける</b>：素材ゼロでコードから路地を作る例と、ローカル完結のComfyUI構成は、「何を自分の手元に置くか」という選択でも対照的だ。</li>
+<li><b>設計の現場へ</b>：Rhino上のスケッチをAIへの指示に変えるCrayonは、図面とプロンプトの境目を溶かす試みとして読める。</li>
+</ul>
+<div class="q"><b>次に考える問い：</b>コードから生成した路地は、手で作った路地と何が違って見えるのか。</div>
+</section>
+
+<h2>🔎 深掘り（関連記事）</h2>
+<section class="notes">
+<div class="ntag">AIエージェント向けの地図データ</div>
+<ul class="ilist">
+<li><a href="https://developers.google.com/maps/architecture/grounding-with-maps-mcp" target="_blank" rel="noopener"><b>Maps Grounding Lite MCP を使用して、現実世界の地理空間コンテキストで AI エージェントをグラウンディングする</b></a> <span>→ Google公式の解説。ホスト型MCPサーバーで、場所検索・天気・経路計算の3ツールをAPIキーかOAuthで使う。試作用の無料デモキーはあるが、上限や料金はこのページでは確認できなかった。</span></li>
+</ul>
+<div class="ntag">ローカルで動かすComfyUIのVFX</div>
+<ul class="ilist">
+<li><a href="https://comfy.org/solutions/vfx.md" target="_blank" rel="noopener"><b>ComfyUI VFX（Comfy公式）</b></a> <span>→ 自分で管理するハードウェア上で、モデル・マスク・パラメータを編集可能なグラフとして検査しながら動かせる。モデルごとにライセンスが違うため、商用なら個別確認が要る。</span></li>
+</ul>
+</section>
+
+<h2>🤖 AI・ツール（7件）</h2>
+<div class="cards">
+<div class="vcard">
+<a class="vlink" href="https://www.instagram.com/p/DgeicmUgf0d/?bqrl=eDEwZjN5b2lqZmNl" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://scontent-mxp2-1.cdninstagram.com/v/t51.71878-15/939966789_1468435194697344_6210370361155331422_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQUQuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=I03GkLCXhZEQ7kNvwFPCJOt&amp;_nc_oc=Adp1F5Y7Hx792ry0uRoxtKfX5rIOYbFvnjErJLK4WWePA99gcmyVnOlklcXgaTJm0NY&amp;_nc_zt=23&amp;_nc_ht=scontent-mxp2-1.cdninstagram.com&amp;_nc_gid=DL0e8L8b9KpU9t1GWhxVIg&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoAAAA&amp;oh=00_AQWAP8a6g1LbTgFpbQgVl3A88WHQQTuceUjG35jNehsyrw&amp;oe=6B1AD4CC" onerror="this.remove()"><span class="ph">Instagram</span></div>
+<div class="vbody"><div class="vtitle">Markdown共同編集ノート「letmd」</div><div class="vdesc">Markdownで書いて複数人で同時編集できるノートアプリ。投稿は紹介のみで、AI・生産性向上を打ち出している。※画像の内容は未取得 ※音声の内容は未取得</div><div class="vsaved">保存 12/6 15:57</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/p/DgeicmUgf0d/?bqrl=eDEwZjN5b2lqZmNl" data-title="Markdown共同編集ノート「letmd」" data-rid="1957293735">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://www.instagram.com/reel/DgleG4piRaT/?lqvp=MXEyeTh1M21uZzE0cg==" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://scontent-lis1-1.cdninstagram.com/v/t51.82787-15/943442502_1671006351440565_3041612811094222620_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=Sb-ke98bbDAQ7kNvwEnOcFW&amp;_nc_oc=AdqH4LePmAEgWyZ0t0Dm87WZrEtWxfJZ_sGDZMgJXZ-9WD2WaJWwgFbbP_CokZa02xQ&amp;_nc_zt=23&amp;_nc_ht=scontent-lis1-1.cdninstagram.com&amp;_nc_gid=bA7-ck2n5g9UObI2OT7edg&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVDAAAAA&amp;oh=00_AQWosnuaWFDWtUrR8UpFAceHx7Pq-DqovjncP9M5oeDCLA&amp;oe=6B1ADCCD" onerror="this.remove()"><span class="ph">Instagram</span></div>
+<div class="vbody"><div class="vtitle">元Anthropicの人が作った「センス」を学ぶデザインAI Juice-1</div><div class="vdesc">平均に寄って「AIっぽく」なる通常のAIに対し、Juice-1は写真まで自分で作ってページを丸ごと仕上げるという触れ込み。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/6 17:54</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgleG4piRaT/?lqvp=MXEyeTh1M21uZzE0cg==" data-title="元Anthropicの人が作った「センス」を学ぶデザインAI Juice-1" data-rid="1957378376">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/yugen_matuni/status/2129565479467647182?a=vORW-Qr0exZJD27UFZY&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fyugen_matuni%2Fstatus%2F2129565479467647182%3Fa%3DvORW-Qr0exZJD27UFZY%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">Skillsのメンテナンスは「Carbon」最強、他製のSkillsは全面入れ替え</div><div class="vdesc">Carbon以外が作ったSkillsを全面リプレイスしたと投稿。「雲泥の差」と評価し、引用元も俯瞰した設計はCarbonが突出と述べる。</div><div class="vsaved">保存 12/7 02:46</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/yugen_matuni/status/2129565479467647182?a=vORW-Qr0exZJD27UFZY&amp;s=12" data-title="Skillsのメンテナンスは「Carbon」最強、他製のSkillsは全面入れ替え" data-rid="1957758784">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/masahirochaen/status/2129211748251275655?a=SzleOcJd9C4lUi9VEwg&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://jf.x.com/images/media-preview/2129211748251275655" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">Google Maps PlatformがAIエージェント向け地図ツールを正式提供</div><div class="vdesc">3億件超の場所データをMCPかREST経由でどのAIにも渡せる。紹介者は費用次第で旅行・飲食・不動産のAIアシスタントが生まれそうと見る。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/7 02:49</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/masahirochaen/status/2129211748251275655?a=SzleOcJd9C4lUi9VEwg&amp;s=12" data-title="Google Maps PlatformがAIエージェント向け地図ツールを正式提供" data-rid="1957759915">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/marcelohol2k/status/2129358038306062648?a=2PAsqVGuVP3-XN5sH24&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fmarcelohol2k%2Fstatus%2F2129358038306062648%3Fa%3D2PAsqVGuVP3-XN5sH24%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">MetaのMuseに挿せるUI/UX向け無料OSS17選</div><div class="vdesc">Museを素のまま試す人が多いが、GitHubに差し込める既成ライブラリがあるという指摘。引用元はデザインシステム自動生成のUI UX Pro Max、手描き風ワイヤーのExcalidraw、shadcn/uiなどを挙げる。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/7 02:56</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/marcelohol2k/status/2129358038306062648?a=2PAsqVGuVP3-XN5sH24&amp;s=12" data-title="MetaのMuseに挿せるUI/UX向け無料OSS17選" data-rid="1957762020">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/jasperdai999/status/2129514987857281113?a=PsTQuIJNjZO_A6PrVgI&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://jf.x.com/images/media-preview/2129514987857281113" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">Matt Pocockが社内のAI設定をGitHubで公開、31.8万スター</div><div class="vdesc">自身のAI設定を公開して31.8万スターを集めた。Google、Cloudflare、ObsidianのCEO、元Chrome技術者も同様に公開し、5人合計54万スターと紹介。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/7 02:57</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/jasperdai999/status/2129514987857281113?a=PsTQuIJNjZO_A6PrVgI&amp;s=12" data-title="Matt Pocockが社内のAI設定をGitHubで公開、31.8万スター" data-rid="1957762151">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/naka_1717/status/2129501162340524507?a=xAWyzxxV_-glcq_wqWg&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://pbs.twimg.com/card_img/2129209150030929921/j-CzPU3l?format=jpg&amp;name=medium" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">AIの利用上限対策に、使用量を減らす・測るGitHub 9選</div><div class="vdesc">Claude Code・Codex向けで合計28万スター超。「減らす」枠の筆頭はcaveman（12.5万スター）で、AIの返事と読み込む出力を短くする。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/7 03:04</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/naka_1717/status/2129501162340524507?a=xAWyzxxV_-glcq_wqWg&amp;s=12" data-title="AIの利用上限対策に、使用量を減らす・測るGitHub 9選" data-rid="1957764819">💬 AIと話す</button>
+</div>
+</div>
+<h2>🧊 3D・ビジュアル・設計（6件）</h2>
+<div class="cards">
+<div class="vcard">
+<a class="vlink" href="https://www.instagram.com/reel/Dgjvv0siSja/?knvt=MW5lcHNncjZtZmYzMQ==" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://scontent-lis1-1.cdninstagram.com/v/t51.71878-15/946599983_1506624668036131_4705349272464121486_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=JbblNkT6RzEQ7kNvwGDg3cj&amp;_nc_oc=AdoWOr78CSXOfqtopQY8EFp0WhOu_DIp48Q9fDFCWhLnWyaTr1xFOjWoqofWa168I9A&amp;_nc_zt=23&amp;_nc_ht=scontent-lis1-1.cdninstagram.com&amp;_nc_gid=ZDjbh2MLKQCsYmVGDxDZoQ&amp;_nc_ss=7bb02&amp;_nc_ct=FQQ1Ciw8FQoVDgAAAA&amp;oh=00_AQVPCknzn6m9JdxOp36ilEnrSAG3qdKBNvPex2FVoFGWjA&amp;oe=6B1AE4C1" onerror="this.remove()"><span class="ph">Instagram</span></div>
+<div class="vbody"><div class="vtitle">3ds Maxのシェーダーで精緻な環境を数秒で作る</div><div class="vdesc">V-RayとCoronaとForest Packを使い、細部まで作り込んだ環境を数秒でモデリングできると投稿者。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/6 18:18</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/Dgjvv0siSja/?knvt=MW5lcHNncjZtZmYzMQ==" data-title="3ds Maxのシェーダーで精緻な環境を数秒で作る" data-rid="1957400749">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://www.instagram.com/reel/Dghw8jDp18B/?avpt=MTMzZzVzaXJ0ODMwcg==" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://scontent-fra5-1.cdninstagram.com/v/t51.82787-15/941033873_18230914084338490_513981421849884189_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=GE7iWxfBCScQ7kNvwFIp79X&amp;_nc_oc=AdpwRzpMCY2x0-45pJ_sj7OdUWJ0tSQUOAYY3G1HoBtiJhp7RZTMmxjLYTasv9WHFkw&amp;_nc_zt=23&amp;_nc_ht=scontent-fra5-1.cdninstagram.com&amp;_nc_gid=rbVArSnMilaAJAfxWB6YUA&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVBAAAAA&amp;oh=00_AQXfSUT03hLbhOAnfbwj2UD7zjdFdsTETYeZF5YSKZy8nQ&amp;oe=6B1AE95A" onerror="this.remove()"><span class="ph">Instagram</span></div>
+<div class="vbody"><div class="vtitle">ClaudeとBlenderだけで作った雨の路地、コードから生成</div><div class="vdesc">レンガも水たまりも雨粒もダウンロード素材ゼロで、Claude・Blender・自作スキルのコードから生成したと説明。完成した路地をボックスに戻した比較版もある。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/6 18:19</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/Dghw8jDp18B/?avpt=MTMzZzVzaXJ0ODMwcg==" data-title="ClaudeとBlenderだけで作った雨の路地、コードから生成" data-rid="1957401016">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/studio_yebisu/status/2129329101366608090?a=qiSrVUjhxxg5jMJA-J4&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fstudio_yebisu%2Fstatus%2F2129329101366608090%3Fa%3DqiSrVUjhxxg5jMJA-J4%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">3D・VFX歴20年の人がローカル＋オープンモデルだけで作るクリーチャー生成機</div><div class="vdesc">自分のマシンのみ・オープンモデルのみ・ComfyUIという条件で組んだと、初投稿の作者Florian氏が説明。紹介者は「めちゃくちゃ格好いい」と反応。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/6 23:38</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/studio_yebisu/status/2129329101366608090?a=qiSrVUjhxxg5jMJA-J4&amp;s=12" data-title="3D・VFX歴20年の人がローカル＋オープンモデルだけで作るクリーチャー生成機" data-rid="1957592242">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/tokufxug/status/2129395211378078012?a=QwmODvQgofe3rfElxz4&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://jf.x.com/images/media-preview/2129395211378078012" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">Rhinoで描いてAIに伝える設計支援プラグイン「Crayon」</div><div class="vdesc">3D空間にスケッチやコメントを直接置き、参考ファイルも添えて指示をグループ化し、ChatGPTやClaudeへの設計指示に使う。開発はVarun S.氏ら4名。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/7 02:46</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/tokufxug/status/2129395211378078012?a=QwmODvQgofe3rfElxz4&amp;s=12" data-title="Rhinoで描いてAIに伝える設計支援プラグイン「Crayon」" data-rid="1957758689">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/itarutomy/status/2129337519317680491?a=rYiFFE1x_ZRM9dM_oQw&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://pbs.twimg.com/media/HYzRcYRaQAEoxKM?format=webp&amp;name=large" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">CMUのARC3D：LLMエージェントが街並みを建物・車ごとの完全な3Dメッシュに</div><div class="vdesc">マルチカメラ映像とLiDARから建物・車・街路物を個別のメッシュとして再構成し、映っていない屋根や裏側まで作る。記事本文と画像の中身は取得できていない。</div><div class="vsaved">保存 12/7 03:03</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/itarutomy/status/2129337519317680491?a=rYiFFE1x_ZRM9dM_oQw&amp;s=12" data-title="CMUのARC3D：LLMエージェントが街並みを建物・車ごとの完全な3Dメッシュに" data-rid="1957764144">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/h_y_per/status/2129068019888656439?a=O18ou4pDREizdLSdZsU&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fh_y_per%2Fstatus%2F2129068019888656439%3Fa%3DO18ou4pDREizdLSdZsU%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">iPhone ProRAWのカラースペース変換、入力はRec.709＋Gamma 2.4</div><div class="vdesc">入力側の設定が分からなかった変換で、Input Color SpaceをRec.709、Input GammaをGamma 2.4にすればよいとメモ。引用元は「iPhoneで写真を撮ろう」。※動画の内容は未取得。</div><div class="vsaved">保存 12/6 18:22</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/h_y_per/status/2129068019888656439?a=O18ou4pDREizdLSdZsU&amp;s=12" data-title="iPhone ProRAWのカラースペース変換、入力はRec.709＋Gamma 2.4" data-rid="1957401590">💬 AIと話す</button>
+</div>
+</div>
+
+<footer>毎朝の同期で自動生成 ｜ katut-brain
+<p class="notegen-warn">⚠️ Instagram Reel の動画取得が全滅（6件中0件成功・内訳: exception:ClientError:404 5件, instagram_relay_thumbnail_only 1件）。中継サービスの死亡を疑うこと</p>
+<!-- run-timing schema=v2 status=complete target=2026-12-06 run_id=efabd0df saves=13 step1_s=12 step2_s=18 step2_5_s=168 step3_s=6 step4_s=201 step4_5_s=54 step5_s=3 step7_s=2 total_s=464 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body></html>
