@@ -1,38 +1,38 @@
 {
-  "checked_at": "2026-12-05T03:03:20+00:00",
+  "checked_at": "2026-12-06T02:42:52+00:00",
   "env": "gha",
   "channels": {
     "x_post": {
-      "level": "degraded",
+      "level": "ok",
       "methods": [
         {
           "method": "x_grokbot",
-          "ok": false,
-          "ms": 46470,
-          "error": "結果が JSON でない"
+          "ok": true,
+          "ms": 35854,
+          "error": ""
         },
         {
           "method": "x_fxtwitter",
           "ok": true,
-          "ms": 100,
+          "ms": 138,
           "error": ""
         },
         {
           "method": "x_syndication",
           "ok": true,
-          "ms": 286,
+          "ms": 114,
           "error": ""
         },
         {
           "method": "x_vxtwitter",
           "ok": true,
-          "ms": 73,
+          "ms": 88,
           "error": ""
         },
         {
           "method": "x_publish_oembed",
           "ok": true,
-          "ms": 115,
+          "ms": 248,
           "error": ""
         }
       ]
@@ -49,7 +49,7 @@
         {
           "method": "yt_oembed",
           "ok": true,
-          "ms": 54,
+          "ms": 37,
           "error": ""
         }
       ]
@@ -60,13 +60,13 @@
         {
           "method": "ig_oembed",
           "ok": true,
-          "ms": 192,
+          "ms": 234,
           "error": ""
         },
         {
           "method": "og_meta",
           "ok": true,
-          "ms": 369,
+          "ms": 562,
           "error": ""
         }
       ]
@@ -77,25 +77,25 @@
         {
           "method": "og_meta",
           "ok": true,
-          "ms": 556,
+          "ms": 572,
           "error": ""
         }
       ]
     },
     "web": {
-      "level": "degraded",
+      "level": "ok",
       "methods": [
         {
           "method": "web_direct",
           "ok": true,
-          "ms": 164,
+          "ms": 35,
           "error": ""
         },
         {
           "method": "web_jina",
-          "ok": false,
-          "ms": 62,
-          "error": "HTTP 401"
+          "ok": true,
+          "ms": 409,
+          "error": ""
         }
       ]
     }
