@@ -693,7 +693,7 @@ class GrokbotTest(unittest.TestCase):
         with self.assertRaises(fc.FetchError):
             fc._first_code_block("```" + " " * 40000)
         self.assertEqual(fc._first_code_block("```" + " " * 40000 + "\nx\n```"), "x")
-        self.assertLess(self._time() - start, 5)
+        self.assertLess(self._time() - start, 1)
 
     def test_rejects_mismatched_id_error_and_bad_json(self):
         self._enable()
