@@ -662,6 +662,28 @@ class GrokbotTest(unittest.TestCase):
         self.assertEqual(q["oldest"], ["1699999995.000000"])
         self.assertEqual(q["limit"], ["50"])
 
+    def test_first_code_block_forms(self):
+        multi = '{\n "id": "a",\n "text": "b"\n}'
+        one = '{"id": "a"}'
+        cases = [
+            ("```%s\n```" % multi, multi),  # ```{ の直後に改行
+            ("```%s```" % multi, multi),
+            ("```%s```" % one, one),
+            ("```\n%s\n```" % multi, multi),
+            ("```json\n%s\n```" % multi, multi),
+            ("``` json \n%s\n```" % multi, multi),
+            ("```c++\n%s\n```" % one, one),
+            ("```objective-c\n%s\n```" % one, one),
+            ("````json\n%s\n````" % one, one),
+            ("```\r\n%s\r\n```" % one, one),
+            ("```json\r\n%s\r\n```" % one, one),
+            ("```%s\r\n```" % multi.replace("\n", "\r\n"), multi.replace("\n", "\r\n")),
+            ("```%s```\nあとがき\n```x```" % one, one),  # 閉じの ``` を開きと取り違えない
+            ("```%s\n```\nあとがき\n```x```" % multi, multi),
+        ]
+        for text, want in cases:
+            self.assertEqual(fc._first_code_block("grok:a\n" + text), want, repr(text))
+
     def test_rejects_mismatched_id_error_and_bad_json(self):
         self._enable()
         cases = [
