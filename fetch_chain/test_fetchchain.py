@@ -674,6 +674,10 @@ class GrokbotTest(unittest.TestCase):
             ("``` json \n%s\n```" % multi, multi),
             ("```c++\n%s\n```" % one, one),
             ("```objective-c\n%s\n```" % one, one),
+            ("```application/json\n%s\n```" % one, one),
+            ("```json schema\n%s\n```" % one, one),
+            ("```日本語\n%s\n```" % one, one),
+            ("```[\n 1,\n 2\n]\n```", "[\n 1,\n 2\n]"),
             ("````json\n%s\n````" % one, one),
             ("```\r\n%s\r\n```" % one, one),
             ("```json\r\n%s\r\n```" % one, one),
@@ -683,6 +687,13 @@ class GrokbotTest(unittest.TestCase):
         ]
         for text, want in cases:
             self.assertEqual(fc._first_code_block("grok:a\n" + text), want, repr(text))
+
+    def test_first_code_block_long_blank_is_fast(self):
+        start = self._time()  # setUp が time.time を偽物にしている
+        with self.assertRaises(fc.FetchError):
+            fc._first_code_block("```" + " " * 40000)
+        self.assertEqual(fc._first_code_block("```" + " " * 40000 + "\nx\n```"), "x")
+        self.assertLess(self._time() - start, 5)
 
     def test_rejects_mismatched_id_error_and_bad_json(self):
         self._enable()

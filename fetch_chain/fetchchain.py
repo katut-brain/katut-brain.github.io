@@ -201,8 +201,8 @@ def _strip_slack_links(text):
 
 
 def _first_code_block(text):
-    # 言語名の行は任意。{ を言語名と読まないよう文字を絞り、1本の式で最初の ``` から読む
-    m = re.search(r"```+(?:[ \t]*[A-Za-z0-9_+.#-]*[ \t]*\r?\n)?(.*?)```", text, re.S)
+    # 言語名の行は任意。{ [ を含む行は言語名と読まず、1本の式で最初の ``` から読む
+    m = re.search(r"```+(?:[^\n`{\[]*\r?\n)?(.*?)```", text, re.S)
     if not m:
         raise FetchError("結果のコードブロックが無い")
     return m.group(1).strip()
