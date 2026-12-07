@@ -419,7 +419,7 @@
      「保存10件以上の高負荷日を含めて」であり、測りたい日には必ず reviews が存在するため、push 経路（手順8の3分岐）を変えずに済む。
 7.5. **ノート生成（1ブックマーク1ノート、Vaultリポへ）**（手順5で reviews を作った場合のみ実行。0件の日はスキップして手順8へ）：手順3の選定の各ブックマークを、Vaultリポの `Explore/bookmarks/` に1件1ノートとして書き残す。
    - **対象**：手順3の選定全件（グループA/Bを問わず、手順4で取得済みの内容を使う。新たに取得し直さない）＋下の「取りこぼしの回収」で選ばれた分。
-   - **取りこぼしの回収（2026-09-30 追加）**：手順3の選定は「どの reviews にも載っていない保存」だけを選ぶ。だから前の夜までに手順8で公開され、手順8.5 でノートを送れなかった（または下のスキーマ検証に落ちた）ブックマークは、手順3には二度と入らない。これを拾うため、ノートを作り始める前に次を1回だけ実行する：
+   - **取りこぼしの回収（2026-09-30 追加）**：手順3の選定は「どの reviews にも載っていない保存」だけを選ぶ。だから前の夜までに手順8で公開され、手順8.5 でノートを送れなかった（または下の送る前の検査に落ちた）ブックマークは、手順3には二度と入らない。これを拾うため、ノートを作り始める前に次を1回だけ実行する：
      ```bash
      TARGET=${TARGET_OVERRIDE:-$(TZ=Asia/Tokyo date -d yesterday +%F)}
      python3 note_gaps.py --target "$TARGET" --vault-dir <Vaultリポのディレクトリ> --targets /tmp/targets.json --out /tmp/note_gaps.json
@@ -427,7 +427,7 @@
      - **`<Vaultリポのディレクトリ>`** には、直下に `Explore/bookmarks/` があるVaultリポのクローンのルートを渡す（下の重複チェック・ノート作成で使うディレクトリと同じもの）。呼ぶ前に `ls <そのディレクトリ>/Explore/bookmarks | head -3` で実在を確かめる。`<` `>` は置き換える記法なので、そのまま打たない。
      - **`NOTE_GAPS:` 行を必ず読み、ランのログにそのまま残す**。`selected=N` が今夜の回収件数（1晩5件まで・公開日の古い順）。`gaps=` は回収待ちの総数で、`selected` より多ければ残りは次の夜以降に回る。スクリプト内の例外・不正な引数・`--out` の書き込み失敗のときも、exit 0 で `status=error` の行が出る。**行が出ない・exit が0以外・行に `error=` が付いているときも、`status=ok` 以外と同じ扱い**にする（`/tmp/note_gaps.json` は読まない）。`status=ok` の行に `warn=unreadable_reviews:N` が付いていても回収してよい（読めない reviews にだけ載っているカードが候補に出ないだけで、重複は作らない）。
      - `status=ok` 以外（`vault_unreadable`＝Vaultリポが見つからない・ノートが少なすぎる・読めないノートがある／`error`）なら回収はしない。手順は止めず、手順3の選定分だけで続ける。`vault_unreadable` の `reason=` は `no_dir`（Vaultのパスが違う疑い）・`too_few:N`（ノートが少なすぎる）・`read_failed:N`（読めないノートがある）。**`reason=no_dir` のときだけ、パスを確かめて1回だけ呼び直してよい**。それでも `status=ok` にならなければ回収なしで続ける。
-     - `/tmp/note_gaps.json` の `records` の各件も、手順3の選定と同じくこの手順でノートにする（重複チェック・安全制約・ファイル名・frontmatter・スキーマ検証・検証結果の記録はすべて同じ）。回収レコードが重複チェックでスキップされた（＝`note_gaps.py` は「ノートが無い」と数えたが、Vault には既にある）ときは、その rid を `NOTE_GAPS_SKIPPED: <rid>,<rid>` の1行でログに残す（毎晩同じ rid が出るなら、`note_gaps.py` が数えないノートが Vault にある印で、回収の枠を占有する）。違いは次の3点だけ：
+     - `/tmp/note_gaps.json` の `records` の各件も、手順3の選定と同じくこの手順でノートにする（重複チェック・安全制約・ファイル名・frontmatter・送る前の検査・検査結果の記録はすべて同じ）。回収レコードが重複チェックでスキップされた（＝`note_gaps.py` は「ノートが無い」と数えたが、Vault には既にある）ときは、その rid を `NOTE_GAPS_SKIPPED: <rid>,<rid>` の1行でログに残す（毎晩同じ rid が出るなら、`note_gaps.py` が数えないノートが Vault にある印で、回収の枠を占有する）。違いは次の3点だけ：
        - **材料**：手順4の本文は無い。レコードの `title`・`note`（保存時のユーザーコメント）・`vtitle`・`vdesc`（公開済みカードの一言）だけを使う。**調べ直さない**（`WebSearch`・`WebFetch`・`fetch_content.py` を呼ばない）。本文は分かっている範囲で2〜4文にし、最後に「（公開済みの振り返りカードから後日作成。本文は取り直していない）」の1文をそのまま付ける。
        - **`date`**：レコードの `date` を逐語で書く（`date_from` が `review` の件は captures.json から消えていたため公開日で代用している。そのまま書いてよい）。
        - **`<ドメインタグ>`**：`cluster`・`tags` が空なら付けず `tags: [type/bookmark]` でよい。
@@ -454,8 +454,12 @@
        - `related` は関連ノートが無ければ必ず `related: []`（YAMLリスト形式を崩さない）。
      - **本文**：手順4で取得済みの内容（記事本文／字幕／動画理解結果＝`text`、および手順5でカード用に作った `.vdesc` の一言）を踏まえた、そのブックマークの実内容理解を日本語3〜6文程度でまとめる。既に得ている理解の再利用であり、新たに `WebSearch`/`WebFetch` で調べ直さない。
      - **末尾に `## 関連ノート` セクションを置く**（Vault規約）。中身は空でよい（義務的にリンクを作らない）。
-   - **push前のfrontmatterスキーマ検証（必須）**：この手順で新規作成した各ノートについて、Pythonで frontmatter（`---`〜`---`の間）をYAMLとしてパースし、`date`（文字列・YYYY-MM-DD形式）・`tags`（リストで `type/bookmark` を含む）・`raindrop_id`（数値）・`source`（文字列・`http` で始まる）の4キーの存在と型を確認する。1つでも不合格ならそのノートは push 対象から除外する（ファイル自体はローカルクローンに残ってよい＝次回ランは新規cloneのため無害）。
-   - **検証結果の記録**：検証に落ちたノートが1件以上あった場合は、次のコマンドを1回実行する（`<rids>` は落ちたノートの `raindrop_id` を数字だけカンマで繋いだもの。例 `1234,5678`。**`reviews/<TARGET>.html` を手で開いて警告を書かない**）：`python3 review_warn.py --kind note_verify --target "$TARGET" --rids <rids>`（`TARGET` はその場で手順1と同じ式で再導出する）。`<p class="notegen-warn">⚠️ ノート生成: 検証失敗 N件（rid: 1234, 5678）</p>` が計測コメントより前に1本だけ置かれ、同じ日にもう一度実行すると rid が足し合わされる。出力の `WARN_STATUS:` が `error` や `skipped` でも手で補わず先へ進む。全件合格した場合はこの追記をしない。この追記は手順8で push する `reviews/<TARGET>.html` の内容に含める。
+   - **送る前の検査（必須）**：この手順で新規作成したノート全部を、Vaultリポのルートで次の1コマンドにかける（main 側の取り込みと同じ検査。`<パス>` はルートからの相対パス）：
+     ```bash
+     (cd <Vaultリポのディレクトリ> && python3 Templates/bookmark_notes_check.py --precheck <パス> [<パス> ...])
+     ```
+     `NOTE_CHECK: <パス> ok` の件だけを手順8.5 で送る。`ng reason=...` の件は送らない（ファイルはローカルに残ってよい）。**取り込み側は1件でも不合格があると全件を取り込まない**ので、ng の件を混ぜない。frontmatter は上の5行だけ（`related` は `[]`）。本文に生の HTML（`<…>`）・文字参照（`&amp;` 等）・埋め込み（`![`）を書かない。
+   - **検査結果の記録**：送る前の検査に落ちたノートが1件以上あった場合は、次のコマンドを1回実行する（`<rids>` は落ちたノートの `raindrop_id` を数字だけカンマで繋いだもの。例 `1234,5678`。**`reviews/<TARGET>.html` を手で開いて警告を書かない**）：`python3 review_warn.py --kind note_verify --target "$TARGET" --rids <rids>`（`TARGET` はその場で手順1と同じ式で再導出する）。`<p class="notegen-warn">⚠️ ノート生成: 検証失敗 N件（rid: 1234, 5678）</p>` が計測コメントより前に1本だけ置かれ、同じ日にもう一度実行すると rid が足し合わされる。出力の `WARN_STATUS:` が `error` や `skipped` でも手で補わず先へ進む。全件合格した場合はこの追記をしない。この追記は手順8で push する `reviews/<TARGET>.html` の内容に含める。
 8. **公開（GitHubへ反映）**：対象は `katut-brain/katut-brain.github.io` リポ（Vaultリポではない）。
    - ⚠️⚠️ **送り方の原則（2026-09-08 変更・ここが最優先）**：**本文を自分で書き写して送らない。ファイルのまま送る。**
      `bash push_via_branch.sh "<コミットメッセージ>" <パス> [<パス> ...]` を使う（2026-09-14 変更）。このスクリプトはディスク上のファイルを git でそのまま `claude/publish-<時刻>` という新しいブランチに送る。本文があなたの文脈を一度も通らないので、転記による化けが原理的に起きない。
@@ -471,7 +475,7 @@
      - ① `WRITE_COMMIT: none ... note=main_untouched`（終了コード1）なら、**何も届いていない**。同じコマンドをもう一度実行する。**2回までで打ち切る。**
      - ② 2回とも駄目なら、その夜は押さずに諦める。`WRITE_COMMIT:` の行をログにそのまま残すこと。`reviews/<TARGET>.html` はその日の分が公開されない（公開サイトが更新されないので翌朝すぐ分かる）。**ブックマークノートは失われない**（reviews が公開されなかったので、翌晩の手順3が同じ保存をまた選び、手順7.5 でノートにする。重複チェックはリポ上の既存ノートを見るため、押していないノートは「まだ無い」と判定される）。
      - ③ `WRITE_COMMIT: <sha> ... branch=...` が出た後の `PUBLISHED: pending` は失敗ではない。**再実行しない**（同じ内容のブランチが2本できるだけで、Actions 側は同一内容なら何も変えないが、無駄な発火になる）。
-   - ⚠️ **自分で `git push` を打たない**。`main` への push はプロキシに拒否される（2026-06-21 に 403 を観測）。git で送ってよいのは `push_via_branch.sh` が作る `claude/publish-*` ブランチだけで、それはスクリプトがやる。`git add` / `git commit` も自分でしない（スクリプトは作業ツリーと index に触らずにコミットを作るので、`captures.json` 等の未コミット変更は巻き込まれない）。
+   - ⚠️ **自分で `git push` を打たない**。`main` への push はプロキシに拒否される（2026-06-21 に 403 を観測）。git で送ってよいのは `push_via_branch.sh` が作るブランチ（公開リポの `claude/publish-*`、手順8.5 の Vaultリポの `claude/bmnotes-*`）だけで、それはスクリプトがやる。`git add` / `git commit` も自分でしない（スクリプトは作業ツリーと index に触らずにコミットを作るので、`captures.json` 等の未コミット変更は巻き込まれない）。
    - 🚫 **`index.html` は push しない**（2026-08-31 変更・手順6を参照）。GitHub Actions が自動で再生成するので、あなたが触ると壊す側にしかならない。`index.html` を push 対象に入れたくなったら、それは手順6を読み飛ばしている。
    - **`captures.json` / `data.js` は push しない**：captures.json のRaindrop取り込みは冪等（`_build_graph.py` が既存レコードも毎回更新するので翌ランで再現される。2026-08-23に冪等化済み）、data.js は退役ファイル。大きいファイルを読むと文脈が膨らみ自動圧縮で迷子になるため、**触らない・読み込まない**。
    - **手順2.6で書き直したファイルは、`/tmp/card_refresh_files.txt` から下のコマンド内で機械的に `$FILES` に足される**（あなたが読んで足すのではない）。書き直しだけの夜（その日の reviews も `fetch_facts/` の差分も無い夜）も、(b) に入って送る。
@@ -503,7 +507,7 @@
      （何個渡しても1コミットにまとまる。渡す順は問わない）
    - `capture_index.json` はここでは押さない（手順2.1 で押し終えている）。
    - 送る前に、**ファイルが本物であることだけ**確認する（中身を書き写すのではなく、ファイルに対して確認する）：`head -c 20 reviews/<TARGET>.html` が `<!doctype html>` で始まり、`tail -c 20` が `</html>` で終わり、`grep -c PLACEHOLDER reviews/<TARGET>.html` が 0 であること。
-   - **照合は Actions が main に載せる前にやる**（manifest の SHA-256 と実ファイルの完全一致）。`WRITE_COMMIT: <sha> ... branch=...` が出ていればブランチまで届いており、`PUBLISHED: yes` なら公開まで完了。`note=main_untouched` が出ていたら**何も届いていない**ので、**もう一度同じコマンドを実行する**。**2回目も駄目なら、その夜は押さずに終える。フォールバックはしない**（手順8には `push_files` へ落ちる経路は存在しない。下の手順8.5に出てくるフォールバックは Vaultリポ専用であって、ここには適用しない）。
+   - **照合は Actions が main に載せる前にやる**（manifest の SHA-256 と実ファイルの完全一致）。`WRITE_COMMIT: <sha> ... branch=...` が出ていればブランチまで届いており、`PUBLISHED: yes` なら公開まで完了。`note=main_untouched` が出ていたら**何も届いていない**ので、**もう一度同じコマンドを実行する**。**2回目も駄目なら、その夜は押さずに終える。フォールバックはしない**（`push_files` へ落ちる経路は存在しない）。
 
    **(b) reviews 無し・今回のランで `fetch_facts/` に差分が生じた、または手順2.6が既存カードを書き直した場合（手順2.5のバックフィル・手順2.6の書き直しだけがあった日）**：
    - ⚠️ **(b) に入る判定条件は「`git status --porcelain -- fetch_facts/` の出力が空でない」または「`[ -s /tmp/card_refresh_files.txt ]`（手順2.6の書き直しがある）」の2つだけ**にする（後者は2026-10-14 に追加。以下の `fetch_facts/` の説明は前者についての理由）（2026-09-18 に対象を `fetch_facts/<TARGET>.json` 単体から `fetch_facts/` 配下全体へ広げた。手順2.5 の証跡 `fetch_facts/runs/<TARGET>.json` は、当日ファイルに差分が無い夜でも**通常は**増えるため（初期化前の停止・証跡書込み失敗では増えない。手順2.5 の注記を見ること）。ここを広げないと**証跡だけの夜が push されず、実行したこと自体が翌晩の新規cloneで消える**）。
@@ -545,26 +549,18 @@
    - 共通: `index.html` の出来ばえは確認しなくてよい（Actions 側の検証ゲートが担当する）。**`index.html` を GitHub から読みに行かないこと** — 122KB を読むと文脈が膨らんで自動圧縮で迷子になる。
    - 共通: 送信が一時失敗しても、自分で打つ `git push` にも `push_files` にも**戻らない**。`push_via_branch.sh` を2回まで、それでもダメならその夜は諦める（`WRITE_COMMIT: <sha>` が出た後は再実行しない）。**押せなかった日の保存は、翌晩の手順3 が同じ保存をまた選ぶ**（reviews が公開されていないので「どの reviews にも載っていない保存」のまま。`captures.json` に保存があるのに reviews が無い日は手順2.1 が検出するが、手順2.1 自体は回収しない）。
 8.5. **公開（Vaultリポへ・ブックマークノート）**（手順7.5でノートを新規作成した場合のみ実行）：対象は `katut-brain/obsidian-vault` リポ（手順8の `katut-brain.github.io` とは別リポ）。
-   - 押すファイルは、手順7.5でスキーマ検証に**合格**し新規作成した `Explore/bookmarks/rd-*.md` のみ（検証落ちのファイル・既存ファイルは含めない）。
-   - **押し方は `push_files`**（Vaultリポには手順8の `push_via_branch.sh` に当たる経路が無い。API 経由の書き込みはプロキシに拒否される＝2026-09-14）。
-   - **押した後に必ず照合する**（2026-10-02 変更）。Vaultリポのクローンで main を取り込み直し、main に載った実体と手元のファイルをバイト単位で比べる：
+   - 送るのは、手順7.5の検査で `ok` だった新規の `Explore/bookmarks/rd-*.md` のみ。
+   - **送り方は手順8と同じ台本**（2026-12-07 変更。`push_files` は使わない）。**Vaultリポのルートで**、公開リポにある台本を呼ぶ：
      ```bash
-     python3 verify_vault_push.py --repo-dir <Vaultリポのディレクトリ> <押したパス> [<押したパス> ...]
+     SITE_DIR="$PWD"   # 公開リポのディレクトリで実行する
+     (cd <Vaultリポのディレクトリ> && PUSH_VIA_BRANCH_LANE=bookmarks bash "$SITE_DIR/push_via_branch.sh" "bookmark notes: <TARGET> (N件)" <パス> [<パス> ...])
      ```
-     - **実行するのは公開リポのディレクトリ**（手順8と同じ場所。`verify_vault_push.py` は公開リポ直下にある）。手順7.5 の重複チェックなどで Vault のクローンに `cd` したままなら、先に公開リポへ戻る。パスは `--repo-dir` から解決するので、Vault 側のパスは公開リポにいても正しく照合できる。
-     - **`<Vaultリポのディレクトリ>`** は手順7.5 でノートを書いたのと同じクローンのルート（`Explore/bookmarks` ではなく、その2つ上）。**`<押したパス>`** はそのルートからの相対パス（`Explore/bookmarks/rd-<rid>-<slug>.md` の形）で、今夜押したノートを全部並べる。`<` `>` は置き換える記法なので、そのまま打たない。
-     - 渡したパス1つにつき1行の `WRITE_PATH: <パス> verify=...` と、最後に `VERIFY_SUMMARY:` の1行が出る。**完了と言えるのは、全件が `verify=match`・`VERIFY_SUMMARY: status=ok`・exit 0 の3つが揃い、かつ `VERIFY_SUMMARY` の `total=` が今夜 `push_files` で押したノートの数（コミットメッセージの N件）と同じときだけ**（1件でも match 以外なら `status=failed` になる）。`total=` が押した数より少なければ、渡し漏れたノートに `verify=UNCHECKED reason=not_listed` を残す（漏れたノートを足して1回だけ呼び直してもよい）。`WRITE_PATH:` と `VERIFY_SUMMARY:` の行は削らずランのログに残す。
-     - 照合できなかった件・諦めた件は、スクリプトの行を書き換えずに、**その後ろへ次の書式の行を足して**残す（成功と書かない）：`WRITE_PATH: <パス> verify=UNCHECKED reason=<理由>`／`WRITE_PATH: <パス> fallback=push_files verify=GIVEUP`。
-     - `verify=MISMATCH`（`reason=not_regular_file`＝main 側がリンク等、を含む）または `verify=missing_remote`（main にそのパスのファイルが無い）の件は、**その件だけ** `push_files` で押し直し、**今夜押したノート全部**を並べた同じコマンドで再照合する（今夜この手順7.5 で自分が新規作成したファイルの押し直しなので、手順7.5 の安全制約「既存ファイルの編集をしない」には当たらない）。2回目も駄目なら諦めて GIVEUP の行を残す。
-     - `verify=skipped reason=local_file_missing`・`reason=outside_repo`・`reason=dot_segment`（パスに `.` や `..` がある）・`reason=duplicate`（同じパスを2回渡した）は、パスか `--repo-dir` の書き方の誤り（ルートからの相対パスになっていない・別のディレクトリを指している・同じノートを重ねた）。直して1回だけ呼び直し、それでも同じなら `verify=UNCHECKED reason=<同じ理由>` を残す。`reason=symlink` はそのパス（か途中のディレクトリ）がシンボリックリンクで、照合しない（手順7.5 はリンクを作らないので、出たら `verify=UNCHECKED reason=symlink` を残す）。
-     - `verify=unreadable` は照合できなかった件。`reason=fetch_failed`（main を取り込めなかった）と `reason=not_a_repo`（`--repo-dir` がクローンでない＝ディレクトリを確かめる）のときは1回だけ呼び直してよい。それでも駄目なら、または `reason=local_read_failed`・`reason=cat_file_failed`（その件だけ読めなかった）なら、その件に `verify=UNCHECKED reason=<同じ理由>` を残す。
-     - **`VERIFY_SUMMARY:` の行が出ない・`status=error`・exit 2（`python3: can't open file` を含む）のときは、押した全パスに `verify=UNCHECKED reason=verify_not_run` を残す**（実行場所を確かめて1回だけ呼び直してよい）。
-     - **最終報告に、押したノートの数・照合した数（`total=`）・`GIVEUP` と `UNCHECKED` の件数を必ず書く**（0件でも「0件」と書く）。照合は**検知するだけ**で、GIVEUP した件の化けたノートは main に残り、ローカルの Vault にも取り込まれる（直す仕組みは無い。翌朝に人がこの件数を見て直す）。
-     - 旧版はここで `push_via_api.sh --verify-only` を使っていたが、あのスクリプトは照合元のファイルを**実行したディレクトリから**探すので、公開リポで実行すると Vault のパスは必ず `local_file_missing` になる。2026-09-29・09-30 は照合自体を省き（09-30 は終了時の後片付けで偶然 `git fetch` と `cmp` を使って一致を見ていた）、10-01 はこの空振りで、3晩とも手順8.5 の照合は成立していなかった。同じ理由で一度も測れていなかった読み取りの疎通確認（`RULES.md`）は、切り替え先の API 書き込み経路が無いと分かっている（2026-09-14）ので廃止した。
-   - コミットメッセージは `bookmark notes: <TARGET> (N件)` 形式。
-   - ⚠️ **Vaultリポ側には Actions の検証ゲートが1本も無い**（`total_count: 0`・2026-09-08 実測）。公開リポと違って、壊れたノートを押しても誰も止めない。しかもローカルVaultへは Obsidian Git プラグインが10分以内に取り込む。**照合を省くと、化けたことにすら気づけない**ので、上の照合は必ず行うこと（照合は防ぐのではなく見つけるだけ）。
-   - push 対象ノートが0件（新規0件・全件重複スキップ・全件検証落ちのいずれか）の場合は、このpushを行わない。
-   - 送信が一時失敗しても生 `git push` には戻らない（403ループ防止）。1〜2回だけ試し、ダメなら諦めて翌ランに回す（取りこぼしたブックマークのノートは、次に reviews を作る夜の手順7.5「取りこぼしの回収」が `note_gaps.py` で拾う。手順8で公開済みなので手順3の選定には入らない＝旧版の「翌晩以降の手順7.5で改めて対象になる」は 2026-09-22 の選定方式の変更以降は成り立っていなかった。重複チェックにより既存ノートは壊されない）。
+     `<` `>` は置き換える記法なので、そのまま打たない。台本は `claude/bmnotes-*` ブランチへ送り、Vaultリポの Actions（`bookmark-notes-publish.yml`）が検査して main に取り込む。
+   - `WRITE_PATH:` `WRITE_COMMIT:` `PUBLISHED:` の行は削らずランのログに残す。`PUBLISHED: yes` は main の中身が手元とバイト一致した印。`PUBLISHED: pending` はブランチまで届いた状態で、**再実行しない**（Actions が処理中か検査に落ちた。落ちた場合は Slack に出てブランチが残る）。
+   - `WRITE_COMMIT: none ...` は何も届いていない。同じコマンドをもう一度だけ実行し、それでも駄目なら諦める（次に reviews を作る夜の手順7.5「取りこぼしの回収」が拾う）。
+   - **この台本以外の方法で Vaultリポに書かない**。自分で `git add`・`git commit`・`git push` をしない（送ったあと Vaultリポに未追跡のノートが残るのは正常。片付けのコミットや別ブランチへの push もしない）。
+   - **最終報告に、送ったノートの数・検査で落ちた数・`PUBLISHED:` の結果を必ず書く**（0件でも「0件」と書く）。
+   - 送るノートが0件（新規0件・全件重複スキップ・全件検査落ちのいずれか）の場合は、この送信を行わない。
 
 ## 制約
 - 完全無人。承認・確認を求めない。
@@ -585,6 +581,6 @@
 - (a) 手順3の選定が1件以上 → `reviews/<TARGET>.html` を生成し、`fetch_facts/<TARGET>.json` とあわせて `main` に push。**`index.html` は push しない**（GitHub Actions が自動再生成する・手順6）。
 - (b) 手順3の選定が0件（対象が無い日）だが、**手順2.6が既存カードを書き直した夜も (b)**（書き直したファイルを送る。）、または**今回のランで `fetch_facts/` 配下に変更が生じた**（`git status --porcelain -- fetch_facts/` で差分あり。改善(attempted)・スタブ書き込み(stub_written)・backfill_ridタグ付け(rid_mismatch)のほか、**手順2.5 の証跡 `fetch_facts/runs/<TARGET>.json` だけが増えた夜も含む**） → reviews は作らず、`fetch_facts/` 配下の実在するものを push する（コミットメッセージ `update: <TARGET> (backfill only)`）。
 - (c) 手順3の選定が0件かつ、今回のランでの `fetch_facts/` 配下への変更も無い（`git status --porcelain -- fetch_facts/` が空）かつ手順2.6の書き直しも無い（`/tmp/card_refresh_files.txt` が空） → 何も push せず正常終了する。**手順2.5 が最初の証跡書き込みに成功していれば証跡が増えるので、通常この分岐には入らない**。入った場合は「手順2.5 を飛ばした」「最初の書き込みに到達する前に止まった」「証跡の書き込みに失敗した（`BACKFILL_EVIDENCE: write_failed`）」のどれかなので、**ランのログと併せて判定する**（分岐そのものは (c) で正しい＝押すものが無いなら押さない）。
-- 手順3の選定が1件以上あった日は、重複チェックでスキップされなかった各レコードについて、スキーマ検証に合格したノートが Vaultリポ `Explore/bookmarks/` に作成され `main` へ push される（1件も新規作成対象が無ければ手順8.5のpushは行わない＝これも正常終了）。
+- 手順3の選定が1件以上あった日は、重複チェックでスキップされなかった各レコードについて、送る前の検査に合格したノートが Vaultリポ `Explore/bookmarks/` に作成され、手順8.5 で送られて `main` に取り込まれる（1件も新規作成対象が無ければ手順8.5の送信は行わない＝これも正常終了）。
 - 2026-08-05 以降に公開済みで Vault にノートが無いブックマークは、次に reviews を作る夜（手順3の選定が1件以上あり、手順5で reviews を作った夜）に、手順7.5「取りこぼしの回収」（`note_gaps.py`・1晩5件まで）でノートが作られ、同じ手順8.5 の push に入る。`NOTE_GAPS:` が `status=ok` 以外（行が出ない・exit が0以外を含む）の夜は回収0件で正常終了。
 - ⚠️ **例外**: 手順3の選定が1件以上でも、手順5の `merge_review.py` が `mode=error`（かつ実行前に `reviews/<TARGET>.html` が存在しなかった＝新規HTML自体の構造検証で弾かれた）だった夜は、`reviews/<TARGET>.html` が作られない。この夜は「選定1件以上」であっても (a) ではなく、`fetch_facts/` 配下の変更有無で (b)/(c) と同じ基準を適用する（reviews が無いので push 対象に含めようがないため）。選定内容は捨てられたわけではなく、翌晩以降 select_targets.py が同じレコードを再度候補にする。

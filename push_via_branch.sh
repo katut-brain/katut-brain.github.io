@@ -27,6 +27,11 @@
 #      時間内に一致しなければ PUBLISHED: pending（ブランチまでは届いている。
 #      検証に落ちた場合は Actions が失敗し、GitHub から失敗メールが届く）。
 #
+# ■ Vault のブックマークノートを送る（2026-12-07・手順8.5）
+#   Vaultリポのクローンのルートで PUSH_VIA_BRANCH_LANE=bookmarks を付けて呼ぶ。送れるのは
+#   Explore/bookmarks/rd-<rid>-<slug>.md だけで、ブランチは claude/bmnotes-*（manifest は載せない。
+#   取り込みと検査は Vaultリポの bookmark-notes-publish.yml）。
+#
 # 本文を argv に置かない・文字列で運ばない。git がディスクのバイト列をそのまま送る。
 #
 # 標準出力の契約（Routine のログで読む行）:
@@ -52,6 +57,14 @@ REMOTE="${PUSH_VIA_BRANCH_REMOTE:-origin}"
 BASE_BRANCH="${PUSH_VIA_BRANCH_BASE:-main}"
 WAIT="${PUSH_VIA_BRANCH_WAIT:-300}"
 ALLOW_RE='^(reviews/[0-9]{4}-[0-9]{2}-[0-9]{2}\.html|fetch_facts/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json|fetch_facts/runs/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json|capture_index\.json|deepdive_state\.json)$'
+
+BRANCH_PREFIX="claude/publish-"
+MANIFEST=1
+if [ "${PUSH_VIA_BRANCH_LANE:-}" = "bookmarks" ]; then
+  ALLOW_RE='^Explore/bookmarks/rd-[0-9]+-[a-z0-9]+(-[a-z0-9]+)*\.md$'
+  BRANCH_PREFIX="claude/bmnotes-"
+  MANIFEST=0
+fi
 
 for p in "$@"; do
   if ! printf '%s\n' "$p" | grep -Eq "$ALLOW_RE"; then
@@ -94,8 +107,10 @@ for p in "$@"; do
   n=$((n+1))
 done
 printf '\n  ]\n}\n' >> "$manifest"
-mblob=$(git hash-object -w -- "$manifest") && git update-index --add --cacheinfo "100644,$mblob,.publish/manifest.json" \
-  || { echo "WRITE_COMMIT: none reason=manifest_failed note=main_untouched"; exit 1; }
+if [ "$MANIFEST" = 1 ]; then
+  mblob=$(git hash-object -w -- "$manifest") && git update-index --add --cacheinfo "100644,$mblob,.publish/manifest.json" \
+    || { echo "WRITE_COMMIT: none reason=manifest_failed note=main_untouched"; exit 1; }
+fi
 
 tree=$(git write-tree) || { echo "WRITE_COMMIT: none reason=write_tree_failed note=main_untouched"; exit 1; }
 commit=$(GIT_AUTHOR_NAME="${GIT_AUTHOR_NAME:-katut-brain}" GIT_AUTHOR_EMAIL="${GIT_AUTHOR_EMAIL:-katut-brain@users.noreply.github.com}" \
@@ -104,7 +119,7 @@ commit=$(GIT_AUTHOR_NAME="${GIT_AUTHOR_NAME:-katut-brain}" GIT_AUTHOR_EMAIL="${G
   || { echo "WRITE_COMMIT: none reason=commit_failed note=main_untouched"; exit 1; }
 unset GIT_INDEX_FILE
 
-branch="claude/publish-$(date -u +%Y%m%d%H%M%S)-$$"
+branch="$BRANCH_PREFIX$(date -u +%Y%m%d%H%M%S)-$$"
 if ! git push -q "$REMOTE" "$commit:refs/heads/$branch" >&2 2>&1; then
   echo "WRITE_COMMIT: none reason=push_failed note=main_untouched"
   exit 1

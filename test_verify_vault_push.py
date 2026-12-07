@@ -528,7 +528,7 @@ class TestArgsAndErrors(unittest.TestCase):
 
 
 class TestRoutinePrompt(unittest.TestCase):
-    """手順書（cloud_routine_prompt.md）の手順8.5 がこのスクリプトを正しい形で呼んでいること。"""
+    """手順書の手順8.5 が、Vault へはブランチ経由の台本だけで送ること（2026-12-07・push_files の廃止）。"""
 
     def setUp(self):
         with io.open(os.path.join(REPO_DIR, "cloud_routine_prompt.md"), encoding="utf-8") as fh:
@@ -537,33 +537,11 @@ class TestRoutinePrompt(unittest.TestCase):
         self.assertIsNotNone(m, "手順8.5 の節が見つからない")
         self.step = m.group(0)
 
-    def test_step_8_5_uses_this_script_with_repo_dir(self):
-        cmds = [l.strip() for l in self.step.splitlines()
-                if l.strip().startswith("python3 verify_vault_push.py")]
-        self.assertTrue(cmds, "手順8.5 に verify_vault_push.py の呼び出しが無い")
-        for c in cmds:
-            self.assertIn("--repo-dir ", c)
-
-    def test_step_8_5_completion_needs_status_ok_and_exit_0(self):
-        # 「status=failed でも exit を見落として完了扱い」を手順書の側でも塞ぐ
-        line = next((l for l in self.step.splitlines() if "完了と言えるのは" in l), "")
-        for word in ("verify=match", "status=ok", "exit 0"):
-            self.assertIn(word, line)
-        self.assertIn("UNCHECKED", self.step)
-        self.assertIn("GIVEUP", self.step)
-        self.assertIn("今夜押したノート全部", self.step)
-        # 照合できなかった件を残す書式・スクリプトが走らなかったときの扱い・最終報告
-        self.assertIn("verify=UNCHECKED reason=<理由>", self.step)
-        self.assertIn("verify=UNCHECKED reason=verify_not_run", self.step)
-        self.assertIn("最終報告に、押したノートの数・照合した数（`total=`）・`GIVEUP` と `UNCHECKED` の件数を必ず書く", self.step)
-        # 渡し漏れの検知: total と押した数の突き合わせ
-        self.assertIn("`total=` が今夜 `push_files` で押したノートの数", line)
-        self.assertIn("verify=UNCHECKED reason=not_listed", self.step)
-        self.assertIn("実行するのは公開リポのディレクトリ", self.step)
-
-    def test_step_8_5_no_longer_uses_cwd_relative_verify(self):
-        self.assertNotIn("push_via_api.sh --verify-only katut-brain/obsidian-vault", self.step)
-
+    def test_step_8_5_sends_via_branch_script(self):
+        self.assertIn('PUSH_VIA_BRANCH_LANE=bookmarks bash "$SITE_DIR/push_via_branch.sh" "bookmark notes: ', self.step)
+        self.assertIn("`push_files` は使わない", self.step)
+        for word in ("PUBLISHED: yes", "PUBLISHED: pending", "WRITE_COMMIT: none", "再実行しない"):
+            self.assertIn(word, self.step)
 
 if __name__ == "__main__":
     unittest.main()

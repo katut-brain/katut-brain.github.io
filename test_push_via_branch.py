@@ -157,5 +157,19 @@ class PushViaBranchTest(unittest.TestCase):
         self.assertIn("PUBLISHED: yes", r.stdout)
 
 
+    def test_bookmarks_lane(self):
+        rel = "Explore/bookmarks/rd-123-some-note.md"
+        self.write(rel, "---\nraindrop_id: 123\n---\n本文\n")
+        env = dict(self.env, PUSH_VIA_BRANCH_LANE="bookmarks")
+        r = run(["bash", SCRIPT, "bookmark notes: 2026-12-02 (1件)", rel], self.work, env=env)
+        self.assertIn("branch=claude/bmnotes-", r.stdout)
+        ref = run(["git", "for-each-ref", "--format=%(refname)", "refs/heads/claude/"], self.remote).stdout.strip()
+        diff = run(["git", "diff", "--name-only", "main", ref], self.remote).stdout.split()
+        self.assertEqual(diff, [rel])  # manifest は載せない
+        for bad in ("reviews/2026-09-01.html", "captures.json", "Explore/bookmarks/x.md"):
+            self.write("Explore/bookmarks/x.md", "x")
+            r = run(["bash", SCRIPT, "m", bad], self.work, env=env, check=False)
+            self.assertEqual(r.returncode, 2, bad)
+
 if __name__ == "__main__":
     unittest.main()
