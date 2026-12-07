@@ -1,0 +1,9 @@
+{
+  "base": "617109744aa69a0c564fa1c7aec5dbbd0d1c65db",
+  "message": "update: 2026-12-07",
+  "files": [
+    {"path": "fetch_facts/2026-12-07.json", "blob": "bad8bd8ae3ffd51e82305b8ffe6ce3c47c167752", "sha256": "31796cc97b9f1921f611113f0ba92c00174d518c2b30cc6cc2450ef98d0b9944", "bytes": 35096},
+    {"path": "fetch_facts/runs/2026-12-07.json", "blob": "65a35023c13a5477cece24abcfe4da583b1834ec", "sha256": "6574968e7bbbfb8fbcdbeea1ac614f04bf5f3b1398ae6378f19eac2ac2291192", "bytes": 478},
+    {"path": "reviews/2026-12-07.html", "blob": "4cf26f7cf5d24cd967459040f5a82fd515a06f6e", "sha256": "46e58f249b44b86c4b18a4786a0cba0c1c02f99a4e3fd48caa494534ed7a4f00", "bytes": 28217}
+  ]
+}
