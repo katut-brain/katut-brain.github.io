@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-08 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style></head><body>
+<div class="wrap">
+<a class="back" href="../index.html">← 戻る</a>
+<h1>2026-12-08 の振り返り</h1>
+<div class="meta">AIに3Dツールを操作させる制作記録と、Claude周辺の運用ネタが中心の30件（Instagram Reel 10件・X 20件）</div>
+
+<section class="summary">
+<h2>まとめ</h2>
+<p>今回の保存を貫くのは「AIに手を動かさせたとき、人は何を握り続けるのか」という問いです。Blenderを一度も手で触らず50回の指示で書斎を作った事例、Unityの街は頼み方が9割という手順、BlenderからUE5へ移す精度を詰める報告など、制作の核心が操作から指示と確認へ移っています。一方でClaude Codeの既定設定が頼まれずにバグ報告の下書きを作る件や、判断はLLM・定型はスクリプトという線引きなど、道具を信頼しすぎない運用の話も並びました。</p>
+<p>ドメインをまたぐ接続としては、建築ビジュアライゼーション（Rhino植栽、Photoshop講座）とAI制作が同じ保存群に入り、「作りたい」軸が強く活性化した日でした。前日以前の保存17件を含む。</p>
+<ul class="pts">
+<li><b>操作から指示・確認へ</b>：Blender手操作0回で書斎を作る事例は、制作者の価値が操作技能から指示の設計と検収へ移るという含意がある。</li>
+<li><b>つなぎ方が成果を決める</b>：Unity公式プラグインで繋ぎ、まず読むだけの依頼で確かめる手順は、権限を段階的に開く設計の見本になる。</li>
+<li><b>信頼の線引き</b>：既定でバグ報告下書きを作る挙動と、LLMに残す判断の線引きは、どこまで任せるかの問いを具体にする。</li>
+</ul>
+<div class="q"><b>次に考える問い：</b>指示の精度が成果の9割を決めるなら、建築の設計者は「頼み方」のどこに設計意図を残すのか。</div>
+</section>
+
+<h2>🔎 深掘り（関連記事）</h2>
+<section class="notes">
+<div class="ntag">AIにBlenderを操作させる制作</div>
+<ul class="ilist">
+<li><a href="https://www.meshy.ai/tutorials/blender-mcp-guide" target="_blank" rel="noopener"><b>blender mcp guide</b></a> <span>→ Claudeが書くスクリプトだけでは「完成資産ではなくブロックアウト」止まりで、細部のある資産には生成サービスとの併用が要るという。書斎の事例の「65の工夫」は、この差を埋める作業だと読める。</span></li>
+<li><a href="https://github.com/ahujasid/blender-mcp" target="_blank" rel="noopener"><b>ahujasid/blender-mcp</b></a> <span>→ Blender内のソケットサーバーとMCPサーバーの2部構成で、LLMの命令をBlenderへ中継する。保存された事例の土台となる仕組み。</span></li>
+</ul>
+</section>
+
+<h2>🏗️ 建築・3D・ビジュアライゼーション（14件）</h2>
+<div class="cards">
+<div class="vcard">
+<a class="vlink" href="https://www.instagram.com/reel/Dgnd_tCpNFk/?jplx=MW0zNHFkbnNiM2k4cg==" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://scontent-fra3-2.cdninstagram.com/v/t51.82787-15/944756596_18029939279925888_6558088991470489504_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=111&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=Pr1i3fQVOTQQ7kNvwERcbj4&amp;_nc_oc=AdpW6zJVSWxmii1-YNTm55DjNI4yxByeYSWU32lfuS1mJwRqqHklURH7DKNKSKh5i7o&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-2.cdninstagram.com&amp;_nc_gid=uHU47Ly4bOIxnoaL1C1MEA&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVBAAAAA&amp;oh=00_AQWQVd9K4n-A_whtPDi05l69MtHCsfqE-7_rHmVConZOrw&amp;oe=6B1BE9A3" onerror="this.remove()"><span class="ph">Instagram</span></div>
+<div class="vbody"><div class="vtitle">Rhinoで植栽を一括で動かす「Landscape Essentials」</div><div class="vdesc">パーゴラの線を引き伸ばすと植物がついてくる、Rhino(Windows)用の植栽ツール。軽量モデル53点と植栽ツール付きで、植栽をいつも最後に回して時間が足りなくなる悩みから作ったという。※動画の内容は未取得。</div><div class="vsaved">保存 12/7 11:36</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/Dgnd_tCpNFk/?jplx=MW0zNHFkbnNiM2k4cg==" data-title="Rhinoで植栽を一括で動かす「Landscape Essentials」" data-rid="1958130271">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/shion_takk/status/2123332739390902769?a=OvHlzeZiQUFYr5Rw2eM&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://pbs.twimg.com/media/HXTVVxWacAAoZK-?format=webp&amp;name=large" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">AI×Blenderで3Dシーンを本物っぽくする65の工夫</div><div class="vdesc">Opus 5.5にBlenderを操作させて作った「架空の書斎」の制作記録。人がBlenderを手で触った回数は0回、指示はプロンプト50回（多くは音声入力）。リアルに見せるための65の工夫を無料公開している。</div><div class="vsaved">保存 12/7 12:29</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/shion_takk/status/2123332739390902769?a=OvHlzeZiQUFYr5Rw2eM&amp;s=12" data-title="AI×Blenderで3Dシーンを本物っぽくする65の工夫" data-rid="1958155001">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/kakudrop/status/2129723652858065277?a=UB3lG8FCMim2D9SE9u4&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://jf.x.com/images/media-preview/2129723652858065277" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">4DGSで撮った人物をBlenderに置きGen AIへ渡すprevis</div><div class="vdesc">4D撮影した人間をBlenderに配置し、virtucamera2で本物のカメラシェイクを転送。頬に触れる・手首を握る・目線が泳ぐといった、ジオメトリでは難しい演技を取り入れた。※動画の内容は未取得。</div><div class="vsaved">保存 12/7 18:04</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/kakudrop/status/2129723652858065277?a=UB3lG8FCMim2D9SE9u4&amp;s=12" data-title="4DGSで撮った人物をBlenderに置きGen AIへ渡すprevis" data-rid="1958454913">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/claudecode_love/status/2129783961010524284?a=v3riZHH7vwoTxKUq1Ao&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://jf.x.com/images/media-preview/2129783961010524284" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">Opus 5.5でUnityの街を作るのは頼み方が9割</div><div class="vdesc">崖の上の城と木組みの家、帆船の並ぶ港町をOpus 5.5・Blender・Unityで作った事例。Unity公式のClaude Code用プラグインで繋ぎ、まず「見るだけ」の依頼で接続を確かめる手順まで、順番に書かれている。※動画の内容は未取得。</div><div class="vsaved">保存 12/7 21:24</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/claudecode_love/status/2129783961010524284?a=v3riZHH7vwoTxKUq1Ao&amp;s=12" data-title="Opus 5.5でUnityの街を作るのは頼み方が9割" data-rid="1958601643">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/nokonoko_1203/status/2129729015036723227?a=OQqlXWxwitLh-7mzmpQ&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fnokonoko_1203%2Fstatus%2F2129729015036723227%3Fa%3DOQqlXWxwitLh-7mzmpQ%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">国交省がMCPで地理空間データを提供、統合が課題に</div><div class="vdesc">PLATEAUや国土交通データプラットフォームに加え、地理空間MCP Server（α版）が出るなど、MCP経由のデータ提供が増えすぎて統合が必要なフェーズに入った、という「ジオAI」の指摘。</div><div class="vsaved">保存 12/7 21:25</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/nokonoko_1203/status/2129729015036723227?a=OQqlXWxwitLh-7mzmpQ&amp;s=12" data-title="国交省がMCPで地理空間データを提供、統合が課題に" data-rid="1958602322">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/undomasatoshi/status/2129499436569210890?a=nGTvIMDUE6-mePzG4mQ&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fundomasatoshi%2Fstatus%2F2129499436569210890%3Fa%3DnGTvIMDUE6-mePzG4mQ%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">一級建築士の暗記カード3600問をGitHubで公開</div><div class="vdesc">学科試験の勉強で作った暗記カード「キーワードで覚える一級建築士3600問」(ArchQA)を公開。これから整備して書籍化まで持っていきたいとのこと。</div><div class="vsaved">保存 12/7 21:30</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/undomasatoshi/status/2129499436569210890?a=nGTvIMDUE6-mePzG4mQ&amp;s=12" data-title="一級建築士の暗記カード3600問をGitHubで公開" data-rid="1958604664">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/hayashimon1/status/2129555932346712418?a=aMEZQCIcnjFqS5o_fl4&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://jf.x.com/images/media-preview/2129555932346712418" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">BlenderMCPで作ったシーンをUE5へ完全移行</div><div class="vdesc">モデルとシーン作成はClaudeを鍛えて成熟し、今はUEへの移行精度を詰めている段階。手を動かすのはClaudeで、人は指示と確認。ただしコツは必要だったという。※動画の内容は未取得。</div><div class="vsaved">保存 12/7 21:31</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/hayashimon1/status/2129555932346712418?a=aMEZQCIcnjFqS5o_fl4&amp;s=12" data-title="BlenderMCPで作ったシーンをUE5へ完全移行" data-rid="1958605097">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/marurur/status/2129417397404840420?a=_NsVztEVorWC6bknU6Q&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://jf.x.com/images/media-preview/2129417397404840420" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">Claude Codeに一昼夜任せ、地表の写真で3Dモデルの質が上がった</div><div class="vdesc">Spirula Studioというソフトを使うようになり、地表付近の写真も活用できて3Dモデルの品質が大きく改善したという報告。本文は取得していないため、タイトルの範囲の要約。</div><div class="vsaved">保存 12/7 21:34</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/marurur/status/2129417397404840420?a=_NsVztEVorWC6bknU6Q&amp;s=12" data-title="Claude Codeに一昼夜任せ、地表の写真で3Dモデルの質が上がった" data-rid="1958606425">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://www.instagram.com/reel/DgGBNZwhcj1/?fqnt=MWlyYzVsdzdwbjQxaw==" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://scontent-cdg6-1.cdninstagram.com/v/t51.82787-15/926362330_1008202658376129_6948533291207818683_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=RE09teQ2xasQ7kNvwHzjRMy&amp;_nc_oc=Adr50lFcRtSCZTIV1BeY2vbF619iOB-NYKCzEI3ECoEorHEt_5h_z30gf6T7oA3gEhI&amp;_nc_zt=23&amp;_nc_ht=scontent-cdg6-1.cdninstagram.com&amp;_nc_gid=HdIhnuqntdP6C4LePmAjoA&amp;_nc_ss=7bb02&amp;_nc_ct=FQQ1Ciw8FQoVDAAAAA&amp;oh=00_AQXENULedbsKLxZYVd2dDkb_skOCz05UljZu7VfpDrLIUw&amp;oe=6B1D61DE" onerror="this.remove()"><span class="ph">Instagram</span></div>
+<div class="vbody"><div class="vtitle">Photoshopで芝生を作る（Isométrika）</div><div class="vdesc">建築ビジュアライゼーション向けにPhotoshopでの芝の表現を紹介するリール。キャプションは短い。※動画の内容は未取得。</div><div class="vsaved">保存 12/8 13:13</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgGBNZwhcj1/?fqnt=MWlyYzVsdzdwbjQxaw==" data-title="Photoshopで芝生を作る（Isométrika）" data-rid="1959659219">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/preda2005/status/2129963278264893600?a=l1kcGJrDlRcumw9UjJ0&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://jf.x.com/images/media-preview/2129963278264893600" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">「2,559棟、すべて実データ」</div><div class="vdesc">タイトルは実データの建物2,559棟という趣旨。今回は本文を取得していないため、何の可視化かは不明。</div><div class="vsaved">保存 12/8 13:56</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/preda2005/status/2129963278264893600?a=l1kcGJrDlRcumw9UjJ0&amp;s=12" data-title="「2,559棟、すべて実データ」" data-rid="1959680908">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://www.instagram.com/reel/DgpQ43NMA1k/?fqnt=MWExNzJpMWlnbXZseA==" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t51.82787-15/944652964_1191722790207199_7407303796228960554_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=111&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=Bsrd-HioaZ8Q7kNvwGFTcQH&amp;_nc_oc=AdpJo5cmCK5xXpIwM7OVvt-5kyqv96FLhDUBBvZ8ABAf1OHxglIpVlP6_l9DdnUnqyU&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-1.cdninstagram.com&amp;_nc_gid=HULujUX0l_rJqFQvHPoD_A&amp;_nc_ss=7bb02&amp;_nc_ct=FQQ1Ciw8FQoVDAAAAA&amp;oh=00_AQX8llVlFexwOAjX--rLk2KAKQQPGNdUcHORG752GKtw_g&amp;oe=6B1D5F35" onerror="this.remove()"><span class="ph">Instagram</span></div>
+<div class="vbody"><div class="vtitle">Procreateのハーフトーン印刷風ブラシと木の日イラスト</div><div class="vdesc">Pavel（Vintage Voyage）の投稿。ハーフトーン印刷風ブラシと手描きパターンブラシを使う手順PDFをPatreonで提供し、無料の水彩ブラシも配布している。※動画の内容は未取得。</div><div class="vsaved">保存 12/8 14:14</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgpQ43NMA1k/?fqnt=MWExNzJpMWlnbXZseA==" data-title="Procreateのハーフトーン印刷風ブラシと木の日イラスト" data-rid="1959686285">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://www.instagram.com/reel/Df5JMsihexO/?bqrl=MTEyYTBxNWdmcmh3MQ==" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://scontent-cdg4-2.cdninstagram.com/v/t51.82787-15/917866237_2653074781879635_5173317643483141581_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=111&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=kZBzaL-qHvAQ7kNvwElC-AM&amp;_nc_oc=AdrLVPmCLntsnnnSQ5c7iqF27zlZH9BmwQqeW1itv_iwoWwA_M8jJC2m8qMn0BodSNU&amp;_nc_zt=23&amp;_nc_ht=scontent-cdg4-2.cdninstagram.com&amp;_nc_gid=-rRmgrsm21Q2Vnm6bFrpSQ&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVDAAAAA&amp;oh=00_AQUUnZ2sZoM4QwTynv0hNu_wfyopEsIo4J0plhXoOStscg&amp;oe=6B1D5FCB" onerror="this.remove()"><span class="ph">Instagram</span></div>
+<div class="vbody"><div class="vtitle">Photoshopでのテクスチャ転写のコツ（Isométrika）</div><div class="vdesc">建築イラスト向けに、Photoshopでの転写（トランスファー）のコツを紹介するリール。キャプションは短い。※動画の内容は未取得。</div><div class="vsaved">保存 12/8 14:15</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/Df5JMsihexO/?bqrl=MTEyYTBxNWdmcmh3MQ==" data-title="Photoshopでのテクスチャ転写のコツ（Isométrika）" data-rid="1959686386">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://www.instagram.com/reel/DgRLCZdBK0i/?hvrq=MWFhNGpkdnJnbnE2Mg==" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://scontent-cdg4-3.cdninstagram.com/v/t51.71878-15/936025686_1933737827612506_6628483614382038110_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=100&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=-FZCir1J8jIQ7kNvwFR_Dp6&amp;_nc_oc=Adr9-DY8vsFhjwVTH_uUUl3D_D5Rmyd9LsQCE_Zh1xMSuTVFfJDxNL5yU4h7Kvk9Rso&amp;_nc_zt=23&amp;_nc_ht=scontent-cdg4-3.cdninstagram.com&amp;_nc_gid=6StAVPSPtf_9mCdmCBff4g&amp;_nc_ss=7bb02&amp;_nc_ct=FQQ1Ciw8FQoVDgAAAA&amp;oh=00_AQW3i1eXxYEZV9QpFSogT1UQ7G5sNJSjNRtGs29fS7CrUA&amp;oe=6B1D4FB9" onerror="this.remove()"><span class="ph">Instagram</span></div>
+<div class="vbody"><div class="vtitle">建築イラスト＋ダイアグラムのPhotoshop講座（12/12・12/19）</div><div class="vdesc">Photoshopのポストプロダクションで雰囲気ある建築イラストと、プロジェクトを見せる図解を作る講座。ライブ9:30〜12:30（メキシコ時間）、録画と素材付き、定員あり。※動画の内容は未取得。</div><div class="vsaved">保存 12/8 14:30</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgRLCZdBK0i/?hvrq=MWFhNGpkdnJnbnE2Mg==" data-title="建築イラスト＋ダイアグラムのPhotoshop講座（12/12・12/19）" data-rid="1959690946">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/sdotdevjp/status/2129820825293570192?a=kzzobpqhVfsLA_VIPxc&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://jf.x.com/images/media-preview/2129820825293570192" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">Google Maps MCPが登場</div><div class="vdesc">Google Maps MCP登場を知らせる投稿。今回は本文を取得していないため詳細は未確認。</div><div class="vsaved">保存 12/8 20:11</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/sdotdevjp/status/2129820825293570192?a=kzzobpqhVfsLA_VIPxc&amp;s=12" data-title="Google Maps MCPが登場" data-rid="1959881237">💬 AIと話す</button>
+</div>
+</div>
+<h2>🤖 AI活用・ツール（16件）</h2>
+<div class="cards">
+<div class="vcard">
+<a class="vlink" href="https://www.instagram.com/reel/DfaHXPCzsnd/?fqnt=MXF0d3ZjbmdiZG44ZA==" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://scontent-fra3-2.cdninstagram.com/v/t51.82787-15/889868723_18640896805043155_2597239727710112468_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=e-0O9xsli_4Q7kNvwEkHXJW&amp;_nc_oc=Ado8QAXqV64r5IF_-c0P0WfIzwI70oFlecUkXl7WBrHS_9vzX2Zj0RueXkTK6elH33U&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-2.cdninstagram.com&amp;_nc_gid=zFDDXw0tZXtR-RXBFmD6YQ&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVBAAAAA&amp;oh=00_AQUnnyxi_aVjukHWUrm0K79YpFBpJrtVdG11PaIaTKXVKg&amp;oe=6B1BD569" onerror="this.remove()"><span class="ph">Instagram</span></div>
+<div class="vbody"><div class="vtitle">Blenderを話しかけて動かし90年代の寝室を作る</div><div class="vdesc">Astraを繋いだBlenderで、モデリング・照明・カメラ・シミュレーションまで会話だけで構築。参照画像の90年代の寝室から始め、アニメーションまで押し進めた。スキルはClaudeとCodexの両方で使える。※動画の内容は未取得。</div><div class="vsaved">保存 12/7 11:37</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DfaHXPCzsnd/?fqnt=MXF0d3ZjbmdiZG44ZA==" data-title="Blenderを話しかけて動かし90年代の寝室を作る" data-rid="1958130321">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://www.instagram.com/reel/DgnOcFzz0pS/?dmpr=aWxhYjUyaGF3Mm12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t51.82787-15/946258888_18137711122781838_3945687358267723354_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=2_zPCpxBZ4cQ7kNvwHJkvYA&amp;_nc_oc=AdoZdWdKV7wyS2Dg5sGG0z8AltDHyWgcLH1tLykCGCfPl5duAblal0odq6kQedygAjI&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-1.cdninstagram.com&amp;_nc_gid=eaUxDOOVUiJAhBwg5IZxPQ&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVDgAAAA&amp;oh=00_AQX4hgP8URaflBM8B5sDa6ZIpxVRHNAVQgvGs6XYYr9Yug&amp;oe=6B1BD6E0" onerror="this.remove()"><span class="ph">Instagram</span></div>
+<div class="vbody"><div class="vtitle">AIに残す仕事と、スクリプトで置き換える仕事の線引き</div><div class="vdesc">メールを読んで仕分けるような人間的な判断はLLMに残し、判断のいらない毎日の定型処理はスクリプト化する。そうするとトークンを温存でき、考えてほしい時に使えるという整理。※動画の内容は未取得。</div><div class="vsaved">保存 12/7 11:37</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgnOcFzz0pS/?dmpr=aWxhYjUyaGF3Mm12" data-title="AIに残す仕事と、スクリプトで置き換える仕事の線引き" data-rid="1958130621">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/_ryu15_/status/2128725141391876231?a=-ISb1dK1o1W2GdygkBI&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://pbs.twimg.com/media/HYq_a75b0AAm5gw?format=webp&amp;name=large" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">Gemini 4 Neonのサブエージェント10体で推論エンジンを作る</div><div class="vdesc">web版Gemini 4 Neonは別枠で使えるため、サブエージェント10体のスウォームに最強エンジンを作らせる試み。Prefill 4000tok/s・Decode 140tok/sまで出ていると報告している。</div><div class="vsaved">保存 12/7 12:38</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/_ryu15_/status/2128725141391876231?a=-ISb1dK1o1W2GdygkBI&amp;s=12" data-title="Gemini 4 Neonのサブエージェント10体で推論エンジンを作る" data-rid="1958164704">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/zunao_mgceo/status/2129497871817056685?a=VYA_is-sZ7DBHJYKhGk&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://pbs.twimg.com/media/HY1-_zwboAAn_N1?format=webp&amp;name=large" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">Claude DuetとMetaのMuseを連携させ、AI間の伝書鳩をやめた</div><div class="vdesc">これまでClaudeとMuseの間でコピペを繰り返していたが、スマホのDuetに頼むとMacがMuseに連絡して返事を持ち帰る形に。人がやるのはMuseの予約確認の承認だけ。プロンプト付きの解説。</div><div class="vsaved">保存 12/7 18:04</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/zunao_mgceo/status/2129497871817056685?a=VYA_is-sZ7DBHJYKhGk&amp;s=12" data-title="Claude DuetとMetaのMuseを連携させ、AI間の伝書鳩をやめた" data-rid="1958454757">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/cnemalek/status/2129632334282633500?a=4sdpAZ6YE_fyj55DaL4&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://pbs.twimg.com/media/HY35UUBawAA-1du?format=webp&amp;name=large" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">Claudeに図解を描かせるDiagram Design（アラビア語の紹介）</div><div class="vdesc">手作業の図表づくりをやめ、Claudeに自社の色とフォントで図を描かせるツール。フロー図・組織図・ガント・ファネル・タイムラインなど52種類以上に対応するという紹介。</div><div class="vsaved">保存 12/7 19:38</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/cnemalek/status/2129632334282633500?a=4sdpAZ6YE_fyj55DaL4&amp;s=12" data-title="Claudeに図解を描かせるDiagram Design（アラビア語の紹介）" data-rid="1958515033">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/db_goyoung/status/2129733469777658070?a=leq-zux8hfhF_nqfZRU&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fdb_goyoung%2Fstatus%2F2129733469777658070%3Fa%3Dleq-zux8hfhF_nqfZRU%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">Claude Codeの既定設定が、頼まれずにバグ報告の下書きを作る件</div><div class="vdesc">ツールが繰り返し失敗すると、Claudeが ~/.claude/feedback/drafts/ にバグ報告の下書きを自動作成する機能が既定でオン、という韓国語の注意喚起。Hacker Newsで話題になった経緯と、止め方の確認を促している。</div><div class="vsaved">保存 12/7 21:27</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/db_goyoung/status/2129733469777658070?a=leq-zux8hfhF_nqfZRU&amp;s=12" data-title="Claude Codeの既定設定が、頼まれずにバグ報告の下書きを作る件" data-rid="1958603501">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/codexneo4/status/2129411758876205068?a=JXmPGjpsBRW4sAFC89k&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://jf.x.com/images/media-preview/2129411758876205068" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">「うぉおおお‼️」だけのX投稿（本文は未取得）</div><div class="vdesc">タイトルが感嘆のみで、今回は本文を取得していないため内容は不明。</div><div class="vsaved">保存 12/7 21:32</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/codexneo4/status/2129411758876205068?a=JXmPGjpsBRW4sAFC89k&amp;s=12" data-title="「うぉおおお‼️」だけのX投稿（本文は未取得）" data-rid="1958605429">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/seaartumiko/status/2129473619399205324?a=dHa4x5QkZXRxPcsY77c&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fseaartumiko%2Fstatus%2F2129473619399205324%3Fa%3DdHa4x5QkZXRxPcsY77c%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">「これはすごい！😳」のX投稿（本文は未取得）</div><div class="vdesc">タイトルが感想のみで、今回は本文を取得していないため内容は不明。</div><div class="vsaved">保存 12/7 21:35</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/seaartumiko/status/2129473619399205324?a=dHa4x5QkZXRxPcsY77c&amp;s=12" data-title="「これはすごい！😳」のX投稿（本文は未取得）" data-rid="1958607249">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/nolarth/status/2129944412457496828?a=nU6tNCc34svwpTShjhI&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://jf.x.com/images/media-preview/2129944412457496828" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">「史上最高のAIモデルが来る」と主張するトルコ語の投稿</div><div class="vdesc">タイトルは「最高のAIモデルが来ると主張する」という趣旨。今回は本文を取得していないため、どのモデルを指すかは不明。</div><div class="vsaved">保存 12/8 04:35</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/nolarth/status/2129944412457496828?a=nU6tNCc34svwpTShjhI&amp;s=12" data-title="「史上最高のAIモデルが来る」と主張するトルコ語の投稿" data-rid="1959124906">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/shnhrtkyk/status/2130093087397654995?a=JX8Lj6pIlhVuqf9kICA&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://pbs.twimg.com/media/HY-cAcmbQAAAD3A?format=webp&amp;name=large" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">「なるほどねえ。」のX投稿（本文は未取得）</div><div class="vdesc">タイトルが感想のみで、今回は本文を取得していないため内容は不明。</div><div class="vsaved">保存 12/8 13:56</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/shnhrtkyk/status/2130093087397654995?a=JX8Lj6pIlhVuqf9kICA&amp;s=12" data-title="「なるほどねえ。」のX投稿（本文は未取得）" data-rid="1959681021">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://www.instagram.com/reel/DeW8a0tp7L1/?knvt=MWlnN2R6ejl2MGNrNQ==" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://scontent-cdg4-2.cdninstagram.com/v/t51.82787-15/843205669_17905127802573018_4437673490709488852_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=OuzooeojslUQ7kNvwE546i6&amp;_nc_oc=Adq5kob_bNjH-6avYiylehNLAmQnjHesfZJU91ITYF3d0GhhDE7WtT-7A7E8SDv4yk8&amp;_nc_zt=23&amp;_nc_ht=scontent-cdg4-2.cdninstagram.com&amp;_nc_gid=x0xvb9DM_vu4j3AxJoEXTQ&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVBAAAAA&amp;oh=00_AQVbOOvel_EkW4pjUgkusUIUKa0RTZI1FgdXiTCp5VusgA&amp;oe=6B1D52F3" onerror="this.remove()"><span class="ph">Instagram</span></div>
+<div class="vbody"><div class="vtitle">ノルウェーの峡谷でクジラが近づきすぎた、ワンカット生成</div><div class="vdesc">最終映像はSeedance 2.5、中段はBlenderのグレー形状ブロッキング、下段はiPhoneでカメラを回す操作と、制作過程を3段で見せる。ブレイクダウンはコメントでDM。※動画の内容は未取得。</div><div class="vsaved">保存 12/8 14:23</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DeW8a0tp7L1/?knvt=MWlnN2R6ejl2MGNrNQ==" data-title="ノルウェーの峡谷でクジラが近づきすぎた、ワンカット生成" data-rid="1959689103">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://www.instagram.com/reel/Df67jBvgGlD/?evlk=ajZ4bTFqbjZreThz" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t51.82787-15/917282956_18118803286879608_3443490017206069212_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=A34rcWLaTbsQ7kNvwGsOYY8&amp;_nc_oc=Adr9iS0qsSQayhL2iWpXRIiW_WrgSJmv_QkBNem1q95YOow9ad6kv6obBhmJjR21Tfc&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-1.cdninstagram.com&amp;_nc_gid=tsVhcMiuYkjf5lhrejXETQ&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVDAAAAA&amp;oh=00_AQVH3rRAeW1mUdrmUFZg2X4CRkvIontH08uurxA7M0UCrw&amp;oe=6B1D756A" onerror="this.remove()"><span class="ph">Instagram</span></div>
+<div class="vbody"><div class="vtitle">Higgsfieldが無料で使えるという紹介</div><div class="vdesc">キャプションは「Higgsfieldが無料で使えます」の一言とタグのみ。※動画の内容は未取得。</div><div class="vsaved">保存 12/8 14:24</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/Df67jBvgGlD/?evlk=ajZ4bTFqbjZreThz" data-title="Higgsfieldが無料で使えるという紹介" data-rid="1959689454">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/neka_nat/status/2130102887426695227?a=CDEojJ31P_cvdCJrjro&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://pbs.twimg.com/card_img/2130123071294222336/QTWd9dsZ?format=jpg&amp;name=medium" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">「リポジトリのクローン数が伸びている原因」の投稿</div><div class="vdesc">タイトルのみ取得。何のリポジトリかは今回は取得できていない。</div><div class="vsaved">保存 12/8 20:10</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/neka_nat/status/2130102887426695227?a=CDEojJ31P_cvdCJrjro&amp;s=12" data-title="「リポジトリのクローン数が伸びている原因」の投稿" data-rid="1959879425">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/k_ai_work/status/2130077125634097288?a=lAGwmb0nXLe5rEJSkMo&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://pbs.twimg.com/media/HY-N1xrasAETHX1?format=webp&amp;name=large" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">Claude Duetの活用法16選（そのまま真似できる）</div><div class="vdesc">Claude Duetを使い倒している人の使い方を16個まとめた投稿。今回は本文を取得していないため中身は未確認。</div><div class="vsaved">保存 12/8 20:28</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/k_ai_work/status/2130077125634097288?a=lAGwmb0nXLe5rEJSkMo&amp;s=12" data-title="Claude Duetの活用法16選（そのまま真似できる）" data-rid="1959888287">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://x.com/codexneo4/status/2130197434643193964?a=FR1AdZRh5TCcaTPZFOg&amp;s=12" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://jf.x.com/images/media-preview/2130197434643193964" onerror="this.remove()"><span class="ph">X</span></div>
+<div class="vbody"><div class="vtitle">「これは流石にやばぁぁぁい‼️」のX投稿（本文は未取得）</div><div class="vdesc">タイトルが感嘆のみで、今回は本文を取得していないため内容は不明。</div><div class="vsaved">保存 12/8 23:20</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://x.com/codexneo4/status/2130197434643193964?a=FR1AdZRh5TCcaTPZFOg&amp;s=12" data-title="「これは流石にやばぁぁぁい‼️」のX投稿（本文は未取得）" data-rid="1960016388">💬 AIと話す</button>
+</div>
+<div class="vcard">
+<a class="vlink" href="https://www.instagram.com/reel/DgrtviqTl-N/?lqvp=MWx6NnRseWs4dTBwcQ==" target="_blank" rel="noopener">
+<div class="thumb"><img src="https://scontent-cdg4-1.cdninstagram.com/v/t51.82787-15/952349621_1703145188491505_7376275995489512025_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=110&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=lJE8ns3D6yMQ7kNvwGlWy7U&amp;_nc_oc=Adqnu_iSzUnxLApw1JuT9iPinz8aD6AychZmvI2Lqik2KmnYcHPIaneTDSkzxzzdSSU&amp;_nc_zt=23&amp;_nc_ht=scontent-cdg4-1.cdninstagram.com&amp;_nc_gid=H2hfN7f4vJ4hp-S43Dme0Q&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVDAAAAA&amp;oh=00_AQUxjletZTfMcq35ZqRAH4OoUIh_HRc_k1XXfavyAy5fqQ&amp;oe=6B1DE4DA" onerror="this.remove()"><span class="ph">Instagram</span></div>
+<div class="vbody"><div class="vtitle">Claudeに入れる11個のトレーダースキルで架空資金のデイトレ</div><div class="vdesc">買いパターン探索・速報追跡・損切り/目標ライン設定などを備え、過去値動きで1万回シミュレーションするスキルも。注文は本人の承認が必要で最初は架空資金。米国株向けで、儲かる保証や投資助言ではないと注記。※動画の内容は未取得。</div><div class="vsaved">保存 12/9 00:36</div></div>
+</a>
+<button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgrtviqTl-N/?lqvp=MWx6NnRseWs4dTBwcQ==" data-title="Claudeに入れる11個のトレーダースキルで架空資金のデイトレ" data-rid="1960085152">💬 AIと話す</button>
+</div>
+</div>
+
+<footer>毎朝の同期で自動生成 ｜ katut-brain
+<p class="notegen-warn">⚠️ Instagram Reel の動画取得が全滅（13件中0件成功・内訳: exception:ClientError:404 13件）。中継サービスの死亡を疑うこと</p>
+<!-- run-timing schema=v2 status=complete target=2026-12-08 run_id=d49373af saves=30 step1_s=8 step2_s=16 step2_5_s=122 step3_s=9 step4_s=990 step4_5_s=58 step5_s=3 step7_s=2 total_s=1208 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body></html>
