@@ -459,3 +459,14 @@
 {"ts": "2026-12-08T07:16:52+00:00", "env": "gha", "kind": "canary", "channel": "threads", "method": "og_meta", "ok": true, "ms": 560, "error": ""}
 {"ts": "2026-12-08T07:16:52+00:00", "env": "gha", "kind": "canary", "channel": "web", "method": "web_direct", "ok": true, "ms": 149, "error": ""}
 {"ts": "2026-12-08T07:16:54+00:00", "env": "gha", "kind": "canary", "channel": "web", "method": "web_jina", "ok": true, "ms": 1652, "error": ""}
+{"ts": "2026-12-09T06:07:11+00:00", "env": "gha", "kind": "canary", "channel": "x_post", "method": "x_grokbot", "ok": true, "ms": 41502, "error": ""}
+{"ts": "2026-12-09T06:07:11+00:00", "env": "gha", "kind": "canary", "channel": "x_post", "method": "x_fxtwitter", "ok": true, "ms": 243, "error": ""}
+{"ts": "2026-12-09T06:07:11+00:00", "env": "gha", "kind": "canary", "channel": "x_post", "method": "x_syndication", "ok": true, "ms": 154, "error": ""}
+{"ts": "2026-12-09T06:07:11+00:00", "env": "gha", "kind": "canary", "channel": "x_post", "method": "x_vxtwitter", "ok": true, "ms": 120, "error": ""}
+{"ts": "2026-12-09T06:07:12+00:00", "env": "gha", "kind": "canary", "channel": "x_post", "method": "x_publish_oembed", "ok": true, "ms": 320, "error": ""}
+{"ts": "2026-12-09T06:07:12+00:00", "env": "gha", "kind": "canary", "channel": "youtube", "method": "yt_oembed", "ok": true, "ms": 42, "error": ""}
+{"ts": "2026-12-09T06:07:12+00:00", "env": "gha", "kind": "canary", "channel": "instagram", "method": "ig_oembed", "ok": true, "ms": 296, "error": ""}
+{"ts": "2026-12-09T06:07:13+00:00", "env": "gha", "kind": "canary", "channel": "instagram", "method": "og_meta", "ok": true, "ms": 465, "error": ""}
+{"ts": "2026-12-09T06:07:13+00:00", "env": "gha", "kind": "canary", "channel": "threads", "method": "og_meta", "ok": true, "ms": 768, "error": ""}
+{"ts": "2026-12-09T06:07:13+00:00", "env": "gha", "kind": "canary", "channel": "web", "method": "web_direct", "ok": true, "ms": 47, "error": ""}
+{"ts": "2026-12-09T06:07:14+00:00", "env": "gha", "kind": "canary", "channel": "web", "method": "web_jina", "ok": true, "ms": 743, "error": ""}
