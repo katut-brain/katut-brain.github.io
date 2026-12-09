@@ -1,0 +1,334 @@
+{
+ "https://x.com/dansyu_callenge/status/2129908145497702847?a=RzbTB_rvc7pi4rNJ3Tw&s=12": {
+  "fetched_at": "2026-12-09T07:36:08Z",
+  "elapsed_ms": 62842,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/dansyu_callenge/status/2129908145497702847?a=RzbTB_rvc7pi4rNJ3Tw&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1960577697,
+  "rid_source": "exact",
+  "text_chars": 357,
+  "text_sha1": "32208202c75f03b3cfb25f2310bd5dd03b4d709a",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/dansyu_callenge/status/2129908145497702847?a=RzbTB_rvc7pi4rNJ3Tw",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/shion_takk/status/2130463689384108142?a=Uj3jDi8W33QxpbDoHOI&s=12": {
+  "fetched_at": "2026-12-09T07:37:18Z",
+  "elapsed_ms": 69401,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/shion_takk/status/2130463689384108142?a=Uj3jDi8W33QxpbDoHOI&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "image_content"
+  ],
+  "raindrop_id": 1960578007,
+  "rid_source": "exact",
+  "text_chars": 292,
+  "text_sha1": "498cab76afa2b854a6b6923227ed271434c15d46",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 6,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "exception:ClientError:404",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/shion_takk/status/2130463689384108142?a=Uj3jDi8W33QxpbDoHOI",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/akionionio/status/2130496427092848859?a=D3kcPr1Dyc8WE7hh6-M&s=12": {
+  "fetched_at": "2026-12-09T07:38:06Z",
+  "elapsed_ms": 47150,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/akionionio/status/2130496427092848859?a=D3kcPr1Dyc8WE7hh6-M&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1960709978,
+  "rid_source": "exact",
+  "text_chars": 601,
+  "text_sha1": "7ffef67fb69b6f5eb85db9715fd0307c0e3798f5",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/akionionio/status/2130496427092848859?a=D3kcPr1Dyc8WE7hh6-M",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/ochyai/status/2130290346487926911?a=kaymoSV1Atei5Zcqy7I&s=12": {
+  "fetched_at": "2026-12-09T07:38:49Z",
+  "elapsed_ms": 42550,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/ochyai/status/2130290346487926911?a=kaymoSV1Atei5Zcqy7I&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1960799214,
+  "rid_source": "exact",
+  "text_chars": 4770,
+  "text_sha1": "537d69e4309eabd9643d0425f286a3a26843ffb5",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/ochyai/status/2130290346487926911?a=kaymoSV1Atei5Zcqy7I",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/dj_hysns/status/2130297684879925584?a=sIEZMbIi6fN9tDr-c-s&s=12": {
+  "fetched_at": "2026-12-09T07:39:47Z",
+  "elapsed_ms": 57410,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/dj_hysns/status/2130297684879925584?a=sIEZMbIi6fN9tDr-c-s&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1960805321,
+  "rid_source": "exact",
+  "text_chars": 206,
+  "text_sha1": "e5d7d102903a06e17f426998c0cb2e960d8c377d",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/dj_hysns/status/2130297684879925584?a=sIEZMbIi6fN9tDr-c-s",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ }
+}

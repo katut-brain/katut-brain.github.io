@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-12-09 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style></head><body>
+<div class="wrap">
+<a class="back" href="../index.html">← 戻る</a>
+<h1>2026-12-09 の振り返り</h1>
+<div class="meta">AIエージェントを「自分で作る・自分の道具につなぐ」日（5件）</div>
+<section class="summary"><h2>まとめ</h2>
+<p>この日の保存は、AIを使うだけでなく自分の環境へつなぎ、自分で組み立てる話に集中した。MCPでBIMをChatGPT/Claudeに接続する話、Web版GeminiからPCを操作するMCPサーバーを作らせる話、落合陽一の「自分のエージェントは自分で作る」という主張は、同じ方向を指している。</p>
+<ul class="pts">
+<li><b>接続という共通項</b>：MCPがBIMやPC操作といった閉じた道具をAIの手足に変えている、という含意がある</li>
+<li><b>配られるアプリから自作の相棒へ</b>：既製品を使う側から作る側へ移る流れが、複数の保存に出ている</li>
+<li><b>運用の落とし穴</b>：エージェントを回すと裏でキャッシュやログが溜まる、という副作用への問いも立つ</li>
+</ul>
+<div class="q"><b>次に考える問い：</b>BIMのような専門ソフトにAIをつないだとき、設計者の判断はどこに残るのか。</div>
+</section>
+<h2>🔎 深掘り（関連記事）</h2>
+<section class="notes"><div class="ntag">MCPとBIM（IFC）</div>
+<ul class="ilist"><li><a href="https://arxiv.org/abs/2511.05533v1" target="_blank" rel="noopener"><b>MCP4IFC（arXiv）</b></a> <span>→ MCP経由でLLMがIFCデータの照会・作成・修正を行うOSS枠組み。単純な住宅の生成から既存データの編集まで扱えたと報告されており、BIMのAI接続が研究段階から実用の入口に来ている。</span></li></ul>
+</section>
+<h2>🤖 AI・エージェント（5件）</h2>
+<div class="cards">
+<div class="vcard"><a class="vlink" href="https://x.com/dansyu_callenge/status/2129908145497702847?a=RzbTB_rvc7pi4rNJ3Tw&amp;s=12" target="_blank" rel="noopener"><div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fdansyu_callenge%2Fstatus%2F2129908145497702847%3Fa%3DRzbTB_rvc7pi4rNJ3Tw%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div><div class="vbody"><div class="vtitle">Mac民も「最適化いらない」は油断禁物</div><div class="vdesc">Claude CodeやCodexを回すと見えないキャッシュやログが数十GB溜まり、メモリ・通信にも響くと指摘。Gemini 4 Neonで最適化した引用元の安全設計をApple Silicon向けに応用した投稿</div><div class="vsaved">保存 12/9 11:09</div></div></a><button class="deepdive" onclick="openChat(this)" data-url="https://x.com/dansyu_callenge/status/2129908145497702847?a=RzbTB_rvc7pi4rNJ3Tw&amp;s=12" data-title="Mac民も「最適化いらない」は油断禁物" data-rid="1960577697">💬 AIと話す</button></div>
+<div class="vcard"><a class="vlink" href="https://x.com/shion_takk/status/2130463689384108142?a=Uj3jDi8W33QxpbDoHOI&amp;s=12" target="_blank" rel="noopener"><div class="thumb"><img src="https://jf.x.com/images/media-preview/2130463689384108142" onerror="this.remove()"><span class="ph">X</span></div><div class="vbody"><div class="vtitle">Nano Banana 3</div><div class="vdesc">「流石に驚く」と評された画像生成の新版。1つ目の特長はレイヤー分け。添付画像6枚の中身は今回は取得できなかった</div><div class="vsaved">保存 12/9 11:10</div></div></a><button class="deepdive" onclick="openChat(this)" data-url="https://x.com/shion_takk/status/2130463689384108142?a=Uj3jDi8W33QxpbDoHOI&amp;s=12" data-title="Nano Banana 3" data-rid="1960578007">💬 AIと話す</button></div>
+<div class="vcard"><a class="vlink" href="https://x.com/akionionio/status/2130496427092848859?a=D3kcPr1Dyc8WE7hh6-M&amp;s=12" target="_blank" rel="noopener"><div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fakionionio%2Fstatus%2F2130496427092848859%3Fa%3DD3kcPr1Dyc8WE7hh6-M%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div><div class="vbody"><div class="vtitle">オープンソースBIMをMCPでChatGPT・Claudeに接続</div><div class="vdesc">GitHub上のOSS BIMアプリをMCP経由でAIにつなぎ、3Dモデリング・数量拾い・自動化まで任せられるという紹介。年額ソフトと習得時間の壁が下がり、中小工務店や設計事務所でBIM導入が増えるという見立て</div><div class="vsaved">保存 12/9 14:41</div></div></a><button class="deepdive" onclick="openChat(this)" data-url="https://x.com/akionionio/status/2130496427092848859?a=D3kcPr1Dyc8WE7hh6-M&amp;s=12" data-title="オープンソースBIMをMCPでChatGPT・Claudeに接続" data-rid="1960709978">💬 AIと話す</button></div>
+<div class="vcard"><a class="vlink" href="https://x.com/ochyai/status/2130290346487926911?a=kaymoSV1Atei5Zcqy7I&amp;s=12" target="_blank" rel="noopener"><div class="thumb"><img src="https://pbs.twimg.com/card_img/2130290347918163968/eyDQVnIu?format=jpg&amp;name=medium" onerror="this.remove()"><span class="ph">X</span></div><div class="vbody"><div class="vtitle">落合陽一「自分のエージェントは自分で作ってほしい」</div><div class="vdesc">同じアプリを配られる世界でなく、一人ひとりが自分の相棒を持つ世界へという主張。自作エージェントが43日でコミット2.4万回、夜間に自分で直す箇所を見つけ報告する暮らしの実例つき</div><div class="vsaved">保存 12/9 15:30</div></div></a><button class="deepdive" onclick="openChat(this)" data-url="https://x.com/ochyai/status/2130290346487926911?a=kaymoSV1Atei5Zcqy7I&amp;s=12" data-title="落合陽一「自分のエージェントは自分で作ってほしい」" data-rid="1960799214">💬 AIと話す</button></div>
+<div class="vcard"><a class="vlink" href="https://x.com/dj_hysns/status/2130297684879925584?a=sIEZMbIi6fN9tDr-c-s&amp;s=12" target="_blank" rel="noopener"><div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fdj_hysns%2Fstatus%2F2130297684879925584%3Fa%3DsIEZMbIi6fN9tDr-c-s%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div><div class="vbody"><div class="vtitle">Web版GeminiからPCを操作するMCPサーバーの作らせ方</div><div class="vdesc">ファイル読書き・編集・検索とshell、Streamable HTTPをTailscale Funnelで公開、OAuth必須（DCR+PKCE+refresh、合言葉、redirectはGoogle限定）という要件をプロンプトで指定する例</div><div class="vsaved">保存 12/9 15:50</div></div></a><button class="deepdive" onclick="openChat(this)" data-url="https://x.com/dj_hysns/status/2130297684879925584?a=sIEZMbIi6fN9tDr-c-s&amp;s=12" data-title="Web版GeminiからPCを操作するMCPサーバーの作らせ方" data-rid="1960805321">💬 AIと話す</button></div>
+</div>
+<footer>毎朝の同期で自動生成 ｜ katut-brain<!-- run-timing schema=v2 status=complete target=2026-12-09 run_id=9cbc4166 saves=5 step1_s=9 step2_s=16 step2_5_s=2 step3_s=5 step4_s=322 step4_5_s=0 step5_s=3 step7_s=2 total_s=359 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body></html>
