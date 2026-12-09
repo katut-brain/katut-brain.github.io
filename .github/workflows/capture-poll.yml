@@ -1,0 +1,50 @@
+# 毎時の点検（AIなし）。Raindrop に取り込み前の新しい保存があるときだけ、クラウドの
+# 「毎朝の振り返り」を軽い回（起動文 hourly-check）で起動する。
+# 新着が無い時間は何も起動しないので、クラウドの枠は新着のあった時間だけ使う。
+#
+# 必要な Secrets（無ければ何もせず終わる＝導入前に失敗メールを出さない）:
+#   RAINDROP_TOKEN … Raindrop の API トークン
+#   CAPTURE_FIRE_TOKEN … 毎朝の振り返り Routine の API トリガーのトークン（そのRoutine専用）
+# 起動の仕様は Vault の Brain/knowledge/claude-routine-api.md。冪等性キーが無いので、起動は1回だけ（リトライしない）。
+# 毎時00分は GitHub が混むので避けている（stale-check.yml と同じ理由）。
+
+name: capture-poll
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: capture-poll
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    env:
+      RAINDROP_TOKEN: ${{ secrets.RAINDROP_TOKEN }}
+      CAPTURE_FIRE_TOKEN: ${{ secrets.CAPTURE_FIRE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+
+      - name: 新着の点検
+        id: poll
+        run: python3 capture_poll.py
+
+      - name: 軽い回を起動
+        if: steps.poll.outputs.fire == 'true' && env.CAPTURE_FIRE_TOKEN != ''
+        run: |
+          curl -sS --fail-with-body -o /tmp/fire.json -w 'FIRE: http=%{http_code}\n' -X POST \
+            "https://api.anthropic.com/v1/claude_code/routines/trig_01WjK3xSYJyzRfAnjEcufZXM/fire" \
+            -H "Authorization: Bearer $CAPTURE_FIRE_TOKEN" \
+            -H "anthropic-version: 2023-06-01" \
+            -H "anthropic-beta: experimental-cc-routine-2026-04-01" \
+            -H "Content-Type: application/json" \
+            -d '{"text":"hourly-check"}' || echo "::warning::fire failed"
+          grep -o '"claude_code_session_url":"[^"]*"' /tmp/fire.json || true
