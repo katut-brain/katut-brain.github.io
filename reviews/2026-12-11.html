@@ -83,7 +83,7 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
 <div class="wrap">
   <a class="back" href="../index.html">← 戻る</a>
   <h1>2026-12-11 の振り返り</h1>
-  <div class="meta">常駐エージェントと「文脈の節約」の日：Claude Duet・context-mode・3.5GB量子化（5件）</div>
+  <div class="meta">常駐エージェントと「文脈の節約」の日：Claude Duet・context-mode・3.5GB量子化（5件）・AIネイティブなBlenderフォーク『Angelo 2.3』（追記1件）</div>
 
   <section class="summary">
     <h2>まとめ</h2>
@@ -96,14 +96,17 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
       <li><b>1枚から空間へ</b>：単視点の穴を横視点で埋める手法は、建築の記録写真から立体を起こす道具になりうる</li>
     </ul>
     <div class="q"><b>次に考える問い：</b>点群合成で3視点にしても30度回り込むと約2割残る「穴」を、建築の記録として許容できるのはどこまでか？</div>
-  </section>
+  <p>追記 12/12 04:13 JST: 夜に追加された1件も、この日の通奏低音「限られた資源をどう使い切るか」に乗っている。Angelo 2.3は、既存の3DソフトにAIのチャット欄を後付けするのではなく、BlenderのC++コアや依存グラフ、描画まで作り直した。そのうえで、AIの操作を「呼び出し回数とAPIコストの半減」という効率の話として語っている。1つのオブジェクトの編集が5.66msから0.003msへ縮む高速化と、AIが1手ごとに自動で検証してUndoできる仕組みは、同じ設計方針から来ている。</p>
+<p>追記 12/12 04:13 JST: 建築×3DCGの「作りたい」軸に触れる保存で、日中に活性化していた「知る/紹介したい」軸に、道具選びの視点が加わった。Blender標準のMCP（外部AIから操作する接続口）を使う方式と、ソフト自体をAI前提で組み直す方式。この2つの分かれ道が見えてきた。</p>
+</section>
 
   <h2>🔎 深掘り（関連記事）</h2>
   <section class="notes">
     <div class="ntag">コンテキストの節約</div>
     <ul class="ilist">
       <li><a href="https://betterstack.com/community/guides/ai/context-mode-mcp/" target="_blank" rel="noopener"><b>Context Mode: Reducing AI Context Bloat with an MCP Server</b></a> <span>→ context-modeはツール呼び出しを隔離サブプロセスで実行し、大きな出力をローカルのSQLite FTS5に索引化して必要部分だけ返す。全体で約315KB→5.4KB（98%削減）と報告される一方、ログ解析の単一ファイル例では25%止まりで、効き目は作業内容しだいという留保が付く。</span></li>
-    </ul>
+    <li><a href="https://dev.to/glglgl/from-blender-mcp-to-3d-agent-the-evolution-of-ai-powered-blender-modeling-1m7d" target="_blank" rel="noopener"><b>Blender MCP vs 3D-Agent: Two Ways to Put AI in Blender (2026 Update)</b></a> <span>→ MCPは「自分のAIクライアントがBlenderのツールを呼ぶ」方式で、設定と契約は利用者持ち。3D-Agentは自前のエージェントが計画・実行・ビューポートでの確認まで回す。Angeloは、そのどちらとも違う「本体ごと作り直す」第3の道に位置づけられる。</span></li>
+</ul>
   </section>
 
   <h2>🤖 エージェントと文脈（2件）</h2>
@@ -154,8 +157,20 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
   </div>
 
   <footer>毎朝の同期で自動生成 ｜ katut-brain
-<p class="notegen-warn">⚠️ Instagram Reel の動画取得が全滅（1件中0件成功・内訳: exception:ClientError:404 1件）。中継サービスの死亡を疑うこと</p>
-<!-- run-timing schema=v2 status=complete target=2026-12-11 run_id=3c3c9057 saves=5 step1_s=11 step2_s=18 step2_5_s=2 step3_s=7 step4_s=182 step4_5_s=60 step5_s=3 step7_s=1 total_s=284 -->
+<p class="notegen-warn">⚠️ Instagram Reel の動画取得が全滅（4件中0件成功・内訳: exception:ClientError:404 4件）。中継サービスの死亡を疑うこと</p>
+
+<h2>➕ 追記（12/12 04:13 JST）</h2>
+<div class="cards">
+<div class="vcard">
+      <a class="vlink" href="https://x.com/studio_yebisu/status/2131045299930149283?a=3roqg1EXdXTWvmaNqLg&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/card_img/2130839849615900672/p-Mvvyk1?format=jpg&amp;name=medium" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Blenderの独立フォーク『Angelo 2.3』、定番操作を最大1,913倍高速化</div><div class="vdesc">BlenderのC++コアから作り直したフォーク。Blender 5.3.0との公式比較（M4 Pro）では、5,000体中1体の編集が1,913倍、Undoが11.8倍、4,000体の一括削除が16倍速い。肉の潰れを再現する「Flesh」やマーカーからのIK/FK自動リグなど55個のツールを内蔵する。AI操作は公式MCP比で2.4倍速く、API呼び出しは半分。個人利用は無料（GPL-3.0）で、本家とは別アプリとして共存できる。</div><div class="vsaved">保存 12/11 21:28</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/studio_yebisu/status/2131045299930149283?a=3roqg1EXdXTWvmaNqLg&amp;s=12" data-title="Blenderの独立フォーク『Angelo 2.3』、定番操作を最大1,913倍高速化" data-rid="1962939923">💬 AIと話す</button>
+    </div>
+</div>
+
+<!-- run-timing schema=v2 status=complete target=2026-12-11 run_id=acf2fb7c saves=1 step1_s=10 step2_s=14 step2_5_s=52 step3_s=5 step4_s=46 step4_5_s=19 step5_s=20 step7_s=1 total_s=167 -->
 </footer>
 </div>
 <script>
