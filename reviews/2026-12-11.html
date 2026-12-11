@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-11 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2026-12-11 の振り返り</h1>
+  <div class="meta">常駐エージェントと「文脈の節約」の日：Claude Duet・context-mode・3.5GB量子化（5件）</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>この日の保存を貫いていたのは「AIの能力は、どれだけ少ない資源に詰め込めるかで決まり始めている」という問いだった。Claude Duetは週500ドル分のクレジットで24時間働く代理人を差し出し、context-modeはツール出力を会話の外の箱に逃がしてトークンを守り、LookAtMyQuantは69GBのモデルを14.7GB（最小ピーク3.5GB）に押し込む。いずれも「賢さ」そのものより、限られた枠（クレジット・コンテキスト・メモリ）の使い方が勝負所になっている。</p>
+    <p>もう一方の軸は空間だ。1枚の生成画像から深度を推定し、点群で街路を回り込ませる実験は、建築写真の「見えない側」をAIがどこまで補えるかを数字（穴23.4%→10.2%）で見せている。CGチートシートの保存と合わせ、今日は「知る/紹介したい」軸が強く活性化した日で、Claude・エージェント関連の保存はこの1週間で4日目（12/7・12/8・12/9・12/11）——この関心は今週4日続いている。</p>
+    <ul class="pts">
+      <li><b>常駐エージェントの経済</b>：週500ドルの枠を「質問」で溶かすか「委任」で使うかで価値が分かれるという含意がある</li>
+      <li><b>文脈は有限資源</b>：context-modeの「答えだけ戻す」設計は、エージェント時代の作業記憶の管理術への問いを立てる</li>
+      <li><b>手元で動くAI</b>：35Bモデルが24GBのMacで元の精度並みに動くなら、クラウド依存の前提が揺らぐという含意がある</li>
+      <li><b>1枚から空間へ</b>：単視点の穴を横視点で埋める手法は、建築の記録写真から立体を起こす道具になりうる</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>点群合成で3視点にしても30度回り込むと約2割残る「穴」を、建築の記録として許容できるのはどこまでか？</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">コンテキストの節約</div>
+    <ul class="ilist">
+      <li><a href="https://betterstack.com/community/guides/ai/context-mode-mcp/" target="_blank" rel="noopener"><b>Context Mode: Reducing AI Context Bloat with an MCP Server</b></a> <span>→ context-modeはツール呼び出しを隔離サブプロセスで実行し、大きな出力をローカルのSQLite FTS5に索引化して必要部分だけ返す。全体で約315KB→5.4KB（98%削減）と報告される一方、ログ解析の単一ファイル例では25%止まりで、効き目は作業内容しだいという留保が付く。</span></li>
+    </ul>
+  </section>
+
+  <h2>🤖 エージェントと文脈（2件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/burakkorglu/status/2131101933792612446?a=aHr8zT43zM9Fz3zrR0c&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/media/HZMx5-pXAAEXwDw.png" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Claude Duet登場：週500ドル分のクレジットで常駐エージェントを使い倒す</div><div class="vdesc">Anthropicの「Claude Duet」はユーザーのPCとブラウザで24時間動き、必要なタスクを自分で見つけて片付ける能動型エージェント。既存の記憶・スキル・接続アプリを使い、プランに含まれ毎週500ドル分のクレジット付き（未使用分は繰り越さず、1月8日まで）。投稿主は「9割はチャットボット扱いで燃やすだけ」と言い、使い方の戦略と3つのシステムプロンプトをスレッドで配る。</div><div class="vsaved">保存 12/11 13:03</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/burakkorglu/status/2131101933792612446?a=aHr8zT43zM9Fz3zrR0c&amp;s=12" data-title="Claude Duet登場：週500ドル分のクレジットで常駐エージェントを使い倒す" data-rid="1962642060">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DgwzSs6B1Qg/?bqrl=MWVrMjluaGtzaG9lcQ==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-2.cdninstagram.com/v/t51.82787-15/944710589_17938285542201388_3009184741011163246_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=105&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=RvQ35HT3sCYQ7kNvwF39wre&amp;_nc_oc=Adq0XO-AP3H9uJVP-lxyPHHMq8YXLQeaDIf1X_7fnnCGLtYE_ftU8PmrprZK_R5If18&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-2.cdninstagram.com&amp;_nc_gid=wBXjwD1W5ZOivZ7z6533Xw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVBAAAAA&amp;oh=00_AQUVrw6FP7ionBqmHUMIY5cVVF27EyAlILiPtFJNPJRPGg&amp;oe=6B2170AB" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">Claudeのトークンがすぐ切れる理由：無料スキル context-mode</div><div class="vdesc">キャプションによれば、無料の context-mode はAIがテストを別の箱（サンドボックス）で実行し、答えだけを会話に戻すことでトークン消費を抑える。リンクはコメント→DM誘導型。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/11 13:54</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgwzSs6B1Qg/?bqrl=MWVrMjluaGtzaG9lcQ==" data-title="Claudeのトークンがすぐ切れる理由：無料スキル context-mode" data-rid="1962667157">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <h2>💻 ローカルAI（1件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/knyan151/status/2131062118527201379?a=xfUXcxf2VTCl3cIuAJo&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/media/HZMNrUkaMAA7xD5.jpg" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">LookAtMyQuant：69GBのQwen4-35B-A3Bを3.5GBから動かす量子化</div><div class="vdesc">Hugging Faceの画面では、Qwen4-35B-A3B（重み69.0GB）を再学習なしの後処理量子化コンパイラで14.7GBに圧縮し、長考ベンチ263問で88.59%（元の16bitは87.07%）。24GBのMacや16〜24GBのGPU向けが推奨帯で、「3.5GB」はピーク3.5GBのモバイル分割版（精度85.17%／高速版74.90%）を指す。</div><div class="vsaved">保存 12/11 15:18</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/knyan151/status/2131062118527201379?a=xfUXcxf2VTCl3cIuAJo&amp;s=12" data-title="LookAtMyQuant：69GBのQwen4-35B-A3Bを3.5GBから動かす量子化" data-rid="1962717677">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <h2>🏙️ 空間・CG（2件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/shion_takk/status/2131039986388717799?a=5y6BAavHCERwczoB8xA&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/media/HZLq6unaAAAbAik.jpg" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">1枚の画像から街を回り込む：深度推定＋点群の多視点合成</div><div class="vdesc">Nano Banana 3で生成した街路写真を同モデルで深度推定し、AI研究員「Fable」が色付き点群として空間に配置。左右5m指示の横視点を足して3視点を統合すると、30度回り込んだときの穴（見えない領域）が23.4%→10.2%に減る比較図付き。回転中心はカメラから33m先、カメラ高さ7.6mで補正。</div><div class="vsaved">保存 12/11 10:49</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/shion_takk/status/2131039986388717799?a=5y6BAavHCERwczoB8xA&amp;s=12" data-title="1枚の画像から街を回り込む：深度推定＋点群の多視点合成" data-rid="1962587395">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/h_y_per/status/2131209195005575331?a=wN4nROrIlKCiJMIfJZc&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fh_y_per%2Fstatus%2F2131209195005575331%3Fa%3DwN4nROrIlKCiJMIfJZc%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">AIにゲーム開発を指示するためのCGチートシート</div><div class="vdesc">AIへのゲーム開発指示に役立つというチートシートの紹介を引用し、「AIどころか人間がCGを学ぶのにも最高、解説がアニメーションでわかりやすい」と評価。ゲーム開発に関わる技術の幅広さを一覧で見渡せる点が要。</div><div class="vsaved">保存 12/11 12:56</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/h_y_per/status/2131209195005575331?a=wN4nROrIlKCiJMIfJZc&amp;s=12" data-title="AIにゲーム開発を指示するためのCGチートシート" data-rid="1962639635">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain
+<p class="notegen-warn">⚠️ Instagram Reel の動画取得が全滅（1件中0件成功・内訳: exception:ClientError:404 1件）。中継サービスの死亡を疑うこと</p>
+<!-- run-timing schema=v2 status=complete target=2026-12-11 run_id=3c3c9057 saves=5 step1_s=11 step2_s=18 step2_5_s=2 step3_s=7 step4_s=182 step4_5_s=60 step5_s=3 step7_s=1 total_s=284 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>
