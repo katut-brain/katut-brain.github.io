@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-13 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2026-12-13 の振り返り</h1>
+  <div class="meta">AIにBlender・UE・C++を書かせて3D映像を作る潮流が主役（19件、うち3D映像8件）</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>この日の保存を貫くのは「AIに何を任せ、どこを人の手に残すか」という分担の問いだ。病院を廃墟化した作例はAIを模様と凹凸の生成に限定し、陰影と経年変化はBlenderの物理ルールに委ねた。巨大都市の作例も、配置スクリプトはOpus 5.5が書き、光は手で詰めている。ラッセル車の再現は報道映像から車速と焦点距離を推定する計測から始まり、GPT-6.3-AstraにC++を直接書かせる一派は、既存ソフトにチャット欄を載せる発想そのものを否定する。どれも「一発生成」ではなく、モデルにコードを書かせて決定論的なレンダラに渡す構図になっている。</p>
+    <p>この流れは建築にもそのまま繋がる。3D設計に特化してデータとエージェント学習を積む illoca、Blenderで建築をつくりUEで環境化する講座、UE向けPCの選び方が同じ日に並び、建築表現が「モデリング→リアルタイム環境」へ移る実務の地図が見える。後半はローカルLLM（Strata・Qwen4・DeepSeek）や無料API集、移行時に古いルールを削る健康診断プロンプトなど、道具立てを整える保存が続いた。今日活性化したのは「知る」より「作りたい」軸で、Blender関連の保存は12/7・8・11・12と今週4日目になり、この関心は今週続いている。前日以前の保存18件を含む。</p>
+    <ul class="pts">
+      <li><b>AIはコード、絵はレンダラ</b>：画像を直接生成させず、スクリプトやC++を書かせて物理ベースのレンダラに描かせる構図が主流化している、という含意がある</li>
+      <li><b>手に残る仕事は「光」と「計測」</b>：都市の光の調整、ヘッドライト間隔からの速度推定など、人が担う部分は観察と判断に寄っていく</li>
+      <li><b>建築の表現経路が組み替わる</b>：illoca・Blender→UE講座・UE向けPC解説が並び、設計図から歩ける空間までの距離が縮むことへの問いを立てる</li>
+      <li><b>ルールは古びる</b>：GPT-6.3 Astra移行の健康診断は、旧モデルの弱点を補う規則が新モデルの足かせになるという、エージェント運用の保守の論点を示す</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>病院の廃墟化で「質感はAI、陰影と経年はBlenderの物理ルール」と分けたように、自分の建築表現でAIに渡してはいけない層はどこか？</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">LLMにBlenderコードを書かせて3D空間をつくる</div>
+    <ul class="ilist">
+      <li><a href="https://arxiv.org/abs/2403.01248" target="_blank" rel="noopener"><b>SceneCraft: An LLM Agent for Synthesizing 3D Scene as Blender Code</b></a> <span>→ 文章からまず物体間の空間関係をシーングラフに起こし、それを配置の数値制約に変えたBlender Pythonを書き、描画画像を視覚言語モデルで批評して反復する。よく使う関数をライブラリ化して学習なしに上達させる点は、今日の作例が「スクリプトを書かせ、光と失敗を人が直す」流れと同じ骨格で、建築の配置計画をグラフで渡す発想に応用できる。</span></li>
+    </ul>
+  </section>
+
+  <h2>🧊 AI × Blender / UE の3D映像（8件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/akakuma0219/status/2131554507805048846?a=ELypONzeQwvMLKpeOPI&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://jf.x.com/images/media-preview/2131554507805048846" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Nano Banana 3 × Blender で新築病院を廃墟化</div><div class="vdesc">コツは3点：質感は陰影抜きで生成しCyclesに光を任せる／同じ画像から法線マップを抜く（NB3はX反転が必要）／配色・実寸・水回りから剥がれる経年変化はBlender側の物理ルールで制御。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/12 18:14</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/akakuma0219/status/2131554507805048846?a=ELypONzeQwvMLKpeOPI&amp;s=12" data-title="Nano Banana 3 × Blender で新築病院を廃墟化" data-rid="1964051972">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/0xkenny1st/status/2130776251639988361?a=phkT9NDnVPN4EiVNahI&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://jf.x.com/images/media-preview/2130776251639988361" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Opus 5.5 が Blender×UE で書いた巨大都市</div><div class="vdesc">街区配置・高速道路の曲線・スカイラインを置くスクリプトをモデルが書き、光は手で調整。高速が建物に突っ込む・霞で街が消えるなどの失敗も経て、1か月の作業が数晩に。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/12 18:17</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/0xkenny1st/status/2130776251639988361?a=phkT9NDnVPN4EiVNahI&amp;s=12" data-title="Opus 5.5 が Blender×UE で書いた巨大都市" data-rid="1964052890">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/rewind02/status/2130641948059017411?a=nckZOs6He3HLQzRJeN8&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://jf.x.com/images/media-preview/2130641948059017411" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Opus 5.5 + Blender + Unreal Engine</div><div class="vdesc">「すべて準備できた」とだけ添えた映像投稿で、本文に具体的な手順は無い。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/12 18:16</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/rewind02/status/2130641948059017411?a=nckZOs6He3HLQzRJeN8&amp;s=12" data-title="Opus 5.5 + Blender + Unreal Engine" data-rid="1964052686">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/kokushing/status/2131601491492557220?a=c2aAyHO7cT0O6u4InlM&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fkokushing%2Fstatus%2F2131601491492557220%3Fa%3Dc2aAyHO7cT0O6u4InlM%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">C++で描いた GPT-6.3-Astra 製映像への反応</div><div class="vdesc">引用元は実写素材ゼロ・全19カット約3,240万ポリゴンを約1時間7分で制作し「Three.jsの時代は終わり、時代はC++」と主張。これに「UEか？」と問う投稿。</div><div class="vsaved">保存 12/12 18:16</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/kokushing/status/2131601491492557220?a=c2aAyHO7cT0O6u4InlM&amp;s=12" data-title="C++で描いた GPT-6.3-Astra 製映像への反応" data-rid="1964052581">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/studio_yebisu/status/2131636378396213690?a=Msz2FJOjde89QOuH4Ok&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fstudio_yebisu%2Fstatus%2F2131636378396213690%3Fa%3DMsz2FJOjde89QOuH4Ok%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">GPT-6.3-Astra に C++ を書かせてレンダリング</div><div class="vdesc">一連の3D映像はモデルにC++を直接書かせ、BlenderのC++コアに手を入れた独立フォーク Angelo 2.3（定番操作を最大1,913倍高速化と主張）で描いていると手法を公開。</div><div class="vsaved">保存 12/12 18:24</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/studio_yebisu/status/2131636378396213690?a=Msz2FJOjde89QOuH4Ok&amp;s=12" data-title="GPT-6.3-Astra に C++ を書かせてレンダリング" data-rid="1964068791">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/khazix0918/status/2131536108823662964?a=DyeZ4mAHZ_nuOcv3l0M&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://jf.x.com/images/media-preview/2131536108823662964" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">GPT-6.3 Astra × Blender で『流浪地球2』の宇宙エレベーター</div><div class="vdesc">2時間で名シーンの特効を再現したという中国語圏の投稿。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/12 18:31</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/khazix0918/status/2131536108823662964?a=DyeZ4mAHZ_nuOcv3l0M&amp;s=12" data-title="GPT-6.3 Astra × Blender で『流浪地球2』の宇宙エレベーター" data-rid="1964071261">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/kanaworks_ai/status/2131718284865405311?a=Olx1tw-l3MPaC5yIyik&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://jf.x.com/images/media-preview/2131718284865405311" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">宗谷本線のラッセル車を全編CGで再現</div><div class="vdesc">報道映像8コマのヘッドライト位置（間隔2.48m仮定）から車速と焦点距離を推定、雪は塊で飛ばして空中でほぐし、列車と雪・カメラに別々の時計を持たせて時間停止を演出。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/13 00:13</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/kanaworks_ai/status/2131718284865405311?a=Olx1tw-l3MPaC5yIyik&amp;s=12" data-title="宗谷本線のラッセル車を全編CGで再現" data-rid="1964672278">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/Dg1SgrpxZAQ/?hvrq=MXBxNWxqd2c4YTBhNA==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra9-1.cdninstagram.com/v/t51.82787-15/958182800_18120514979161349_7725395751324432646_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=ymNhDNG736oQ7kNvwFJz7v_&amp;_nc_oc=AdrxO6pOSNPIstkJQI1eM3cdopZsBVA6crVNDOZAexSiXvJUTA3r_kWyj_oCDql44wI&amp;_nc_zt=23&amp;_nc_ht=scontent-fra9-1.cdninstagram.com&amp;_nc_gid=yNyIzTN7MTv4zF63MGIaHA&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVDgAAAA&amp;oh=00_AQVlCNMxgx3CxN-CiNk1quCGvIv500eYB2FBs51jO-eYTA&amp;oe=6B230D49" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">ポリゴンから夜桜ができるまで</div><div class="vdesc">開発中の神社参拝ゲーム「四季神社巡り」（Unity）の画面で、ポリゴン→形→質感→光と影→草→幹と枝→花→花びら・風の8段階を見せ、最後に灯籠がともる夜桜へ。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/12 22:04</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/Dg1SgrpxZAQ/?hvrq=MXBxNWxqd2c4YTBhNA==" data-title="ポリゴンから夜桜ができるまで" data-rid="1964417418">💬 AIと話す</button>
+    </div>
+  </div>
+  <h2>🏛 建築 × AI・リアルタイムCG（4件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/toyoda_noiz/status/2131535187951706306?a=Il8FLlhVS4FNVZgJzEU&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Ftoyoda_noiz%2Fstatus%2F2131535187951706306%3Fa%3DIl8FLlhVS4FNVZgJzEU%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">建築設計AIで地道に強いのは illoca</div><div class="vdesc">3D設計に特化し、データ収集・合成とエージェント学習を積み上げているため、汎用AIの一機能とは実務で要る制御と精度が違う、という評価。</div><div class="vsaved">保存 12/12 11:23</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/toyoda_noiz/status/2131535187951706306?a=Il8FLlhVS4FNVZgJzEU&amp;s=12" data-title="建築設計AIで地道に強いのは illoca" data-rid="1963597493">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/Dg1EnvxRC64/?evlk=MXJwYnpkbHFqc2RzOQ==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-lhr6-1.cdninstagram.com/v/t51.82787-15/957733909_17944853895400733_6483098060214336972_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=jyCMNqtG3tQQ7kNvwGF4ocw&amp;_nc_oc=AdosDfsM0JaLeZgROLtehgsUkpn-Vyx6tCF6_F343F3AhU1zTQmZ96Wkl1dVk2LKL7g&amp;_nc_zt=23&amp;_nc_ht=scontent-lhr6-1.cdninstagram.com&amp;_nc_gid=DT1oWlryGYTkC9DmQbbasg&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVDAAAAA&amp;oh=00_AQW3efxItH9aYsMCw6yPO1E7FEg4WjiG1j7z0VIGivcttA&amp;oe=6B22A904" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">AI Architecture Lab のリール</div><div class="vdesc">今回は Instagram 側の制限（HTTP 429）で投稿本文も動画も取得できなかった。保存時のタイトルのみ。※動画の内容は未取得</div><div class="vsaved">保存 12/12 12:40</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/Dg1EnvxRC64/?evlk=MXJwYnpkbHFqc2RzOQ==" data-title="AI Architecture Lab のリール" data-rid="1963663475">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/arcnel_inc/status/2094259883390459952?a=UfGt3F2taJ_nWaD9Lxo&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Farcnel_inc%2Fstatus%2F2094259883390459952%3Fa%3DUfGt3F2taJ_nWaD9Lxo%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">UE を建築・映像・自動車で使うときのPC選び</div><div class="vdesc">どのPCパーツがUEのどの機能・処理に効くか、どこを強化すると何が快適になるかを、ノンゲーム用途の観点で整理した解説。</div><div class="vsaved">保存 12/12 18:18</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/arcnel_inc/status/2094259883390459952?a=UfGt3F2taJ_nWaD9Lxo&amp;s=12" data-title="UE を建築・映像・自動車で使うときのPC選び" data-rid="1964053145">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/h_y_per/status/1952924175615836180?a=pzMQ9xwSovWLg0lY1wU&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://jf.x.com/images/media-preview/1952924175615836180" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Blenderで建築→UEで環境、の制作講座</div><div class="vdesc">Blenderでオリジナル建築をモデリングし、UEでリアルな環境に落とし込むまでを Coloso の有料講座で学べるという告知。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/12 18:19</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/h_y_per/status/1952924175615836180?a=pzMQ9xwSovWLg0lY1wU&amp;s=12" data-title="Blenderで建築→UEで環境、の制作講座" data-rid="1964053334">💬 AIと話す</button>
+    </div>
+  </div>
+  <h2>🤖 AIツールとエージェント運用（7件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/tkvtk/status/2131603935958127098?a=7_b0i40N-j99uB0B_K8&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Ftkvtk%2Fstatus%2F2131603935958127098%3Fa%3D7_b0i40N-j99uB0B_K8%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Strata はAIではなく「ローカルLLMの再生ソフト」</div><div class="vdesc">今使う部分だけを最速の場所に置き裏で並列計算することで、PCもモデルも変えずに長文の読み込みが10倍速くなったという説明。公式のAI向け説明書があり、Claude Code等に導入を任せられる。</div><div class="vsaved">保存 12/12 16:16</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/tkvtk/status/2131603935958127098?a=7_b0i40N-j99uB0B_K8&amp;s=12" data-title="Strata はAIではなく「ローカルLLMの再生ソフト」" data-rid="1963962814">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/parumezan6/status/2131505042830344369?a=6DjqilJHY1_q8Ilzu6A&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fparumezan6%2Fstatus%2F2131505042830344369%3Fa%3D6DjqilJHY1_q8Ilzu6A%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Strata × Qwen4 × Opencode の組み合わせ</div><div class="vdesc">Qwen4をオーケストレーター、他のLLMを作業役にすると、検閲で弾かれがちな作業もQwenが通してしまう場面がある、という運用報告。</div><div class="vsaved">保存 12/12 18:24</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/parumezan6/status/2131505042830344369?a=6DjqilJHY1_q8Ilzu6A&amp;s=12" data-title="Strata × Qwen4 × Opencode の組み合わせ" data-rid="1964068863">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/romi_hoshino/status/2131629629106467105?a=tEG518gmKVbRTacCZww&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fromi_hoshino%2Fstatus%2F2131629629106467105%3Fa%3DtEG518gmKVbRTacCZww%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">作業拒否されたら DeepSeek V4.1 Flash 1017</div><div class="vdesc">拒否がほぼ無く激安、ChatGPT6並の賢さと主張。欠点はAPI提供元によっては遅いこと。</div><div class="vsaved">保存 12/12 18:29</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/romi_hoshino/status/2131629629106467105?a=tEG518gmKVbRTacCZww&amp;s=12" data-title="作業拒否されたら DeepSeek V4.1 Flash 1017" data-rid="1964070847">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/ritonchain/status/2131081938748477836?a=qLTGUfycmb7aSr1jXEU&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fritonchain%2Fstatus%2F2131081938748477836%3Fa%3DqLTGUfycmb7aSr1jXEU%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">無料AI APIの網羅リポジトリ awesome-free-ai-apis</div><div class="vdesc">89プロバイダ・458の無料モデル経路（月最大20万リクエスト）を手作業で検証し、base URL・モデルID・実際の制限とClaude Code/Cursor/Codex向け設定まで載せたGitHubリポジトリ。</div><div class="vsaved">保存 12/12 18:05</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/ritonchain/status/2131081938748477836?a=qLTGUfycmb7aSr1jXEU&amp;s=12" data-title="無料AI APIの網羅リポジトリ awesome-free-ai-apis" data-rid="1964047822">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/eianlu/status/2131627484479438968?a=zFaBSwHluO40ie8KVWw&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Feianlu%2Fstatus%2F2131627484479438968%3Fa%3DzFaBSwHluO40ie8KVWw%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">GPT-6.3 Astra 移行時の「ルール健康診断」プロンプト</div><div class="vdesc">旧モデルの弱点を補うために書いたAGENTS.md・Skills・記憶を棚卸しし、過剰な強制手順・過度なブレーキ・手順レシピ・曖昧なskill発火を削り、安全境界と業務制約は残す、という4段階の移行手順。</div><div class="vsaved">保存 12/12 18:07</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/eianlu/status/2131627484479438968?a=zFaBSwHluO40ie8KVWw&amp;s=12" data-title="GPT-6.3 Astra 移行時の「ルール健康診断」プロンプト" data-rid="1964048779">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/f2thel_/status/2131468567342178504?a=e6BmMdLZbPsgN55jteQ&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/media/HZR_XDYWoAA5gr9?format=webp&amp;name=large" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Hermes から OpenBot へ乗り換え</div><div class="vdesc">役割と人格を分けた複数エージェントを公式アプリから同時に扱えるのが決め手。3時間の記録映像からサブエージェント25体で250フレームを30分で探し出した例も。</div><div class="vsaved">保存 12/12 18:25</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/f2thel_/status/2131468567342178504?a=e6BmMdLZbPsgN55jteQ&amp;s=12" data-title="Hermes から OpenBot へ乗り換え" data-rid="1964069571">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/ai_ai_ailover/status/2131324395906007514?a=gXx0gMj1CgBuAYoCJ-0&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://jf.x.com/images/media-preview/2131324395906007514" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">AI作業に没頭するためVRゴーグルを持ち歩く人</div><div class="vdesc">外出先でもVRゴーグルを作業環境にしている様子への驚きの投稿。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/12 18:06</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/ai_ai_ailover/status/2131324395906007514?a=gXx0gMj1CgBuAYoCJ-0&amp;s=12" data-title="AI作業に没頭するためVRゴーグルを持ち歩く人" data-rid="1964048677">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain
+<p class="notegen-warn">⚠️ Instagram Reel の動画取得が全滅（1件中0件成功・内訳: exception:ClientError:404 1件）。中継サービスの死亡を疑うこと</p>
+<!-- run-timing schema=v2 status=complete target=2026-12-13 run_id=eb3f0ecd saves=19 step1_s=8 step2_s=17 step2_5_s=1 step3_s=8 step4_s=799 step4_5_s=25 step5_s=53 step7_s=4 total_s=915 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>
