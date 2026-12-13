@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T11:29:08+00:00",
+  "checked_at": "2026-12-13T09:16:34+00:00",
   "env": "gha",
   "channels": {
     "x_post": {
@@ -8,31 +8,31 @@
         {
           "method": "x_grokbot",
           "ok": true,
-          "ms": 36239,
+          "ms": 25852,
           "error": ""
         },
         {
           "method": "x_fxtwitter",
           "ok": true,
-          "ms": 680,
+          "ms": 541,
           "error": ""
         },
         {
           "method": "x_syndication",
           "ok": true,
-          "ms": 256,
+          "ms": 166,
           "error": ""
         },
         {
           "method": "x_vxtwitter",
           "ok": true,
-          "ms": 70,
+          "ms": 178,
           "error": ""
         },
         {
           "method": "x_publish_oembed",
           "ok": true,
-          "ms": 333,
+          "ms": 348,
           "error": ""
         }
       ]
@@ -49,36 +49,36 @@
         {
           "method": "yt_oembed",
           "ok": true,
-          "ms": 84,
+          "ms": 34,
           "error": ""
         }
       ]
     },
     "instagram": {
-      "level": "ok",
+      "level": "degraded",
       "methods": [
         {
           "method": "ig_oembed",
-          "ok": true,
-          "ms": 140,
-          "error": ""
+          "ok": false,
+          "ms": 178,
+          "error": "HTTP 401・本文が空"
         },
         {
           "method": "og_meta",
           "ok": true,
-          "ms": 363,
+          "ms": 510,
           "error": ""
         }
       ]
     },
     "threads": {
-      "level": "ok",
+      "level": "down",
       "methods": [
         {
           "method": "og_meta",
-          "ok": true,
-          "ms": 541,
-          "error": ""
+          "ok": false,
+          "ms": 242,
+          "error": "HTTP 429"
         }
       ]
     },
@@ -88,13 +88,13 @@
         {
           "method": "web_direct",
           "ok": true,
-          "ms": 130,
+          "ms": 30,
           "error": ""
         },
         {
           "method": "web_jina",
           "ok": true,
-          "ms": 917,
+          "ms": 841,
           "error": ""
         }
       ]
