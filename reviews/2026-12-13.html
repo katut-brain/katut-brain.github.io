@@ -83,7 +83,7 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
 <div class="wrap">
   <a class="back" href="../index.html">← 戻る</a>
   <h1>2026-12-13 の振り返り</h1>
-  <div class="meta">AIにBlender・UE・C++を書かせて3D映像を作る潮流が主役（19件、うち3D映像8件）</div>
+  <div class="meta">AIにBlender・UE・C++を書かせて3D映像を作る潮流が主役（19件、うち3D映像8件）・都市を「生成して歩ける3D」にするOSS研究ツール群（1件）</div>
 
   <section class="summary">
     <h2>まとめ</h2>
@@ -96,14 +96,17 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
       <li><b>ルールは古びる</b>：GPT-6.3 Astra移行の健康診断は、旧モデルの弱点を補う規則が新モデルの足かせになるという、エージェント運用の保守の論点を示す</li>
     </ul>
     <div class="q"><b>次に考える問い：</b>病院の廃墟化で「質感はAI、陰影と経年はBlenderの物理ルール」と分けたように、自分の建築表現でAIに渡してはいけない層はどこか？</div>
-  </section>
+  <p>追記 12/14 04:14 JST: この日の保存は1件だけだが、ここ1週間の流れをはっきり映している。都市を「描く対象」から「条件を与えて生成・計測・シミュレーションする対象」として扱う道具が、大学ラボのオープンソースとしてそろってきた。CityDreamer／GaussianCityは高さ場と用途マップから街を立ち上げ、ZenSVIは既存の街路を緑視率や体感安全性で数値化し、MetaUrbanは広場を歩く人や車椅子の動きまで再現する。生成・評価・利用者シミュレーションという設計の一巡が、すべて無料のコードで回せる状態に近づいている。</p>
+<p>追記 12/14 04:14 JST: 建築×AI×3Dの交差は今週ずっと続いている（12/7のPLATEAU・地理空間MCPとARC3D、12/8の実データ2,559棟の3D化、12/12のBlender＋Unreal Engineによるメガシティ生成）。この関心は今週5日続いている。今日は「知る／紹介したい」軸寄りの保存だが、GitHubで手元に落とせる点で「作りたい」軸にもすぐ移れる位置にある。</p>
+</section>
 
   <h2>🔎 深掘り（関連記事）</h2>
   <section class="notes">
     <div class="ntag">LLMにBlenderコードを書かせて3D空間をつくる</div>
     <ul class="ilist">
       <li><a href="https://arxiv.org/abs/2403.01248" target="_blank" rel="noopener"><b>SceneCraft: An LLM Agent for Synthesizing 3D Scene as Blender Code</b></a> <span>→ 文章からまず物体間の空間関係をシーングラフに起こし、それを配置の数値制約に変えたBlender Pythonを書き、描画画像を視覚言語モデルで批評して反復する。よく使う関数をライブラリ化して学習なしに上達させる点は、今日の作例が「スクリプトを書かせ、光と失敗を人が直す」流れと同じ骨格で、建築の配置計画をグラフで渡す発想に応用できる。</span></li>
-    </ul>
+    <li><a href="https://arxiv.org/html/2406.06526v3" target="_blank" rel="noopener"><b>GaussianCity: Generative Gaussian Splatting for Unbounded 3D City Generation</b></a> <span>→ 入力は高さ場・セマンティック・密度の3種のBEVマップで、CityDreamer（0.18 FPS）比で約60倍速い10.72 FPSを出す。一方で建物は高さ場からの押し出しなので中空構造は表せず、「街のボリューム」は作れても「建築の形」はまだ作れない段階と読める。</span></li>
+</ul>
   </section>
 
   <h2>🧊 AI × Blender / UE の3D映像（8件）</h2>
@@ -250,8 +253,20 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
   </div>
 
   <footer>毎朝の同期で自動生成 ｜ katut-brain
-<p class="notegen-warn">⚠️ Instagram Reel の動画取得が全滅（1件中0件成功・内訳: exception:ClientError:404 1件）。中継サービスの死亡を疑うこと</p>
-<!-- run-timing schema=v2 status=complete target=2026-12-13 run_id=eb3f0ecd saves=19 step1_s=8 step2_s=17 step2_5_s=1 step3_s=8 step4_s=799 step4_5_s=25 step5_s=53 step7_s=4 total_s=915 -->
+<p class="notegen-warn">⚠️ Instagram Reel の動画取得が全滅（3件中0件成功・内訳: exception:ClientError:404 2件, instagram_relay_thumbnail_only 1件）。中継サービスの死亡を疑うこと</p>
+
+<h2>➕ 追記（12/14 04:14 JST）</h2>
+<div class="cards">
+<div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/Dg4tAbvgU8D/?hvrq=MTBkb212NjNveWtmYQ==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t51.82787-15/946702273_17981901519168322_3568386903996588447_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=100&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=BjJeNl8TfNwQ7kNvwE_OQob&amp;_nc_oc=AdpJppEJnOcA6rYkqj6W2CX0pw7n9t0Fb2Tox4ZK1v4Mp8ZaKM3SS_xsOOQDwXF2KGs&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-1.cdninstagram.com&amp;_nc_gid=QkfKtlgi9sPLZobq6Jn8lw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVDgAAAA&amp;oh=00_AQXnbvwGx-ylzQ0_HwrXM7X-ySOT8X9x_FGyMtPM0KBRqw&amp;oe=6B248740" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">都市デザインに使えるGitHubのオープンソースAIツール5選</div><div class="vdesc">1位CityDreamer（718★）はレイアウトと建物高さから任意視点で歩ける3D都市を生成、2位GaussianCity（342★）はGaussian splattingで無限に続く写実的都市を描く。ほかにMetaUrban（歩道・広場を生成し人や車椅子・ロボットの移動をシミュレーション）、NUSのZenSVI（ストリートビューから緑視率・空・体感安全性を計測）、CityCraft（文章から街区レイアウトと3Dシーン）。いずれも大学ラボ発の無料OSS。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/14 00:39</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/Dg4tAbvgU8D/?hvrq=MTBkb212NjNveWtmYQ==" data-title="都市デザインに使えるGitHubのオープンソースAIツール5選" data-rid="1965690389">💬 AIと話す</button>
+    </div>
+</div>
+
+<!-- run-timing schema=v2 status=complete target=2026-12-13 run_id=fa3502b5 saves=1 step1_s=12 step2_s=18 step2_5_s=91 step3_s=4 step4_s=35 step4_5_s=43 step5_s=3 step7_s=2 total_s=208 -->
 </footer>
 </div>
 <script>
