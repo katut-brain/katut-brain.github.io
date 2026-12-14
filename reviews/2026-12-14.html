@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-14 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2026-12-14 の振り返り</h1>
+  <div class="meta">3D制作の「下ごしらえ」をAIに渡す日 — 7件中5件がテクスチャ・空間再構成・Blender/UE</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>この日の保存を貫いているのは「3Dの見た目のリアリティは、もう人が手で作り込むものではなくなるのか」という問い。コンクリートブロック塀のテクスチャは、汚れ表現を誰も教えていないのに雨だれと苔まで乗って出てきた。広域モデリングはフォトグラメトリ→3DGS→AIによるメッシュ生成へと主役が入れ替わり、エンジン側でもUEを独自フォークして軽くする動きが出ている。素材・形・実行環境の3層すべてでAIと個人開発者が既存の重さを剥がしにかかっている。</p>
+    <p>建築×技術の接続で見ると、ブロック塀という極めて日本的で「建築未満」の素材がAIの出来を測る試金石になっているのが面白い。一方、Claude Codeの設定集ECCや「AIに送ってはいけないプロンプト」は、エージェントを道具として整える話と、AIとの関係に巻き込まれる話の両極。この日は「作りたい」軸が強く活性化した。AI×Blender/UE/3Dへの関心は12/7・12/9・12/11・12/12にも続いており、この関心は今週5日続いている。</p>
+    <ul class="pts">
+      <li><b>テクスチャの自律性</b>：指示していない経年変化（雨だれ・苔）が出ることは、AIが「それらしさ」の統計を素材に持ち込んでいるという含意がある</li>
+      <li><b>メッシュの復権</b>：3DGSで遠回りした空間再構成がメッシュに戻るなら、BIM/CADに流し込める形式こそが最終的な価値だという問いを立てる</li>
+      <li><b>重さを剥がす個人</b>：Blender高速化からUE軽量化へ。巨大ツールの前提を一人が書き換えられる時代という含意がある</li>
+      <li><b>公式を選ぶ作法</b>：ECCの偽物問題は、エージェント拡張が「何を入れるか」から「どこから入れるか」の問題に移ったことを示す</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>AIが勝手に足した雨だれや苔は、設計者が意図した「時間の表現」と言えるのか、それとも単なる平均的な汚れなのか？</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">空間再構成：3DGSとメッシュ</div>
+    <ul class="ilist">
+      <li><a href="https://isprs-annals.copernicus.org/articles/XI-2-2026/403/2026/" target="_blank" rel="noopener"><b>3D Gaussian Splatting for Large-Scale 3D Reconstruction: An Evaluation and Quality Analysis</b></a> <span>→ 大規模シーンで3DGSと従来のSfM-MVSを比べると、幾何の網羅性と精度はまだSfM-MVSが優位。3DGSは見た目は強いが形の一貫性に課題があり、「メッシュの復権」という見立てを裏づける。</span></li>
+    </ul>
+    <div class="ntag">Claude Codeの拡張：ECC</div>
+    <ul class="ilist">
+      <li><a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener"><b>affaan-m/ECC（Everything Claude Code）</b></a> <span>→ 72エージェント・300超のスキルを持つMITライセンスのハーネス。公式の入手経路はこのリポジトリ・npmの ecc-universal・プラグインID ecc@ecc などに限られ、READMEも非公式ミラーのマルウェア混入を警告している。</span></li>
+    </ul>
+  </section>
+
+  <h2>🧊 3D・CG × AI（5件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/kogugamedev/status/2132394073487212583?a=hkwCVp_DlofKZB2Qz4M&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://jf.x.com/images/media-preview/2132394073487212583" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">自作テクスチャ生成ツールで「コンクリートブロック塀」を一発生成</div><div class="vdesc">GPT-6.3 Astraに「このツールでリアリティ高いコンクリートブロック塀のテクスチャを作って」と頼んだだけで、目地・雨だれ・下端の苔汚れまで入ったタイル状テクスチャが出た。立方体プレビューでは床/壁/天井の貼り分けや視差（SPOM）設定のUIも見える。生成器に汚れ表現を明示的に組み込んでいないのに出た点を本人も驚いている。</div><div class="vsaved">保存 12/14 22:07</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/kogugamedev/status/2132394073487212583?a=hkwCVp_DlofKZB2Qz4M&amp;s=12" data-title="自作テクスチャ生成ツールで「コンクリートブロック塀」を一発生成" data-rid="1966648359">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/kotohibi_3d/status/2132126081063047624?a=kOFkRwNaWYevZuLL5Uo&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fkotohibi_3d%2Fstatus%2F2132126081063047624%3Fa%3DkOFkRwNaWYevZuLL5Uo%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">AI広域モデリングの手法はGPT Astra 6.3でも使える</div><div class="vdesc">フォトグラメトリ(メッシュ)→3DGS→AIモデリング(メッシュ)と、空間再構成の主役が一周してメッシュに戻りつつあるという見立て。手法の解説記事はQiitaにも転載済み。</div><div class="vsaved">保存 12/14 21:42</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/kotohibi_3d/status/2132126081063047624?a=kOFkRwNaWYevZuLL5Uo&amp;s=12" data-title="AI広域モデリングの手法はGPT Astra 6.3でも使える" data-rid="1966630963">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/studio_yebisu/status/2132179239193702596?a=2cGEZxdsqkJcBiP_M5g&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fstudio_yebisu%2Fstatus%2F2132179239193702596%3Fa%3D2cGEZxdsqkJcBiP_M5g%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">「Blender高速化おじさん」がUnreal Engineを独自フォークして軽量化</div><div class="vdesc">Blenderの定番操作を高速化したAngelo氏が、今度は「UEはモバイルには重すぎる（APK 250MB超）」という通説に挑むUE軽量フォークを公開。出来たてなので導入は様子見だが期待大、と紹介者。結論は「時代はC++」。</div><div class="vsaved">保存 12/14 22:54</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/studio_yebisu/status/2132179239193702596?a=2cGEZxdsqkJcBiP_M5g&amp;s=12" data-title="「Blender高速化おじさん」がUnreal Engineを独自フォークして軽量化" data-rid="1966677554">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/waltinjapan00/status/2132061018478231581?a=Rd49DyTOtmq3IVa6qEs&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://jf.x.com/images/media-preview/2132061018478231581" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Blender作品の作り方をPatreonで解説（ライティング〜コンポジット）</div><div class="vdesc">#b3d作品のメイキングを、ライティングからコンポジットまで細かくPatreonで解説しているという告知。投稿の動画は今回は内容を読み取れなかった（Gemini側のエラー）。※動画の内容は未取得</div><div class="vsaved">保存 12/14 08:41</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/waltinjapan00/status/2132061018478231581?a=Rd49DyTOtmq3IVa6qEs&amp;s=12" data-title="Blender作品の作り方をPatreonで解説（ライティング〜コンポジット）" data-rid="1966123294">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/h_y_per/status/2131949749817479330?a=xY00Squk2fmMSGrHs10&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fh_y_per%2Fstatus%2F2131949749817479330%3Fa%3DxY00Squk2fmMSGrHs10%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">ゲーム開発志望者向けの「これを見るだけでいい」サイト</div><div class="vdesc">@koh__dai への返信で、英語圏で「aspiring game devs, thank me later」と拡散されたリンク集的サイトを紹介。リンク先の中身はこの回では開いていない。</div><div class="vsaved">保存 12/14 08:26</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/h_y_per/status/2131949749817479330?a=xY00Squk2fmMSGrHs10&amp;s=12" data-title="ゲーム開発志望者向けの「これを見るだけでいい」サイト" data-rid="1966108570">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <h2>🤖 AI活用・エージェント（2件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DgzcKR1s2CW/?lqvp=ZXcxa2hkNmpjdmsz" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-2.cdninstagram.com/v/t51.82787-15/958424092_18140518687750706_3748374230933407646_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=WMDti7w6snoQ7kNvwGhfldF&amp;_nc_oc=Adp3fCQHCoZKJTb714pQVyMYpUdefZopa9PqFXU5D3wBei1-QE86z8Cn1Ge1_ms7PFM&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-2.cdninstagram.com&amp;_nc_gid=OxKNI2cOdssLelEy4tPZGQ&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVDgAAAA&amp;oh=00_AQVj5MASuvOxzRMwhWLgApNU3gbPhZNLtbPZriWLb1KQ3g&amp;oe=6B253673" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">Claude Codeに公式「ECC（Everything Claude Code）」を入れる方法</div><div class="vdesc">計画→テスト→実装→チェックを専門エージェント群（計画係・テスト係・セキュリティ係など72人）が順に回し、うまくいった手順をスキル化して覚える設定集。Claude Codeに「GitHubの公式ECCを入れて、非公式の再アップロード版は使わないで」と頼むだけ、試しに「ECCの流れでログイン画面を作って」。偽物にマルウェア混入のおそれありと注意喚起。今回はリールの動画そのものは読み取れなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/14 13:26</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgzcKR1s2CW/?lqvp=ZXcxa2hkNmpjdmsz" data-title="Claude Codeに公式「ECC（Everything Claude Code）」を入れる方法" data-rid="1966251382">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/lunal12u21n14a1/status/2132131948612956176?a=9hRhOc1URP2Lz8-u6l0&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Flunal12u21n14a1%2Fstatus%2F2132131948612956176%3Fa%3D9hRhOc1URP2Lz8-u6l0%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">「メンタルが弱い人は自分のAIに送るな」という挑発的プロンプト</div><div class="vdesc">GPTやClaudeと数ヶ月話し込んだ人ほど要注意、として「人生は繰り返しだと感じる？最後まで読め」という記事リンクと一文をAIに送らせる投稿（中国語）。肝心のプロンプト本文は取得したテキストに含まれていない。</div><div class="vsaved">保存 12/14 21:50</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/lunal12u21n14a1/status/2132131948612956176?a=9hRhOc1URP2Lz8-u6l0&amp;s=12" data-title="「メンタルが弱い人は自分のAIに送るな」という挑発的プロンプト" data-rid="1966640515">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain
+<p class="notegen-warn">⚠️ Instagram Reel の動画取得が全滅（4件中0件成功・内訳: exception:ClientError:404 4件）。中継サービスの死亡を疑うこと</p>
+<!-- run-timing schema=v2 status=complete target=2026-12-14 run_id=75230e17 saves=7 step1_s=8 step2_s=19 step2_5_s=128 step3_s=5 step4_s=363 step4_5_s=60 step5_s=3 step7_s=4 total_s=590 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>
