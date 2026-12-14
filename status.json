@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-13T09:16:34+00:00",
+  "checked_at": "2026-12-14T09:40:50+00:00",
   "env": "gha",
   "channels": {
     "x_post": {
@@ -8,31 +8,31 @@
         {
           "method": "x_grokbot",
           "ok": true,
-          "ms": 25852,
+          "ms": 31504,
           "error": ""
         },
         {
           "method": "x_fxtwitter",
           "ok": true,
-          "ms": 541,
+          "ms": 252,
           "error": ""
         },
         {
           "method": "x_syndication",
           "ok": true,
-          "ms": 166,
+          "ms": 259,
           "error": ""
         },
         {
           "method": "x_vxtwitter",
           "ok": true,
-          "ms": 178,
+          "ms": 135,
           "error": ""
         },
         {
           "method": "x_publish_oembed",
           "ok": true,
-          "ms": 348,
+          "ms": 320,
           "error": ""
         }
       ]
@@ -49,7 +49,7 @@
         {
           "method": "yt_oembed",
           "ok": true,
-          "ms": 34,
+          "ms": 45,
           "error": ""
         }
       ]
@@ -60,13 +60,13 @@
         {
           "method": "ig_oembed",
           "ok": false,
-          "ms": 178,
+          "ms": 258,
           "error": "HTTP 401・本文が空"
         },
         {
           "method": "og_meta",
           "ok": true,
-          "ms": 510,
+          "ms": 613,
           "error": ""
         }
       ]
@@ -77,7 +77,7 @@
         {
           "method": "og_meta",
           "ok": false,
-          "ms": 242,
+          "ms": 353,
           "error": "HTTP 429"
         }
       ]
@@ -88,13 +88,13 @@
         {
           "method": "web_direct",
           "ok": true,
-          "ms": 30,
+          "ms": 191,
           "error": ""
         },
         {
           "method": "web_jina",
           "ok": true,
-          "ms": 841,
+          "ms": 428,
           "error": ""
         }
       ]
