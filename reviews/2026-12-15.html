@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-15 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2026-12-15 の振り返り</h1>
+  <div class="meta">AIが握る3Dツールと「CGに見えないCG」——3D制作の道具立てと見せ方の3件</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>この日の3件はすべて3D制作の周辺に集まった。通奏低音は「3Dの“重さ”をどこで削るか」という問い。一方はScultaのように、953MBのBlenderを1.7MBの純Rustエンジンに置き換えてAIエージェントが扱いやすい道具に作り直す方向、もう一方はGabriel Laporteのように、レンダーから“3Dっぽさ”を削ってエディトリアル写真の文法に寄せる方向だ。道具の軽量化と表現の脱CG化という、別々の層での引き算が同じ日に並んだ。</p>
+    <p>ドメインをまたぐ接続としては、AIエージェント×モデリングツールと、プロダクトビジュアライゼーション×写真論が交差している。建築学生としては、Rhino Blocksのようなモデリング実務の発信も含め、今日は「作りたい」軸が活性化した日と言える。Blender×AIの保存は12/11・12/12・12/14に続いており、この関心は今週4日続いている。</p>
+    <ul class="pts">
+      <li><b>エージェント向けの道具</b>：人間用GUIツールを丸ごと動かすのではなく、AIが呼びやすい最小のエンジンを別に用意するという設計思想への問いを立てる</li>
+      <li><b>脱CGのレンダー</b>：写真らしさはライティング・構図・パースという撮影側の判断から生まれる、という含意がある</li>
+      <li><b>継続する関心</b>：Blender×AIは今週4日連続で保存されており、一過性の流行追いではなく育っている関心だという含意がある</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>Scultaのような軽量エンジンにAIでモデリングを任せたとき、Laporteが重視する「写真らしさ」を決めるライティングと構図の判断は、誰がどの段階で握るべきか？</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">AIエージェントで3Dツールを動かす</div>
+    <ul class="ilist">
+      <li><a href="https://dev.to/glglgl/from-blender-mcp-to-3d-agent-the-evolution-of-ai-powered-blender-modeling-1m7d" target="_blank" rel="noopener"><b>Blender MCP vs 3D-Agent: Two Ways to Put AI in Blender (2026 Update)</b></a> <span>→ MCP方式ではAIクライアントが「頭」、MCPサーバーがBlender操作の「手」になり、Blender 5.1以上など環境の縛りも生じる。Scultaの軽量化は、この「手」の重さそのものを減らす別解として読める（記事は3D-Agent側の立場からの比較で、品質の独立検証はない）。</span></li>
+    </ul>
+    <div class="ntag">CGを写真に見せる</div>
+    <ul class="ilist">
+      <li><a href="https://www.willgibbons.com/realistic-rendering/" target="_blank" rel="noopener"><b>7 Tips to Make a More Realistic Rendering</b></a> <span>→ 80〜120mmの長焦点で歪みを抑える、主光源の方向を明確にしてあえて暗部を残す、パーティングラインやほこり・指紋を控えめに足す、など。Laporteの「エディトリアル寄り」はカメラとライトを撮影者の判断で決めることだと具体化できる。</span></li>
+    </ul>
+  </section>
+
+  <h2>🧊 3D・制作ツール（3件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://www.threads.com/share/BAPrtvWaW0" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-mad1-1.cdninstagram.com/v/t51.82787-15/954248724_18170191153553346_7528183372341766469_n.jpg?stp=cp6_dst-jpg_e35_tt6&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA1MjM3NTAyNDY2MDEwMzAwMw%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMjA4MC5zZHIucmVndWxhcl9waG90by5DMy5ERiJ9&amp;_nc_ohc=u-A2jKORzeUQ7kNvwHd73f5&amp;_nc_oc=Adr0r0Z8UFvlyZyhFFBhSyg38fp4dUIYprttth-aU-n3cXI_3G1T-lJHKrCbwjgnabA&amp;_nc_zt=23&amp;_nc_ht=scontent-mad1-1.cdninstagram.com&amp;_nc_gid=qrle9cXOB-BH3nfGSxa7YA&amp;_nc_ss=7c30f&amp;_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&amp;oh=00_AQUgN3id9nJI9QswvADPrxCXjtTsX1H0fQM-DR-yFlVBCQ&amp;oe=6B2686D4" onerror="this.remove()"><span class="ph">Threads</span></div>
+        <div class="vbody"><div class="vtitle">Sculta：AIエージェント向けの純Rust製3Dモデリングエンジン</div><div class="vdesc">「ヘッドレスBlenderは953MB、Scultaは約1.7MB」という対比で、AIエージェントに持たせるための軽量な純Rust製3Dモデリングエンジンを紹介。作者はこれをBlender＋Claude Codeと組み合わせて作例を制作し、手順ガイドは翌日公開予定。リポジトリは github.com/wrong-nebula/sculta。※画像の内容は未取得 ※音声の内容は未取得</div><div class="vsaved">保存 12/15 12:21</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.threads.com/share/BAPrtvWaW0" data-title="Sculta：AIエージェント向けの純Rust製3Dモデリングエンジン" data-rid="1967278454">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/Dg78wHqTDmj/?knvt=MWtpZnI2ZnVoN3Qwag==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t15.5256-10/958332830_1708956867481428_5370969902770950521_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=1&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=vtrjDKoIQJQQ7kNvwGZdTRC&amp;_nc_oc=AdqXh3DIOCL3tjmXcqy4WSWMZIyYgiqa8F_Wixw-NzKLdMycSZ-5WEN9fFeZmr84Xxk&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-1.cdninstagram.com&amp;_nc_gid=gLligNkGcssJId9cscf9Tw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVCgAAAA&amp;oh=00_AQX3nM44G4KhwYBaErFfMNUuK5QDAHFJ6HqF-StK6U23bw&amp;oe=6B266336" onerror="this.remove()"><span class="ph">Instagram Reel</span></div>
+        <div class="vbody"><div class="vtitle">3Dに見えない3Dレンダー：エディトリアル写真風の家具ビジュアライゼーション</div><div class="vdesc">Gabriel Laporteによる家具のプロダクトレンダー。ライティング・構図・パースの操作で「CGと写真の境界をぼかす」エディトリアル寄りの見せ方を探る試み（#productrendering #furnituredesign）。今回は動画の内容を取得できなかったため、キャプションの範囲での一言。※動画の内容は未取得</div><div class="vsaved">保存 12/15 10:49</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/Dg78wHqTDmj/?knvt=MWtpZnI2ZnVoN3Qwag==" data-title="3Dに見えない3Dレンダー：エディトリアル写真風の家具ビジュアライゼーション" data-rid="1967235619">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/Dg8WmRUIIox/?knvt=azAzYWNoanl4bmJ5" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-cph2-1.cdninstagram.com/v/t51.82787-15/958103780_1156965893714366_114210399777729262_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=QAg-xko6IvoQ7kNvwGvNMnc&amp;_nc_oc=Adp916c66HrqooUR90cShnICeWuiwfSr-T3DqAE1-OUHAGqnA0UyjuRuNEmHxoY5mUw&amp;_nc_zt=23&amp;_nc_ht=scontent-cph2-1.cdninstagram.com&amp;_nc_gid=NkPolMABL_OHLS5F5KND6w&amp;_nc_ss=7b70f&amp;_nc_ct=FQQ1Ciw8FQoVDAAAAA&amp;oh=00_AQVSIFYRZ-f5wOA4iwLNACGrDb3X2Id96BM0A86p_6in7w&amp;oe=6B27026E" onerror="this.remove()"><span class="ph">Instagram Reel</span></div>
+        <div class="vbody"><div class="vtitle">Rhino Blocks（@rhino.blocks）のリール</div><div class="vdesc">Rhino関連の発信アカウントのリール。今回はログイン壁に阻まれ、キャプション・動画の内容とも取得できなかった（翌晩以降の再取得対象）。※動画の内容は未取得</div><div class="vsaved">保存 12/15 22:51</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/Dg8WmRUIIox/?knvt=azAzYWNoanl4bmJ5" data-title="Rhino Blocks（@rhino.blocks）のリール" data-rid="1967609824">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain
+<p class="notegen-warn">⚠️ Instagram Reel の動画取得が全滅（2件中0件成功・内訳: exception:ClientError:404 2件）。中継サービスの死亡を疑うこと</p>
+<!-- run-timing schema=v2 status=complete target=2026-12-15 run_id=26645f23 saves=3 step1_s=9 step2_s=14 step2_5_s=178 step3_s=8 step4_s=66 step4_5_s=59 step5_s=3 step7_s=2 total_s=339 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>
