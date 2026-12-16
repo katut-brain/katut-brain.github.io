@@ -1,0 +1,132 @@
+{
+ "https://www.instagram.com/reel/DfSF-G7RaTp/?bqrl=ZjdnZ3JmdHQzMXQ2": {
+  "fetched_at": "2026-12-16T16:10:09Z",
+  "elapsed_ms": 16203,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://www.instagram.com/reel/DfSF-G7RaTp/?bqrl=ZjdnZ3JmdHQzMXQ2",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "video_content"
+  ],
+  "raindrop_id": 1968485210,
+  "rid_source": "exact",
+  "text_chars": 485,
+  "text_sha1": "4f6986095fb043b2c05ea09aba192d376a046f18",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "instagram_relay_unavailable",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "fail",
+    "reason": "instagram_relay_unavailable"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "instagram_relay_unavailable"
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DfSF-G7RaTp?bqrl=ZjdnZ3JmdHQzMXQ2",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/shion_takk/status/2133110341576134768?a=Bms1Z5rbbedxBG8UFwo&s=12": {
+  "fetched_at": "2026-12-16T16:10:37Z",
+  "elapsed_ms": 27198,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/shion_takk/status/2133110341576134768?a=Bms1Z5rbbedxBG8UFwo&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1968661111,
+  "rid_source": "exact",
+  "text_chars": 352,
+  "text_sha1": "2cc533d732c0426da9ccca7b4144fd73ba70e794",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/shion_takk/status/2133110341576134768?a=Bms1Z5rbbedxBG8UFwo",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ }
+}
