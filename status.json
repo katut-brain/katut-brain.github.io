@@ -1,38 +1,38 @@
 {
-  "checked_at": "2026-12-15T15:41:25+00:00",
+  "checked_at": "2026-12-16T09:37:13+00:00",
   "env": "gha",
   "channels": {
     "x_post": {
-      "level": "degraded",
+      "level": "ok",
       "methods": [
         {
           "method": "x_grokbot",
-          "ok": false,
-          "ms": 92423,
-          "error": "Slack の結果が 90 秒で来ない"
+          "ok": true,
+          "ms": 31416,
+          "error": ""
         },
         {
           "method": "x_fxtwitter",
           "ok": true,
-          "ms": 464,
+          "ms": 471,
           "error": ""
         },
         {
           "method": "x_syndication",
           "ok": true,
-          "ms": 204,
+          "ms": 250,
           "error": ""
         },
         {
           "method": "x_vxtwitter",
           "ok": true,
-          "ms": 92,
+          "ms": 113,
           "error": ""
         },
         {
           "method": "x_publish_oembed",
           "ok": true,
-          "ms": 98,
+          "ms": 291,
           "error": ""
         }
       ]
@@ -49,7 +49,7 @@
         {
           "method": "yt_oembed",
           "ok": true,
-          "ms": 69,
+          "ms": 44,
           "error": ""
         }
       ]
@@ -60,13 +60,13 @@
         {
           "method": "ig_oembed",
           "ok": true,
-          "ms": 155,
+          "ms": 299,
           "error": ""
         },
         {
           "method": "og_meta",
           "ok": true,
-          "ms": 582,
+          "ms": 673,
           "error": ""
         }
       ]
@@ -77,25 +77,25 @@
         {
           "method": "og_meta",
           "ok": true,
-          "ms": 570,
+          "ms": 866,
           "error": ""
         }
       ]
     },
     "web": {
-      "level": "degraded",
+      "level": "ok",
       "methods": [
         {
           "method": "web_direct",
           "ok": true,
-          "ms": 164,
+          "ms": 450,
           "error": ""
         },
         {
           "method": "web_jina",
-          "ok": false,
-          "ms": 59,
-          "error": "HTTP 401"
+          "ok": true,
+          "ms": 1602,
+          "error": ""
         }
       ]
     }
