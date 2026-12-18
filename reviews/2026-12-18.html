@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-18 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2026-12-18 の振り返り</h1>
+  <div class="meta">1件：スマホ動画→実寸Blenderシーンを「測ったもの／推測したもの」を分けて作るエージェント</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>この日の保存は1件だけだが、問い意識ははっきりしている。AIに3Dを作らせるとき、出来上がった絵が「それらしい」ことよりも、どこまでが測った事実でどこからが推測なのかを区別できるか、という信頼性の問いだ。blender-anything はスマホ動画からカメラ軌跡を解き、床タイルやドアの高さを基準に部屋をメートル単位で再構築し、各要素に「実測・推定・推測」のラベルとcm単位の誤差を付けて返す。ロボット掃除機の間取りマップやLiDARスキャンを「答え」ではなく「照合用の第二の意見」として使う設計も含め、生成AIの出力に実測の作法を持ち込む試みになっている。</p>
+    <p>建築学生の視点では、これは実測調査（サーベイ）とモデリングの間をエージェントがつなぐ話であり、AI×建築×ツールの交点にある。保存の軸は「知る／紹介したい」寄りだが、手元のスマホで既存の空間を実寸で起こせるという点で「作りたい」側にも直結する。Blender×エージェントの保存は今週12/11・12/12・12/14・12/15・12/16と続いており、この関心は今週6日続いている。</p>
+    <ul class="pts">
+      <li><b>実測と推測の分離</b>：各オブジェクトに誤差付きの確度ラベルを付ける設計は、AI生成モデルを図面や調査の根拠として使えるかどうかの基準を立てる、という含意がある</li>
+      <li><b>外部データは照合役</b>：掃除機マップ（壁角度 約19°対 約18°、スケール誤差 約5%）やLiDARを正解ではなく検証に使う姿勢は、複数ソースを突き合わせる実測調査の作法そのものだという含意がある</li>
+      <li><b>撮り方が精度を決める</b>：「回るより歩く」「既知寸法のものを写す」「始点に戻る」など撮影の5分が後工程より効くという指摘は、AI時代でも入力側の現場作業が品質を握るという問いを立てる</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>自分のスタジオや下宿をスマホで撮って blender-anything に起こさせたら、手で測った寸法と比べて「推測」ラベルの部分はどれだけ外れるのか？</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">エージェントによる3Dシーン再構築</div>
+    <ul class="ilist">
+      <li><a href="https://huggingface.co/papers/2607.22393.md" target="_blank" rel="noopener"><b>SceneActBench: Can Agents Act on the 3D Scenes They See?</b></a> <span>→ VLMエージェントがヘッドレスBlenderをMCP経由で操作し、画像や動画フレームから配置・カメラ・再構築など5課題をこなすベンチマーク。11の商用構成のどれも全課題で安定して良い成績を出せず、総合点が似ていても失敗の仕方は大きく違うと報告しており、blender-anything が「測った／推測した」を明示する設計の必要性を裏づける。</span></li>
+    </ul>
+  </section>
+
+  <h2>🤖 AI×3D・ツール（1件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/adityaumale17/status/2133564185514766470?a=zur5F_e9OfSpZqBn1-Y&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://jf.x.com/images/media-preview/2133564185514766470" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Astra 6.3＋Blenderがすごい — 今週見つけた無料GitHubリポ3つ</div><div class="vdesc">@AdityaUmale17 が blender-anything・physika（エージェント向け物理エンジン）・cinematic-city-blender の3リポを紹介。中核の blender-anything はスマホで撮った動画からカメラ位置を解き、床タイルやドア高さ1つを基準に実寸（m単位）でBlenderに部屋を再構築し、露出・色まで合わせるエージェント用スキル。各オブジェクトを「実測／推定／推測」に分けてcm単位の誤差付きで報告し、ロボット掃除機の間取りマップで壁角度（解は約19°、マップは約18°）やスケール（約5%以内）を照合できる。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/18 16:24</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/adityaumale17/status/2133564185514766470?a=zur5F_e9OfSpZqBn1-Y&amp;s=12" data-title="Astra 6.3＋Blenderがすごい — 今週見つけた無料GitHubリポ3つ" data-rid="1970513101">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain<!-- run-timing schema=v2 status=complete target=2026-12-18 run_id=f0966790 saves=1 step1_s=8 step2_s=17 step2_5_s=223 step3_s=5 step4_s=100 step4_5_s=47 step5_s=4 step7_s=1 total_s=405 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>
