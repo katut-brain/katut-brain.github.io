@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-20 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2026-12-20 の振り返り</h1>
+  <div class="meta">手元のAIエージェントを「自分の道具」に仕立てる日——Obsidian Skills・Hermesモバイル・Astra 6.3の長時間模写（4件）</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>この日の4件に共通するのは、AIを「呼べば答える相手」から「自分の環境に住まわせ、長く働かせる道具」へ寄せていく感覚だ。Obsidian公式のSkillsはVaultの独自記法（ウィキリンク・Bases・Canvas）をエージェントに教え込み、Hermes Agentのモバイル化はTailscaleでローカルのエージェントにどこからでも安全に届く経路をつくる。Astra 6.3の10時間persistent模写は、エージェントに長時間の作業を任せたときに人間が担う役割が「手を動かすこと」から「どこに時間をかけるかを抽象的に指示すること」へ移ることを示している。</p>
+    <p>ドメインをまたぐ接続としては、俯瞰写真の都市景観をAIに模写させる検証が、建築を見る目とAIの生成力が重なる地点にある。一方で研究室Slackの「720円も払えない人は僕が出します」は、道具を整える以前にAIへのアクセスそのものに格差があることを思い出させる。今日は「知る/紹介したい」より「作りたい・自分の環境に組み込みたい」軸が活性化した日だった。Astra 6.3への関心は12/14・12/18に続き今週3日目で、3D・ビジュアル生成への継続的な関心として育っている。</p>
+    <ul class="pts">
+      <li><b>Obsidian Skills</b>：Vaultの記法をエージェントの「共通語」にすると、AIが書いたノートを人が直す手間が減るという含意がある</li>
+      <li><b>Hermes × Tailscale</b>：公開ポートを開けずにローカルのエージェントへスマホから届く構成は、個人のAI環境を常時使える状態にする現実解への問いを立てる</li>
+      <li><b>Astra 6.3の長時間模写</b>：10時間任せても目的と手段を取り違えるので、人の仕事は「評価軸を言語化すること」に移るという含意がある</li>
+      <li><b>720円の壁</b>：ツールの使いこなし以前に、利用料がAI活用の分断線になっていることへの問いを立てる</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>写真模写を10時間AIに任せるとき、「そこそこな雰囲気」から建築写真として信用できる精度へ引き上げるために、人が言葉で渡すべき評価軸は何か？</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">Obsidian × エージェントスキル</div>
+    <ul class="ilist">
+      <li><a href="https://raw.githubusercontent.com/obsidianmd/obsidian-skills/main/README.md" target="_blank" rel="noopener"><b>obsidianmd/obsidian-skills README（Agent Skills for use with Obsidian）</b></a> <span>→ 公式READMEでは紹介の4つに加え、obsidian-cli・デスクトップ不要で同期/公開するobsidian-headless・JSON/CSVからMarkdownを一括生成するknapまで7スキル。Agent Skills仕様準拠のため、Claude CodeだけでなくHermes AgentやMuseにも同じスキルを入れられる（Museはクラウド動作のためobsidian-cliは不可）。</span></li>
+    </ul>
+    <div class="ntag">手元のエージェントをスマホから使う</div>
+    <ul class="ilist">
+      <li><a href="https://www.ssdnodes.com/learn/reach-your-hermes-agent-from-your-phone" target="_blank" rel="noopener"><b>Reach your Hermes agent from your phone（SSD Nodes）</b></a> <span>→ 推奨はTailscaleで、ダッシュボードをTailnetのIPにだけバインドし公開ポートを開けない構成。0.0.0.0バインドの危険、承認機能（approvals.mode）を切らないこと、端末紛失時の失効手順を事前に用意することまで押さえておくべきだと分かる。</span></li>
+    </ul>
+  </section>
+
+  <h2>🤖 AIエージェント・環境づくり（2件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/ai_yorozuya/status/2134473659746320805?a=b5HDf9qASLB0cV8ginw&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fai_yorozuya%2Fstatus%2F2134473659746320805%3Fa%3Db5HDf9qASLB0cV8ginw%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Obsidian公式のAgent Skillsで「貯めたメモの整理」をAIに任せる</div><div class="vdesc">Obsidian公式がMITで公開するSkillsから4つを厳選。obsidian-markdown（ウィキリンク・プロパティ・コールアウトを崩さず書く）、obsidian-bases（条件で絞ったメモを表・カード・カンバンの.baseに）、json-canvas（ノードと矢印の.canvas図解を直接生成）、defuddle（Web記事から広告・メニューを除いた本文をMarkdown化、CLI要導入）。Claude Code・Codex・Cursorで使える。</div><div class="vsaved">保存 12/20 22:53</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/ai_yorozuya/status/2134473659746320805?a=b5HDf9qASLB0cV8ginw&amp;s=12" data-title="Obsidian公式のAgent Skillsで「貯めたメモの整理」をAIに任せる" data-rid="1973089600">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/_ryu15_/status/2134296880947622385?a=d-OVynxlEJxQVX5vrQ8&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2F_ryu15_%2Fstatus%2F2134296880947622385%3Fa%3Dd-OVynxlEJxQVX5vrQ8%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Hermes Agentのモバイルアプリが「慣れたらめちゃくちゃいい」</div><div class="vdesc">基本設定はMuseに任せ、TailscaleでTailnetのURLを発行して登録。手元で動かすエージェント（ローカルMuse）をスマホから安全に呼ぶ構成として最適、という実運用の感想。</div><div class="vsaved">保存 12/20 11:45</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/_ryu15_/status/2134296880947622385?a=d-OVynxlEJxQVX5vrQ8&amp;s=12" data-title="Hermes Agentのモバイルアプリが「慣れたらめちゃくちゃいい」" data-rid="1972573696">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <h2>🎨 AI×ビジュアル表現（1件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/naito0051/status/2134582142588113365?a=V_Y7UxXOTpyaAHTbfOU&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/media/HZ-PI-3bAAAR3NH.jpg" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Astra 6.3で写真模写はどこまでいけるか——persistentモード10時間の検証</div><div class="vdesc">Astra 6.3のpersistentモードで約10時間回し、写真の模写が「そこそこな雰囲気」まで到達。AIは目的と手段を取り違えやすく、どこに時間をかけるかという抽象的なフィードバックを何度か挟む必要がある、という所感。添付画像はロンドン・シティのバンク交差点周辺（ストライプ外装の円筒形ビルや列柱の建物が並ぶ街区）を真上近くから俯瞰した写実的な都市景観。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 12/20 22:47</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/naito0051/status/2134582142588113365?a=V_Y7UxXOTpyaAHTbfOU&amp;s=12" data-title="Astra 6.3で写真模写はどこまでいけるか——persistentモード10時間の検証" data-rid="1973087280">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <h2>💬 研究室・コミュニティ（1件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/daigo_3_8/status/2134119622702162067?a=8GiduPVvnfvrhHXbKfk&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/media/HZ3qfF4agAA5pjg.jpg" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">研究室のSlackで見せた漢気——そしてスルー</div><div class="vdesc">添付のSlackスクショは「金欠が理由であまりAI使えてない人周りにいますか？720円も払えない人は僕がお金出します」という投稿で、リアクションは👀が1つだけ。AI利用料の壁を身銭で崩そうとした申し出が静かに流された、研究室あるある。</div><div class="vsaved">保存 12/20 11:57</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/daigo_3_8/status/2134119622702162067?a=8GiduPVvnfvrhHXbKfk&amp;s=12" data-title="研究室のSlackで見せた漢気——そしてスルー" data-rid="1972579016">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain<!-- run-timing schema=v2 status=complete target=2026-12-20 run_id=e5491c5c saves=4 step1_s=10 step2_s=16 step2_5_s=198 step3_s=3 step4_s=229 step4_5_s=71 step5_s=2 step7_s=5 total_s=534 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>

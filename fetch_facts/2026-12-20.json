@@ -1,0 +1,623 @@
+{
+ "https://x.com/_ryu15_/status/2128725141391876231?a=-ISb1dK1o1W2GdygkBI&s=12": {
+  "fetched_at": "2026-12-20T19:11:09Z",
+  "elapsed_ms": 32570,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/_ryu15_/status/2128725141391876231?a=-ISb1dK1o1W2GdygkBI&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "article_body",
+   "image_content"
+  ],
+  "raindrop_id": 1958164704,
+  "rid_source": "exact",
+  "text_chars": 190,
+  "text_sha1": "55a7b237c25ba29f876783fb683547f8132e1074",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "exception:ClientError:404",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/_ryu15_/status/2128725141391876231?a=-ISb1dK1o1W2GdygkBI",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/zunao_mgceo/status/2129497871817056685?a=VYA_is-sZ7DBHJYKhGk&s=12": {
+  "fetched_at": "2026-12-20T19:11:47Z",
+  "elapsed_ms": 37095,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/zunao_mgceo/status/2129497871817056685?a=VYA_is-sZ7DBHJYKhGk&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "image_content"
+  ],
+  "raindrop_id": 1958454757,
+  "rid_source": "exact",
+  "text_chars": 2725,
+  "text_sha1": "3d9b821f6740cf66f6d6d8eaed8bbac20f820c1b",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 7,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "exception:ClientError:404",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/zunao_mgceo/status/2129497871817056685?a=VYA_is-sZ7DBHJYKhGk",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/kakudrop/status/2129723652858065277?a=UB3lG8FCMim2D9SE9u4&s=12": {
+  "fetched_at": "2026-12-20T19:12:40Z",
+  "elapsed_ms": 51900,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/kakudrop/status/2129723652858065277?a=UB3lG8FCMim2D9SE9u4&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "article_body",
+   "video_content"
+  ],
+  "raindrop_id": 1958454913,
+  "rid_source": "exact",
+  "text_chars": 190,
+  "text_sha1": "69c6eb896807d39a601f86349676f1680a1a616b",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": true,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "exception:ClientError:404",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "fail",
+    "reason": "http_403",
+    "flagged": 0,
+    "duration_s": 30
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/kakudrop/status/2129723652858065277?a=UB3lG8FCMim2D9SE9u4",
+  "success": false,
+  "transcript_reason": "http_403",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/cnemalek/status/2129632334282633500?a=4sdpAZ6YE_fyj55DaL4&s=12": {
+  "fetched_at": "2026-12-20T19:13:08Z",
+  "elapsed_ms": 26922,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/cnemalek/status/2129632334282633500?a=4sdpAZ6YE_fyj55DaL4&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "article_body",
+   "image_content"
+  ],
+  "raindrop_id": 1958515033,
+  "rid_source": "exact",
+  "text_chars": 987,
+  "text_sha1": "0f265335b68a68ff5b130f7ec7fd7db1e4bf3b18",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "exception:ClientError:404",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/cnemalek/status/2129632334282633500?a=4sdpAZ6YE_fyj55DaL4",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/claudecode_love/status/2129783961010524284?a=v3riZHH7vwoTxKUq1Ao&s=12": {
+  "fetched_at": "2026-12-20T19:13:49Z",
+  "elapsed_ms": 40825,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/claudecode_love/status/2129783961010524284?a=v3riZHH7vwoTxKUq1Ao&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "article_body",
+   "video_content"
+  ],
+  "raindrop_id": 1958601643,
+  "rid_source": "exact",
+  "text_chars": 196,
+  "text_sha1": "202440094a7608ab97820575ebda3a2ac4c04950",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": true,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "exception:ClientError:404",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "fail",
+    "reason": "http_403",
+    "flagged": 0,
+    "duration_s": 9
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/claudecode_love/status/2129783961010524284?a=v3riZHH7vwoTxKUq1Ao",
+  "success": false,
+  "transcript_reason": "http_403",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/_ryu15_/status/2134296880947622385?a=d-OVynxlEJxQVX5vrQ8&s=12": {
+  "fetched_at": "2026-12-20T19:14:29Z",
+  "elapsed_ms": 31244,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/_ryu15_/status/2134296880947622385?a=d-OVynxlEJxQVX5vrQ8&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1972573696,
+  "rid_source": "exact",
+  "text_chars": 110,
+  "text_sha1": "9cf5e939f836b08cd4dfe1fb79580d27ad6cf410",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/_ryu15_/status/2134296880947622385?a=d-OVynxlEJxQVX5vrQ8",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/daigo_3_8/status/2134119622702162067?a=8GiduPVvnfvrhHXbKfk&s=12": {
+  "fetched_at": "2026-12-20T19:16:47Z",
+  "elapsed_ms": 37676,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/daigo_3_8/status/2134119622702162067?a=8GiduPVvnfvrhHXbKfk&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "article_body",
+   "image_content"
+  ],
+  "raindrop_id": 1972579016,
+  "rid_source": "exact",
+  "text_chars": 75,
+  "text_sha1": "12486c68da8fa8786fe2cdad0d8afbd0b2378a08",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "exception:ClientError:404",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/daigo_3_8/status/2134119622702162067?a=8GiduPVvnfvrhHXbKfk",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/naito0051/status/2134582142588113365?a=V_Y7UxXOTpyaAHTbfOU&s=12": {
+  "fetched_at": "2026-12-20T19:17:32Z",
+  "elapsed_ms": 43945,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/naito0051/status/2134582142588113365?a=V_Y7UxXOTpyaAHTbfOU&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "article_body",
+   "image_content",
+   "video_content"
+  ],
+  "raindrop_id": 1973087280,
+  "rid_source": "exact",
+  "text_chars": 161,
+  "text_sha1": "d3fcdbb309e3d072e5ba5c65de362d0d8dc17f9d",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "exception:ClientError:404",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "exception:ClientError:404",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_audio_stream",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/naito0051/status/2134582142588113365?a=V_Y7UxXOTpyaAHTbfOU",
+  "success": false,
+  "transcript_reason": "no_audio_stream",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/ai_yorozuya/status/2134473659746320805?a=b5HDf9qASLB0cV8ginw&s=12": {
+  "fetched_at": "2026-12-20T19:16:00Z",
+  "elapsed_ms": 21875,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/ai_yorozuya/status/2134473659746320805?a=b5HDf9qASLB0cV8ginw&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1973089600,
+  "rid_source": "exact",
+  "text_chars": 1402,
+  "text_sha1": "fba0f4aaba0dc3ecc4090cdbcc9dee4de71d5bb9",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/ai_yorozuya/status/2134473659746320805?a=b5HDf9qASLB0cV8ginw",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ }
+}
