@@ -1,0 +1,347 @@
+{
+ "https://x.com/hayashimon1/status/2129555932346712418?a=aMEZQCIcnjFqS5o_fl4&s=12": {
+  "fetched_at": "2026-12-21T19:12:14Z",
+  "elapsed_ms": 67052,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/hayashimon1/status/2129555932346712418?a=aMEZQCIcnjFqS5o_fl4&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "article_body",
+   "video_content"
+  ],
+  "raindrop_id": 1958605097,
+  "rid_source": "exact",
+  "text_chars": 176,
+  "text_sha1": "104bee4907ca37a5c649d073285fdf00066d3fef",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": true,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "exception:ClientError:404",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "fail",
+    "reason": "http_403",
+    "flagged": 0,
+    "duration_s": 20
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/hayashimon1/status/2129555932346712418?a=aMEZQCIcnjFqS5o_fl4",
+  "success": false,
+  "transcript_reason": "http_403",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://www.instagram.com/reel/Dg4tAbvgU8D/?hvrq=MTBkb212NjNveWtmYQ==": {
+  "fetched_at": "2026-12-21T19:12:30Z",
+  "elapsed_ms": 15010,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://www.instagram.com/reel/Dg4tAbvgU8D/?hvrq=MTBkb212NjNveWtmYQ==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "video_content"
+  ],
+  "raindrop_id": 1965690389,
+  "rid_source": "exact",
+  "text_chars": 799,
+  "text_sha1": "93f9f0815372c577d009befe2649a95482187fc8",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "exception:ClientError:404",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "fail",
+    "reason": "http_403",
+    "flagged": 0,
+    "duration_s": 69
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   }
+  },
+  "unique_url": "https://instagram.com/reel/Dg4tAbvgU8D?hvrq=MTBkb212NjNveWtmYQ==",
+  "success": false,
+  "transcript_reason": "http_403",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/shion_takk/status/2130463689384108142?a=Uj3jDi8W33QxpbDoHOI&s=12": {
+  "fetched_at": "2026-12-21T19:13:03Z",
+  "elapsed_ms": 32585,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/shion_takk/status/2130463689384108142?a=Uj3jDi8W33QxpbDoHOI&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "image_content"
+  ],
+  "raindrop_id": 1960578007,
+  "rid_source": "exact",
+  "text_chars": 985,
+  "text_sha1": "1b623dddf2fd2f5ee2f22d4cad4e4b66c1b82f4e",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 6,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "exception:ClientError:404",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/shion_takk/status/2130463689384108142?a=Uj3jDi8W33QxpbDoHOI",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/waltinjapan00/status/2132061018478231581?a=Rd49DyTOtmq3IVa6qEs&s=12": {
+  "fetched_at": "2026-12-21T19:14:34Z",
+  "elapsed_ms": 90695,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/waltinjapan00/status/2132061018478231581?a=Rd49DyTOtmq3IVa6qEs&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "article_body",
+   "video_content"
+  ],
+  "raindrop_id": 1966123294,
+  "rid_source": "exact",
+  "text_chars": 132,
+  "text_sha1": "c84c4c0f9495fd01757f4dd485da2387652538d7",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": true,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "exception:ClientError:404",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_audio_stream",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/waltinjapan00/status/2132061018478231581?a=Rd49DyTOtmq3IVa6qEs",
+  "success": false,
+  "transcript_reason": "no_audio_stream",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/kogugamedev/status/2132394073487212583?a=hkwCVp_DlofKZB2Qz4M&s=12": {
+  "fetched_at": "2026-12-21T19:15:08Z",
+  "elapsed_ms": 33042,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://x.com/kogugamedev/status/2132394073487212583?a=hkwCVp_DlofKZB2Qz4M&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "article_body",
+   "image_content"
+  ],
+  "raindrop_id": 1966648359,
+  "rid_source": "exact",
+  "text_chars": 184,
+  "text_sha1": "0ee7eff258bda79ae7b81c78a54c5ca65e844275",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 4,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "exception:ClientError:404",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "x_grokbot",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/kogugamedev/status/2132394073487212583?a=hkwCVp_DlofKZB2Qz4M",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ }
+}
