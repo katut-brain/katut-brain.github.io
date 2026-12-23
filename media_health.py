@@ -9,8 +9,8 @@
   読み取りを試した日が --days 日（既定3日）続けて成功0件で、失敗が合わせて3件以上。
   試していない日は数えないが、試した日どうしが7日を超えて離れたら、そこで切る。
   最後に試した日が7日より前なら知らせない。
-失敗に数えるのは Gemini に届いた失敗（_REACHED）だけ。中継の不調・ダウンロードの失敗・鍵やライブラリが
-無い夜（手順1.5 の DEPS_STATUS と ::warning が見る）は数えない。
+失敗に数えるのは、Gemini に届いた失敗と、鍵やライブラリが無くて呼べなかった失敗（_REACHED）だけ。
+後者は 2026-10-06〜13 に1週間気づかれなかった型。中継の不調・ダウンロードの失敗は数えない。
 
 送る日: 全滅の条件を満たした日（記録の日付）の翌日と、その後は7日ごと。記録の日付だけから決まるので、
 状態の保存は要らない。翌日にするのは、夜間の回の記録が「昨日」の日付で翌朝に載るため。
@@ -37,9 +37,9 @@ JST = datetime.timezone(datetime.timedelta(hours=9))
 MIN_FAILURES = 3
 WEEK = 7
 _DAY_RE = re.compile(r"^\d{4}-\d\d-\d\d$")
-# Gemini に届いた失敗。exception: は google-genai の型（ClientError / ServerError）と、応答を待つ間に
+# Gemini に届いた失敗と、鍵やライブラリが無くて呼べなかった失敗（gemini_unavailable）。exception: は google-genai の型（ClientError / ServerError）と、応答を待つ間に
 # 切れた httpx の型だけ。urllib の HTTPError・URLError・TimeoutError は動画や画像のダウンロードの失敗。
-_REACHED = re.compile(r"gemini_(?:model_not_found|quota|timeout|empty_response)$"
+_REACHED = re.compile(r"gemini_(?:model_not_found|unavailable|quota|timeout|empty_response)$"
                       r"|exception:(?:ClientError|ServerError|ReadTimeout|RemoteProtocolError)(?::\d+)?$")
 KINDS = (("video", "動画"), ("image", "画像"))
 

@@ -269,11 +269,11 @@ class HealthTest(Base):
         self.assertIn("status=ok", self.health(today="2026-12-11")[1])
 
     def test_only_failures_that_reached_gemini_are_counted(self):
-        for reason in ("instagram_relay_thumbnail_only", "bad_content_type", "gemini_unavailable", "image_download_failed",
+        for reason in ("instagram_relay_thumbnail_only", "bad_content_type", "image_download_failed",
                        "deadline_skipped", "exception:HTTPError:404", "exception:URLError", "exception:TimeoutError"):
             self.dead("2026-12-22", "2026-12-23", "2026-12-24", video=reason, image=reason)
             self.assertIn("video=0/0 image=0/0", self.health()[1], reason)
-        for reason in (GONE, "gemini_quota", "gemini_timeout", "exception:ServerError:503", "exception:ServerError",
+        for reason in (GONE, "gemini_unavailable", "gemini_quota", "gemini_timeout", "exception:ServerError:503", "exception:ServerError",
                        "exception:RemoteProtocolError"):
             self.dead("2026-12-22", "2026-12-23", "2026-12-24", video=reason)
             self.assertIn("video=3/3", self.health()[1], reason)
