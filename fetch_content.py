@@ -332,17 +332,14 @@ class _DeadlineSkipped(Exception):
     """件単位の時間予算が足りず、その処理を始めなかった。"""
 
 
-# モデル自体が使えない(generate_content が 404)ときの理由コード。ledger.py・backfill.py・media_health.py が
-# 同じ文字列を見る(ledger.MODEL_GONE)。Files API や動画本体の 404 はここに入れない(件ごとの失敗なので)。
+# 意味は1つだけ: その件で主と予備の両方を実際に呼び、両方とも 404 だった。ledger.py(試行に数えない)と
+# backfill.py(残りを止める)が同じ文字列を見る(ledger.MODEL_GONE)。片方だけの 404・主を飛ばした回・
+# 予備を試す時間が無かった回・Files API の 404 は、普通の失敗(exception:ClientError:404 など)のまま。
 MODEL_GONE = "gemini_model_not_found"
 
 
 class _ModelGone(Exception):
-    """generate_content が 404。モデルの廃止・利用者の制限で、どの件を読ませても同じ結果になる。"""
-
-
-def _is_model_gone(e):
-    return isinstance(e, _ModelGone) or _http_status_of(e) == 404
+    """主と予備の両方が、この呼び出しで 404 を返した。"""
 
 
 def _now():
@@ -472,8 +469,8 @@ def _gemini_generate(contents, deadline=None):
     一過性の失敗(_is_transient_failure)で駄目なら予備モデル(lite)で1回。
     主の 429 は1日の枠切れ(無料枠 20回/日/モデル。枠はモデルごとなので予備は別枠)として予備を1回試し、
     6時間の印を付ける(PerMinute と書かれていれば印なし)。予備も 429 なら gemini_quota。
-    主の 404 はモデルが使えない印。廃止はモデルごとなので予備を1回試し、6時間の印を付ける。
-    予備も 404 なら _ModelGone(gemini_model_not_found)。
+    主の 404(モデルが使えない)も、廃止はモデルごとなので予備を1回試す。すぐ返るので主を飛ばす印は
+    付けない。予備も 404 なら _ModelGone(gemini_model_not_found)。
     それ以外の 4xx は予備に回さず投げる。
     主が5xx・タイムアウトで2回駄目だったら 15分間、後続の呼び出しは主を飛ばして予備から始める(印ファイル)。
     残りが _MIN_CALL_S 未満なら呼び出しを始めず _DeadlineSkipped。
@@ -499,14 +496,13 @@ def _gemini_generate(contents, deadline=None):
             _last["model"] = _GEMINI_MODEL
             return resp
         except Exception as e:
-            gone = _is_model_gone(e)
+            gone = _http_status_of(e) == 404
             quota = not gone and _is_quota_error(e)
             if not gone and not quota and not _is_transient_failure(e):
                 raise
-            primary_err = _ModelGone(_GEMINI_MODEL) if gone else e
-            _last["primary_reason"] = _exception_reason(primary_err)
+            primary_err = e
+            _last["primary_reason"] = _exception_reason(e)
             if gone:
-                _mark_primary_down(_PRIMARY_QUOTA_SECONDS, _last["primary_reason"])
                 print("::warning::Gemini model %s returned 404 (not available)" % _GEMINI_MODEL, file=sys.stderr)
             elif quota:
                 # 表記ゆれ(per minute / per_minute / perminute)を吸収してから判定する
@@ -521,15 +517,15 @@ def _gemini_generate(contents, deadline=None):
     try:
         resp = c2.models.generate_content(model=_GEMINI_FALLBACK_MODEL, contents=contents)
     except Exception as e2:
-        if _is_model_gone(e2):
-            _last["fallback_reason"] = MODEL_GONE
+        primary_gone = primary_err is not None and _http_status_of(primary_err) == 404
+        if _http_status_of(e2) == 404:
+            _last["fallback_reason"] = _exception_reason(e2)
             print("::warning::Gemini model %s returned 404 (not available)" % _GEMINI_FALLBACK_MODEL, file=sys.stderr)
-            if primary_err is not None and not _is_model_gone(primary_err):
-                raise primary_err   # 主は生きている(混雑・枠切れ)。主の失敗を事実として残す
-            raise _ModelGone(_GEMINI_FALLBACK_MODEL)
+            if primary_gone:
+                raise _ModelGone()
+            raise primary_err or e2   # 主は混雑・枠切れ。主を飛ばした回は予備の 404 をそのまま
         _last["fallback_reason"] = "gemini_quota" if _is_quota_error(e2) else _exception_reason(e2)
-        if _is_quota_error(e2) or primary_err is None or _is_quota_error(primary_err) \
-                or _is_model_gone(primary_err):
+        if _is_quota_error(e2) or primary_err is None or _is_quota_error(primary_err) or primary_gone:
             raise   # 予備の失敗をそのまま(主が429なら、主の429ではなく予備の失敗が最新の事実)
         raise primary_err
     _last["model"] = _GEMINI_FALLBACK_MODEL
@@ -1385,6 +1381,10 @@ def _fetch_x_impl(url, follow_links=True, understand_video=True, deadline=None, 
             "video_reason": "" if video_understood else video_reason,
             "has_video": bool(any_video),
             "image_summary": image_understanding or q_image_text,
+            # 要約がどこまでの画像を読んだものか（公開カードの断りに使う）。総数は引用元の画像も含む
+            "image_read": min(4, len(photos if image_understanding else q_photos))
+            if image_understanding or q_image_text else 0,
+            "image_total": len(photos) + len(q_photos),
             "image_model": image_model, "video_model": video_model,
             **(meta or {}),
             "image_reason": image_reason or (q_image_reason if not photos else ""),
@@ -1649,7 +1649,9 @@ def _instaloader_read_post(url, dest, instaloader, shortcode):
     if not video_path and not images:
         shutil.rmtree(dest, ignore_errors=True)
         return {"ok": False, "reason": "instaloader_empty", "video": None, "images": []}
-    return {"ok": True, "reason": "", "video": video_path, "images": images, "dir": dest}
+    # image_total は URL を使えなかった画像も含む総数（images はそれより少ないことがある）
+    return {"ok": True, "reason": "", "video": video_path, "images": images, "dir": dest,
+            "image_total": sum(not getattr(n, "is_video", False) for n in nodes)}
 
 
 def _acquire_instagram_reel(url, deadline):
@@ -1730,6 +1732,7 @@ def fetch_instagram(url):
     image_understanding = ""
     image_reason = ""
     image_model = ""
+    image_total = None
     local_dir = None
     try:
         if is_reel:
@@ -1764,6 +1767,7 @@ def fetch_instagram(url):
             images = got.get("images") or []
             if images:
                 photos = images
+                image_total = got.get("image_total")
                 image_understanding, image_reason = _gemini_image_understanding(
                     images[:4], deadline=deadline, allowed_hosts=_INSTAGRAM_VIDEO_ALLOWED_HOSTS,
                     instruction="これはInstagramのカルーセルです。添付順（1枚目から）を崩さず説明して。画像内の文字は逐語で。")
@@ -1801,6 +1805,8 @@ def fetch_instagram(url):
             "likes": likes, "comments": comments, "cover": og_img,
             "photos": photos,
             "image_summary": image_understanding,
+            "image_read": min(4, len(photos)) if image_understanding else 0,
+            "image_total": image_total,
             "image_model": image_model,
             "image_reason": image_reason,
             "note": "og:descriptionは長文截断あり。フル要時はoEmbedへ昇格",
@@ -2534,6 +2540,8 @@ def _facts(url, started, result):
         # 添付画像の読み取り結果(video_summary と同じ整形・長さ)と、読めなかった理由コード。
         "image_summary": clean_video_summary(result.get("image_summary", "")),
         "image_reason": result.get("image_reason", ""),
+        "image_read": result.get("image_read"),
+        "image_total": result.get("image_total"),
         # 読めたモデル(_GEMINI_MODEL か予備の _GEMINI_FALLBACK_MODEL)。未読は ""。
         "video_model": result.get("video_model", ""),
         "image_model": result.get("image_model", ""),

@@ -9,12 +9,14 @@ select_targets は掲載済み rid を選び直さず、merge_review は追記�
 検出（既定・読み取り専用）: ledger の rid グループの最新レコードが video_understood=true・
 missing に video_content なし・video_summary あり、かつ reviews の data-rid 一致カードの .vdesc に
 未取得マーカーが残っている rid（check_disclosure.recovered_rids を共用）。画像（2026-12-23 追加）は、
-一度読み取りに失敗し（image_reason）その後に読めた（image_summary）rid のカードで、まだ「画像の内容：」が
+一度読み取りに失敗し（image_reason）その後に読めた（image_summary）rid のカードで、まだ追記が
 無いもの。画像はスクリプトが読めなかった夜もエージェントが自分で見て書くことがあるので、既に画像の中身に
 触れているカードは変えず、described として数えるだけにする。
-書き直し（--apply）: そのカードの .vdesc の中身だけを置換する。「今回は…取得できなかった。」の文と
-マーカーを消し、「動画の内容：<要約>」を末尾に入れる。決まった形の文が無いカード（check_disclosure --fix が
-マーカーだけ足した等）は元の文を残し、「後日の取り直しで読めた動画の内容：<要約>」を足す。要約は外部由来なので HTML エスケープし、
+書き直し（--apply）: そのカードの .vdesc の中身だけを変える。
+画像は追記だけで、元の文は1文字も消さない:「後日の取り直しで読めた画像の内容：<要約>」。全部の画像を
+読んだと記録から言えないときは「（6枚のうち先頭4枚）」のように読んだ範囲を添える。
+動画は「今回は動画の内容を取得できなかった。」（この形だけ）とマーカーを消し、「動画の内容：<要約>」を
+末尾に入れる。それ以外の文は残し、「後日の取り直しで読めた動画の内容：<要約>」を足す。要約は外部由来なので HTML エスケープし、
 長さは fetch_content.VIDEO_SUMMARY_MAX で切る。カード外のバイトは1つも変えない（newline="" で読み書き）。
 書き直せる形のカードだけを先に選び、その rid を --limit 件（既定 5・rid 単位）まで処理する。
 書き直せない形は skipped として数え、上限を食わせない。
@@ -34,14 +36,15 @@ import fetch_content  # noqa: E402
 
 MARKER = cd.MARKERS["video_content"]
 LATER = "後日の取り直しで読めた"
-IMAGE_PREFIX = "画像の内容："
-_FAIL = r"(?:未確認|未取得|(?:取得でき|読み取れ|読め)(?:ていない|ていません|なかった|ず))"
-# 画像が読めなかったことだけを述べた最後の一文（消してよい）
-_IMAGE_FAIL_SENTENCE = re.compile(r"(?:添付)?画像[^。、]{0,20}" + _FAIL + r"$")
-# ほかの欠損と一緒に述べた文（消すと本文未取得などの開示まで失うので残す）
-_IMAGE_FAIL_ANYWHERE = re.compile(r"画像[^。]{0,20}" + _FAIL)
+IMAGE_ADDED = LATER + "画像の内容"   # 追記済みの目印（この後に読んだ範囲と「：」が続く）
+# 動画が読めなかったことだけを述べた文。書き直しで消してよいのはこの形だけ
+# （「キャプションの範囲」など、ほかのことも述べた文は残す）
+_VIDEO_FAIL_SENTENCE = re.compile(r"今回は(?:添付|紹介)?動画の内容を取得できなかった")
+# 画像が読めなかったと書いてあるカード（下の _IMAGE_DESCRIBED より優先して追記する）
+_IMAGE_FAIL = re.compile(r"画像[^。]{0,20}(?:未確認|未取得|(?:取得でき|読み取れ|読め)(?:ていない|ていません|なかった|ず))")
 # エージェントが画像を自分で見て書いたと読める語
-_IMAGE_DESCRIBED = re.compile(r"添付|図解|構成図|」図は|比較図|スクショ|スクリーンショット|写真|画面|レンダー|\d枚")
+_IMAGE_DESCRIBED = re.compile(
+    r"画像の内容：|添付|図解|構成図|」図は|比較図|スクショ|スクリーンショット|写真|画面|レンダー|\d枚")
 DEFAULT_LIMIT = 5
 DEFAULT_FILES_OUT = "/tmp/card_refresh_files.txt"
 
@@ -60,8 +63,7 @@ def _split_video_disclosure(inner):
     head = inner[:idx].rstrip()
     core = head[:-1] if head.endswith("。") else head
     cut = core.rfind("。")
-    sentence = core[cut + 1:]
-    if sentence.startswith("今回は") and "できなかった" in sentence:
+    if _VIDEO_FAIL_SENTENCE.fullmatch(core[cut + 1:]):
         return (core[:cut + 1] if cut >= 0 else ""), True
     return head, False
 
@@ -79,8 +81,19 @@ def new_inner(inner, summary):
     return None if MARKER in out else out
 
 
-def new_inner_image(inner, summary):
-    """画像の要約を足した .vdesc の中身。書き直せない形なら None、既に画像に触れていれば ""。"""
+def image_scope(rec):
+    """読んだ範囲の断り。画像を全部読んだと記録から言えるときだけ ""。"""
+    read, total = rec.get("image_read"), rec.get("image_total")
+    if not isinstance(read, int) or read < 1:
+        return "（読めた範囲のみ）"
+    if not isinstance(total, int):
+        return "（先頭%d枚のみ）" % read
+    return "" if read >= total else "（%d枚のうち先頭%d枚）" % (total, read)
+
+
+def new_inner_image(inner, summary, scope=""):
+    """画像の要約を足した .vdesc の中身。書き直せない形なら None、既に画像に触れていれば ""。
+    元の文字は1つも消さない（1か所に差し込むだけ）。"""
     s = _summary_html(summary)
     if "<" in inner or not s or MARKER in s:
         return None
@@ -88,22 +101,16 @@ def new_inner_image(inner, summary):
     parts = _split_video_disclosure(inner)
     if parts is None and MARKER in inner:
         return None
-    body = (parts[0] if parts else inner).rstrip()
-    tail = inner[len(parts[0]):].lstrip() if parts else ""
-    core = body[:-1] if body.endswith("。") else body
-    cut = core.rfind("。")
-    if _IMAGE_FAIL_SENTENCE.match(core[cut + 1:]):
-        return core[:cut + 1] + IMAGE_PREFIX + s + tail
-    later = bool(_IMAGE_FAIL_ANYWHERE.search(body))
-    if not later and _IMAGE_DESCRIBED.search(body):
+    pos = len(parts[0] if parts else inner.rstrip())
+    body = inner[:pos]
+    if not _IMAGE_FAIL.search(body) and _IMAGE_DESCRIBED.search(body):
         return ""
-    if body and not body.endswith(("。", "！", "？", "…")):
-        body += "。"
-    return body + (LATER if later else "") + IMAGE_PREFIX + s + tail
+    stop = "" if not body or body.endswith(("。", "！", "？", "…")) else "。"
+    return body + stop + IMAGE_ADDED + scope + "：" + s + inner[pos:]
 
 
 def recovered_images(facts_dir):
-    """{rid(str): 要約}。画像の読み取りに失敗した記録があり、その後に全部読めた rid。"""
+    """{rid(str): (要約, 読んだ範囲の断り)}。画像の読み取りに失敗した記録があり、その後に読めた rid。"""
     old = cd.ledger.FACTS_DIR
     cd.ledger.FACTS_DIR = facts_dir
     try:
@@ -117,7 +124,7 @@ def recovered_images(facts_dir):
             if r.get("image_reason"):
                 failed = True
             elif failed and key[0] == "rid" and (r.get("image_summary") or "").strip():
-                out[str(key[1])] = r["image_summary"]
+                out[str(key[1])] = (r["image_summary"], image_scope(r))
     return out
 
 
@@ -139,14 +146,14 @@ def plan(reviews_dir, facts_dir):
             rid = c.get("rid")
             text = cd.vdesc_text(c["raw"])
             video = rid in ok and cd._marker_disclosed(text, MARKER)
-            image = rid in ok_image and IMAGE_PREFIX not in text
+            image = rid in ok_image and IMAGE_ADDED not in text
             if not video and not image:
                 continue
             span = cd._vdesc_span(c["raw"])
             inner = c["raw"][span[0]:span[1]] if span else None
             new = None
             if inner is not None and image:
-                new = new_inner_image(inner, ok_image[rid])
+                new = new_inner_image(inner, *ok_image[rid])
                 if new == "":
                     new = None
                     described += 1

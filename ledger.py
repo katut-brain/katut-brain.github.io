@@ -189,7 +189,7 @@ def _is_gemini_outage(rec):
             and GEMINI_OUTAGE_DAYS[0] <= (rec.get("_day") or "") <= GEMINI_OUTAGE_DAYS[1])
 
 
-# モデル自体が使えない(generate_content が 404)ときの理由コード。正本は fetch_content.MODEL_GONE
+# 主も予備もモデルが使えない(両方の generate_content が 404)ときの理由コード。正本は fetch_content.MODEL_GONE
 # （ledger は fetch_content を読めない環境でも動かすので、文字列をここにも置く。一致はテストで見る）。
 MODEL_GONE = "gemini_model_not_found"
 
@@ -200,20 +200,20 @@ _MODEL_404_FETCHER = "2026-11-04.1"
 _MODEL_404_CODE = "exception:ClientError:404"
 
 
-def _is_model_outage(rec):
-    """その試行が「モデルが使えない」せいで失敗したか。件のせいではないので試行に数えない。
+def _counted_attempts(rec):
+    """その記録のうち、試行上限に数える回数。
 
-    数えると、障害の間に全件が試行上限に達し、モデルを直しても二度と取り直されない
-    （2026-11-04〜12-23 に83件がこうなった）。毎晩の無駄撃ちは backfill.py が1件目で止める。
+    モデルが使えないせいの失敗を数えると、障害の間に全件が上限に達し、モデルを直しても二度と
+    取り直されない（2026-11-04〜12-23 に83件がこうなった）。数えないのは次の2つだけ:
+      - 旧版の 404: その日の分を全部数えない。終わった障害で、もう増えない（Files API の 404 と
+        区別できないが、直した版で数え直しになるだけで、3回で止まる）
+      - 主も予備も 404（MODEL_GONE）: その最後の1回だけを数えない。同じ日に先に済ませた回は
+        普通の失敗かもしれないので数える。毎晩の無駄撃ちは backfill.py が1件目で止める
     """
-    codes = [c for c in (rec.get("video_reason"), rec.get("image_reason")) if c]
-    if MODEL_GONE in codes:
-        return True
+    codes = (rec.get("video_reason"), rec.get("image_reason"))
     if rec.get("fetcher_version") == _MODEL_404_FETCHER and _MODEL_404_CODE in codes:
-        return True
-    # 主が 404 で、予備も混雑・枠切れなどで読めなかった回（主が生きていれば読めたはず）
-    return (rec.get("primary_reason") == MODEL_GONE and bool(rec.get("fallback_reason"))
-            and any(c.startswith(("exception:", "gemini_")) for c in codes))
+        return 0
+    return _attempt_seq_of(rec) - (1 if MODEL_GONE in codes else 0)
 
 
 def _video_reason_kind(rec):
@@ -380,10 +380,10 @@ def _build_groups(records, max_attempts=DEFAULT_MAX_ATTEMPTS):
         # 残るのは最後の1レコードだけなので len() では回数を取りこぼす。
         # fetch_content 側が引き継いでいる attempt_seq を足して実試行回数にする
         # （attempt_seq を持たない旧レコードは1回とみなす）。
-        # 環境障害の期間の gemini_unavailable（GEMINI_OUTAGE_DAYS）と、モデルが使えない回
-        # （_is_model_outage）は試行に数えない。
-        attempt_count = sum(_attempt_seq_of(r) for r in recs_sorted
-                            if not _is_gemini_outage(r) and not _is_model_outage(r))
+        # 環境障害の期間の gemini_unavailable は試行に数えない（GEMINI_OUTAGE_DAYS 参照）。
+        # モデルが使えない回の扱いは _counted_attempts。
+        attempt_count = sum(_counted_attempts(r) for r in recs_sorted
+                            if not _is_gemini_outage(r))
         exhausted = state == "open" and attempt_count >= max_attempts
         summary[key] = {
             "key": key,

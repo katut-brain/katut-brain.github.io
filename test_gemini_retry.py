@@ -156,36 +156,52 @@ class GeminiRetryTest(_MarkerMixin):
         self.assertEqual(fetch_content._exception_reason(err), "exception:ClientError:403")
         self.assertFalse(os.path.exists(self.marker))
 
-    def test_primary_404_falls_back_and_skips_primary_next_time(self):
-        """モデルの廃止はモデルごと。主の 404 は再試行せず予備で読み、理由を残す。"""
+    def test_primary_404_falls_back_and_is_called_again_next_time(self):
+        """モデルの廃止はモデルごと。主の 404 は再試行せず予備で読む。主を飛ばす印は付けない
+        （飛ばすと、次の回が「両方 404」かどうか分からなくなる）。"""
         resp, err, models = self._run([404, "ok"])
         self.assertIsNone(err)
         self.assertEqual(models, [fetch_content._GEMINI_MODEL, fetch_content._GEMINI_FALLBACK_MODEL])
-        self.assertEqual(fetch_content._last["primary_reason"], fetch_content.MODEL_GONE)
-        _, err, models = self._run(["ok"])
-        self.assertIsNone(err)
-        self.assertEqual(models, [fetch_content._GEMINI_FALLBACK_MODEL])
-        self.assertEqual(fetch_content._last["primary_reason"], fetch_content.MODEL_GONE)
+        self.assertEqual(fetch_content._last["primary_reason"], "exception:ClientError:404")
+        self.assertFalse(os.path.exists(self.marker))
 
     def test_both_404_is_model_not_found(self):
-        for _ in range(2):   # 2回目は主を飛ばす印がある状態
+        for _ in range(2):   # 2回目も両方を実際に呼ぶ
             _, err, models = self._run([404])
+            self.assertEqual(models, [fetch_content._GEMINI_MODEL, fetch_content._GEMINI_FALLBACK_MODEL])
             self.assertEqual(fetch_content._exception_reason(err), "gemini_model_not_found")
             self.assertFalse(fetch_content._is_quota_error(err))
-            self.assertEqual(fetch_content._last["fallback_reason"], "gemini_model_not_found")
+
+    def test_fallback_404_while_primary_is_skipped_is_not_model_not_found(self):
+        """主は混雑の印で飛ばしただけ。主のモデルが使えないとは言えない。"""
+        fetch_content._mark_primary_down()
+        _, err, models = self._run([404])
+        self.assertEqual(models, [fetch_content._GEMINI_FALLBACK_MODEL])
+        self.assertEqual(fetch_content._exception_reason(err), "exception:ClientError:404")
+
+    def test_primary_404_without_time_for_fallback_is_not_model_not_found(self):
+        srv, hits = _serve([404])
+        self.addCleanup(srv.shutdown)
+        env = {"GOOGLE_GEMINI_BASE_URL": "http://127.0.0.1:%d" % srv.server_port}
+        clock = iter([0.0] + [430.0] * 20)          # 主の前は余裕あり、主の後は残り10秒
+        with patch.dict(os.environ, env), patch.object(fetch_content, "_GEMINI_API_KEY", "dummy"), \
+             patch.object(fetch_content, "_now", lambda: next(clock)):
+            with self.assertRaises(Exception) as cm:
+                fetch_content._gemini_generate("x", deadline=440.0)
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(fetch_content._exception_reason(cm.exception), "exception:ClientError:404")
 
     def test_primary_404_then_fallback_failure_reports_the_fallback(self):
         _, err, _m = self._run([404, 503])
         self.assertEqual(fetch_content._exception_reason(err), "exception:ServerError:503")
-        self.assertEqual(fetch_content._last["primary_reason"], fetch_content.MODEL_GONE)
-        os.remove(self.marker)
+        self.assertEqual(fetch_content._last["primary_reason"], "exception:ClientError:404")
         _, err, _m = self._run([404, 429])
         self.assertTrue(fetch_content._is_quota_error(err))
 
     def test_live_primary_failure_is_not_hidden_by_fallback_404(self):
         _, err, _m = self._run([503, 503, 404])
         self.assertEqual(fetch_content._exception_reason(err), "exception:ServerError:503")
-        self.assertEqual(fetch_content._last["fallback_reason"], fetch_content.MODEL_GONE)
+        self.assertEqual(fetch_content._last["fallback_reason"], "exception:ClientError:404")
         os.remove(self.marker)
         _, err, _m = self._run([429, 404])
         self.assertTrue(fetch_content._is_quota_error(err))

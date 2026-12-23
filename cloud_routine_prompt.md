@@ -23,7 +23,7 @@
 - リポジトリ `katut-brain/katut-brain.github.io` が clone 済み（default branch = `main`）。作業はこのリポ直下。
 - 環境変数 `RAINDROP_TOKEN`（Raindrop API トークン）が設定済み。
 - 環境変数 `TZ=Asia/Tokyo`（日付は日本時間で計算）。
-- 環境変数 `GEMINI_API_KEY`（Gemini API無料枠キー、X動画・Instagram Reel動画の音声+映像理解用）が設定されていれば使う。**未設定でも全体は止まらない**（`fetch_content.py`が自動でタイトルのみにフォールバックする graceful degradation設計）。モデルは `*-latest` ではなく安定版 ID に固定してあり、主は枠の広い flash-lite、予備が flash（ID の正本は `fetch_content.py` の `_GEMINI_MODEL` / `_GEMINI_FALLBACK_MODEL`）。stderr に `::warning::Gemini model … returned 404` が出たら、そのモデルは使えなくなっている。ランは止めず、この行を最終報告に貼る（無人ランでモデル名を書き換えない）。
+- 環境変数 `GEMINI_API_KEY`（Gemini API無料枠キー、X動画・Instagram Reel動画の音声+映像理解用）が設定されていれば使う。**未設定でも全体は止まらない**（`fetch_content.py`が自動でタイトルのみにフォールバックする graceful degradation設計）。モデルは `*-latest` ではなく安定版 ID に固定してあり、主は枠の広い flash-lite、予備が flash（ID の正本は `fetch_content.py` の `_GEMINI_MODEL` / `_GEMINI_FALLBACK_MODEL`）。手順4で直接動かした `fetch_content.py` の stderr に `::warning::Gemini model … returned 404` が出たら、そのモデルは使えなくなっている。ランは止めず、この行を最終報告に貼る（無人ランでモデル名を書き換えない）。手順2.5 の `backfill.py` は子の出力を捨てるので、この行は出ない。そちらは `BACKFILL_STATUS:` の `model_stopped` で見る。
 - 環境変数 `GROQ_API_KEY`（Groq の音声書き起こし。モデルは `whisper-large-v3`）。**未設定でも止まらない。** 未設定の夜は書き起こしをスキップし、stderr の `::warning::GROQ_API_KEY is unset; audio transcription skipped` と fetch_facts の `stages.transcription.reason=no_api_key` を残して次へ進む。キーの値はログに出さない。クラウド Routine の環境変数にユーザーが設定する。
 - `ffmpeg` と `ffprobe` が PATH に無いときも書き起こしはスキップする（`stages.transcription.reason=ffmpeg_missing`）。クラウド環境に無ければイメージ側で入れておく。ダウンロードしたメディアファイルと、他人のコンテンツの書き起こし全文は、この公開リポジトリにも `fetch_facts` にも残さない。
 - リポ直下に `_build_graph.py` / `_build_feed.py` / `fetch_content.py` / `requirements.txt` / `captures.json` / `reviews/` がある。
@@ -126,10 +126,10 @@
      `video_reason=gemini_quota` を返したため、起動せずに見送った候補数」。`budget_stopped` とは別のカウンタ
      （時間切れではなく Gemini 無料枠切れが理由）。0より大きい夜は「Gemini 無料枠が尽きたので1件で打ち切った」
      ことを示し、これも失敗ではない（試行回数は消費していないので候補のまま残る）。
-   - ⚠️ **`model_stopped` の見方**（2026-12-23 追加）: 直前の候補が `gemini_model_not_found`（主も予備もモデルの 404）
+   - ⚠️ **`model_stopped` の見方**（2026-12-23 追加）: 直前の候補が `gemini_model_not_found`（主と予備の両方を実際に呼び、両方とも 404）
      を返したため、起動せずに見送った候補数。0より大きい夜は、モデルを替えるまで1件も読めない。どちらの場合も
      試行回数は消費しない（モデルが使えない回は `ledger.py` が試行に数えない）。知らせは
-     `fetch-chain-canary.yml` の `media-health` ジョブが Slack に出すので、ここでは `BACKFILL_STATUS:` 行を残すだけでよい。
+     `fetch-chain-canary.yml` の `media-health` ジョブが、3日続けて全滅したときに Slack に出すので、ここでは `BACKFILL_STATUS:` 行を残すだけでよい。
    - 枠を決め直すときの算術（変えない前提）: 1件あたり最大 `--timeout` 秒・上限 `--limit` 件だが、
      **総時間の上限は `--max-total` で決まる**（既定 `limit × timeout + 30`。`backfill.py` は各候補の起動前に
      「残り < `--timeout`」なら起動せず打ち切り、残件数を `budget_stopped` に記録する）。外側のシェル `timeout` は
@@ -217,13 +217,13 @@
      存在しない reviews を検証・参照しようとして止まることを防ぐための重複明示）。手順8では
      0件の日は (b) か (c) のどちらかになる（詳細は手順8参照）。
 4. （先に `python3 run_timing.py mark step4 --run-id <8桁>`）**URL分類**：手順3で抽出した各レコードの `source` URL を、取得前に次の2グループへ分類する。
-   - **グループA（動画理解が発動しうる投稿）**：`x.com` / `twitter.com` のURL全般（画像投稿か動画投稿か事前に判別できないため、X上のURLは一律こちらに含める）、および `instagram.com/reel/` を含むURL。この一律化により、動画を含まない通常のX投稿までバッチ処理の恩恵（一度に複数件をまとめて高速取得できる利点）を失う非効率が生じるが、事前判別コストとのトレードオフとしてこれを許容する。
-   - **グループB（それ以外）**：通常のInstagram投稿（`instagram.com/p/` 等）・Threads・YouTube・一般Webの記事URL。
+   - **グループA（動画理解が発動しうる投稿）**：`x.com` / `twitter.com` のURL全般（画像投稿か動画投稿か事前に判別できないため、X上のURLは一律こちらに含める）、および `instagram.com` のURL全般（Reel は動画、`/p/` 等の通常投稿は画像を Gemini で読む）。この一律化により、動画を含まない通常のX投稿までバッチ処理の恩恵（一度に複数件をまとめて高速取得できる利点）を失う非効率が生じるが、事前判別コストとのトレードオフとしてこれを許容する。
+   - **グループB（それ以外）**：Threads・YouTube・一般Webの記事URL。
    - ⚠️ **なぜ分けるか**：グループAは `fetch_content.py` 内部で動画のダウンロード＋Gemini映像/音声理解が走ることがあり、1件だけで100秒を超えることがある。これを他の高速なテキスト系投稿と一緒にバッチ処理すると、バッチ全体がタイムアウトするリスクがあるため、個別処理に分離する。
    - **グループAの該当が0件の場合**：この分類・個別処理は行わず、通常通り手順4.5へ進む。
-   - **グループAの処理上限**：1回のランにつき**最大20件まで**を個別処理する（自律エージェントは複数ターンにまたがる累積経過時間を正確に追跡するのが不得手なため、時間ベースではなく件数ベースの上限とする）。**20件の枠の割り当て優先順位**：まず `instagram.com/reel/` 該当URL（URL形式から確定で動画と分かる）を優先的に割り当て、残り枠を `x.com` / `twitter.com` のURLに抽出順で割り当てる。21件目以降のグループA該当URLは動画理解を諦め、`captures.json` の title / note / cover による通常のキャプションのみの扱いとし、`missing` に `"video_content"` を入れて正直に記録する。
+   - **グループAの処理上限**：1回のランにつき**最大20件まで**を個別処理する（自律エージェントは複数ターンにまたがる累積経過時間を正確に追跡するのが不得手なため、時間ベースではなく件数ベースの上限とする）。**20件の枠の割り当て優先順位**：まず `instagram.com/reel/` 該当URL（URL形式から確定で動画と分かる）を優先的に割り当て、次に `x.com` / `twitter.com` のURL、最後に Reel 以外の `instagram.com` のURLへ、それぞれ抽出順で割り当てる。21件目以降のグループA該当URLは動画理解を諦め、`captures.json` の title / note / cover による通常のキャプションのみの扱いとし、`missing` に `"video_content"`（Reel 以外の Instagram は `"visual_content"`）を入れて正直に記録する。
      - ⚠️ 20件は2026-08-04時点で「1回の実行時間に明確な上限があるという確証が公式・非公式のどちらにも見当たらなかった」ことを踏まえた実験的な引き上げ（元は5件・最悪ケース240秒想定で設定）。最悪ケースでは20件×480秒=最大160分かかる計算になる。もしこの値でRoutineの実行が完走しない・タイムアウトする事態が確認されたら、5〜10件程度に戻すこと。
-   - **グループAの取得コマンド**：1件ずつ個別に、シェルの `timeout` コマンドで包んだ形で実行する：`timeout 480 python3 fetch_content.py <単一URL>`（この `timeout` コマンドの引数は秒単位＝480秒＝8分）。クラウドRoutine実行環境でBashツールの `timeout:` パラメータが確実に機能するか未検証のため、**主たるタイムアウト制御はこのシェルレベルの `timeout` コマンドとする**。Bashツールの `timeout: 480000`（ミリ秒）も二重の保険として併用してよいが、それに依存しない。このコマンドが exit code 124（タイムアウトによる強制終了）または他の非ゼロ終了コードで終わった場合も、通常の取得失敗と同様に扱う：該当URLは `captures.json` の値にフォールバックし、`missing` に `"video_content"` を記録して、エラーで停止せず次のURLの処理を続ける。
+   - **グループAの取得コマンド**：1件ずつ個別に、シェルの `timeout` コマンドで包んだ形で実行する：`timeout 480 python3 fetch_content.py <単一URL>`（この `timeout` コマンドの引数は秒単位＝480秒＝8分）。クラウドRoutine実行環境でBashツールの `timeout:` パラメータが確実に機能するか未検証のため、**主たるタイムアウト制御はこのシェルレベルの `timeout` コマンドとする**。Bashツールの `timeout: 480000`（ミリ秒）も二重の保険として併用してよいが、それに依存しない。このコマンドが exit code 124（タイムアウトによる強制終了）または他の非ゼロ終了コードで終わった場合も、通常の取得失敗と同様に扱う：該当URLは `captures.json` の値にフォールバックし、`missing` に `"video_content"`（Reel 以外の Instagram は `"visual_content"`）を記録して、エラーで停止せず次のURLの処理を続ける。
      - ⚠️ 480秒（480000ms）は2026-08-01時点の限られた実測データ（最大234.97秒）に基づく暫定値。今後これを超える実測が確認されたら値を見直すこと。
    - **グループBの取得**：従来通り、`python3 fetch_content.py <url1> <url2> ...` のように一度に最大20本程度をまとめて取得する。
    - いずれのグループも、取得結果から title / text / author / handle / likes / date / cover を得る。取得失敗した分は `captures.json` の title / note / cover をそのまま使う。
@@ -244,7 +244,7 @@
    - **`.vdesc`（一言）生成の共通原則（全コンテンツ種別に適用）**：`captures.json` の `text`（記事本文・YouTube字幕・X/Instagram動画理解結果）に既に具体的な手順・数値・固有名詞（ツール名・価格・作業ステップ・数量など）が含まれている場合は、それを**最優先で一言に反映する**。タイトルの言い換えや「〜を解説」「〜が話題」のような**宣伝文句レベルの一般化に縮退させない**——取得済みの一次情報（具体的なTips・実装内容・数字）があるなら、その中身そのものを書く（例：「7つのTipsを紹介」ではなく実際のTipの内容を、「アプリを開発」ではなく決済実装・ストア配信など実務の核心を書く）。**文末表現は多様にする**：「〜と紹介」等の同じ結び方を2件連続で使わない。体言止め・数字の言い切り・「〜が判明」等を使い分ける。
 4.2. **取得の生の事実の記録（スクリプトが自動で行う。エージェントは環境変数を1つ設定するだけ）**：
    - **段ごとの事実（2026-11-04）**：各レコードの `stages` に `download` / `frames` / `transcription` / `understanding`（各 `{status, reason}`。frames は Gemini に動画ファイルを渡すため `skipped` / `gemini_native`）。`unique_url` は追跡パラメータを除いた URL。`success` はその試行で主メディアの理解まで届いたか。`unique_success` は同じ `unique_url` の当日試行のどれかが成功したか（あとから失敗しても、一度の成功を消さない）。stderr の `MEDIA_STAGES:` 1行と合わせて、1週間この成否を数える。`audio_transcript` は標準出力の JSON にだけあり、このファイルには書かない。
-   - `fetch_content.py` は取得のたびに `facts`（`fetched_at` / `route` / `ok` / `http_status` / `depth` / `missing` / `raindrop_id` / `rid_source` / `text_chars` / `text_sha1` / `body_chars` / `desc_chars` / `body_truncated` / `image_count` / `has_video` / `video_understood` / `video_reason` / `video_reason_detail`（`gemini_unavailable` の原因: `import_error:<型>:<msg>` か `no_api_key`。他は空） / `image_summary` / `image_reason` / `video_model` / `image_model` / `primary_skipped` / `primary_reason` / `fallback_reason` / `fail_reason` / `fetched_via`（X の投稿を `x_syndication` から取ったか、落ちた夜に `fetch_chain` へ回したか） / `fetch_chain_tried` / `attempt_seq` / `elapsed_ms` / `reason` / `fetcher_version`）を `fetch_facts/<日付>.json` へ自動で追記する。**エージェントがこのファイルを手で書く必要はない。**
+   - `fetch_content.py` は取得のたびに `facts`（`fetched_at` / `route` / `ok` / `http_status` / `depth` / `missing` / `raindrop_id` / `rid_source` / `text_chars` / `text_sha1` / `body_chars` / `desc_chars` / `body_truncated` / `image_count` / `has_video` / `video_understood` / `video_reason` / `video_reason_detail`（`gemini_unavailable` の原因: `import_error:<型>:<msg>` か `no_api_key`。他は空） / `image_summary` / `image_reason` / `image_read`・`image_total`（要約が読んだ枚数と画像の総数） / `video_model` / `image_model` / `primary_skipped` / `primary_reason` / `fallback_reason` / `fail_reason` / `fetched_via`（X の投稿を `x_syndication` から取ったか、落ちた夜に `fetch_chain` へ回したか） / `fetch_chain_tried` / `attempt_seq` / `elapsed_ms` / `reason` / `fetcher_version`）を `fetch_facts/<日付>.json` へ自動で追記する。**エージェントがこのファイルを手で書く必要はない。**
    - ⚠️ **手順4のすべての `fetch_content.py` 呼び出しで `FACTS_DATE=$TARGET` を環境変数として渡すこと。** これを忘れると実行日（＝TARGETの翌日）の名前でファイルが作られ、手順8で push するファイル名と食い違う。
      - グループA: `FACTS_DATE=$TARGET timeout 480 python3 fetch_content.py <単一URL>`
      - グループB: `FACTS_DATE=$TARGET python3 fetch_content.py <url1> <url2> ...`

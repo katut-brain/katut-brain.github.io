@@ -221,6 +221,16 @@ class RefreshTest(Base):
             self.assertEqual(out["rewritten"], "1")
             self.assertEqual(self.run_main()["candidates"], "0")
 
+    def test_video_sentence_that_says_more_is_kept(self):
+        """動画のほかの欠損や範囲も述べた文は消さない（実カードにある言い回し）。"""
+        for s in ("今回はログイン壁に阻まれ、キャプション・動画の内容とも取得できなかった。",
+                  "今回は動画の内容を取得できなかったため、キャプションの範囲で要約した。",
+                  "今回は動画の内容を取得できなかった（キャプションの範囲）。"):
+            p = self.review("2026-10-04.html", page(card(1, "本文。" + s + MARK)))
+            self.facts(rec(1, True, "港を歩く。"))
+            self.run_main("--apply")
+            self.assertEqual(self.read(p), page(card(1, "本文。" + s + "後日の取り直しで読めた動画の内容：港を歩く。")))
+
     def test_files_out_cleared_when_nothing_written(self):
         with open(self.fo, "w", encoding="utf-8") as f:
             f.write("reviews/stale.html\n")
@@ -278,22 +288,33 @@ class ImageRefreshTest(Base):
         self.assertIn(card(2, "他。"), html)
         return re.search(r'vdesc">(.*?)</div>', html).group(1), out
 
-    SUM = "画像の内容：棒グラフ。売上&lt;3倍。"
+    SUM = "後日の取り直しで読めた画像の内容（読めた範囲のみ）：棒グラフ。売上&lt;3倍。"
 
-    def test_failure_sentence_is_replaced(self):
-        for tail in ("添付画像は未確認。", "添付画像の中身は今回取得できなかった。", "添付画像6枚の中身は今回は取得できなかった"):
-            got, out = self.go("本文。" + tail)
-            self.assertEqual(got, "本文。" + self.SUM)
+    def test_existing_text_is_never_removed(self):
+        """点検で見つかった消し過ぎ。どの言い回しでも元の文は残り、追記だけになる。"""
+        for desc in ("画像は売上推移を示し本文は未取得。", "本文。添付画像は未確認。",
+                     "本文。添付画像の中身は今回取得できなかった。",
+                     "要点。記事本文と画像の中身は取得できていない。"):
+            got, out = self.go(desc)
+            self.assertEqual(got, desc + self.SUM)
             self.assertEqual((out["rewritten"], out["files"].count("html")), ("1", 1))
+        desc = "1つ目の特長はレイヤー分け。添付画像6枚の中身は今回は取得できなかった"   # 文末の「。」が無い
+        self.assertEqual(self.go(desc)[0], desc + "。" + self.SUM)
+
+    def test_scope_says_how_many_images_were_read(self):
+        for read, total, want in ((4, 6, "（6枚のうち先頭4枚）"), (4, None, "（先頭4枚のみ）"),
+                                  (2, 2, ""), (None, None, "（読めた範囲のみ）")):
+            self.assertEqual(refresh_cards.image_scope({"image_read": read, "image_total": total}), want)
+        self.facts(self.img(1, "2026-12-01", reason="x"), day="2026-12-01")
+        self.facts(self.img(1, "2026-12-24", "図。", image_read=4, image_total=6), day="2026-12-24")
+        p = self.review("2026-12-01.html", page(card(1, "本文。")))
+        self.run_main("--apply")
+        self.assertIn("本文。後日の取り直しで読めた画像の内容（6枚のうち先頭4枚）：図。</div>", self.read(p))
 
     def test_no_mention_is_appended_and_second_run_does_nothing(self):
         got, _ = self.go("ツールの紹介。")
         self.assertEqual(got, "ツールの紹介。" + self.SUM)
         self.assertEqual(self.run_main()["candidates"], "0")
-
-    def test_mixed_failure_sentence_is_kept(self):
-        got, _ = self.go("要点。記事本文と画像の中身は取得できていない。")
-        self.assertEqual(got, "要点。記事本文と画像の中身は取得できていない。後日の取り直しで読めた" + self.SUM)
 
     def test_card_already_describing_the_image_is_left_alone(self):
         got, out = self.go("添付図解は3層の構成。")
@@ -322,7 +343,8 @@ class ImageRefreshTest(Base):
         self.facts(r, day="2026-12-24")
         p = self.review("2026-12-01.html", page(card(1, "本文。" + DISC)))
         self.run_main("--apply")
-        self.assertIn('vdesc">本文。画像の内容：図。動画の内容：歩く。</div>', self.read(p))
+        self.assertIn('vdesc">本文。後日の取り直しで読めた画像の内容（読めた範囲のみ）：図。動画の内容：歩く。</div>',
+                      self.read(p))
 
 
 class DisclosureAfterRefreshTest(Base):

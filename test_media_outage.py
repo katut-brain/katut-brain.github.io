@@ -5,7 +5,8 @@
   - ledger: その間の失敗を試行に数えず、候補に戻す。普通の失敗は従来どおり上限で止まる
   - ledger: Instagram の画像投稿（欠損は visual_content）も候補に入る。Threads は入らない
   - backfill: モデル 404・画像側の枠切れでも、1件で残りを止める。--rids で件を絞れる
-  - media_health: 数日の全滅とモデル 404 を知らせる。正常な夜・保存の無い夜には鳴らない
+  - media_health: 数日の全滅を、最初と7日ごとに知らせる。正常な夜・Gemini に届いていない失敗では鳴らない
+  - 手順書: Gemini で画像を読む Instagram の投稿は、1件ずつ timeout 付きで取る
 標準ライブラリだけ・ネットワークに出ない。Gemini の呼び出し側（404→予備）は test_gemini_retry.py。
 """
 import contextlib
@@ -96,14 +97,30 @@ class LedgerTest(Base):
         self.assertEqual(self.cands(), [])
         self.assertEqual(self.group(1)["attempt_count"], 3)
 
-    def test_primary_gone_and_fallback_busy_is_not_counted(self):
-        busy = dict(primary_reason=GONE, fallback_reason="exception:ServerError:503")
-        r = rec(1, "2026-12-01", video="exception:ServerError:503", **busy)
-        self.assertTrue(ledger._is_model_outage(r))
-        # 主が 404 でも、失敗の理由が Gemini 以外（中継など）なら件のせいなので数える
-        self.assertFalse(ledger._is_model_outage(dict(r, video_reason="instagram_relay_unavailable")))
-        # 予備で読めた回の失敗でもない
-        self.assertFalse(ledger._is_model_outage(rec(1, "2026-12-01", primary_reason=GONE)))
+    def test_primary_404_and_fallback_busy_is_counted(self):
+        """主だけ 404 で予備が別の失敗なら、普通の失敗として数え、3回で止まる。"""
+        for d in ("2026-12-01", "2026-12-02", "2026-12-03"):
+            for rid, primary in ((1, C404), (2, GONE)):
+                self.put(rec(rid, d, video="exception:ServerError:503", primary_reason=primary,
+                             fallback_reason="exception:ServerError:503"))
+        self.assertEqual(self.cands(), [])
+
+    def test_old_404_then_new_version_stops_after_three(self):
+        """旧版の 404（Files API の分も混ざりうる）は数えない。直した版では3回で必ず止まる。"""
+        self.put(rec(1, "2026-12-01", video=C404, ver=OLD, attempt_seq=5))
+        for i, d in enumerate(("2026-12-10", "2026-12-11", "2026-12-12")):
+            self.assertEqual((self.cands(), self.group(1)["attempt_count"]), ([1], i))
+            self.put(rec(1, d, video=C404))
+        self.assertEqual((self.cands(), self.group(1)["attempt_count"]), ([], 3))
+
+    def test_attempts_of_the_same_day_are_not_all_forgiven(self):
+        """同じ日の記録は1件に畳まれ attempt_seq が増える。両方 404 で免除するのは最後の1回だけ。"""
+        self.put(rec(1, "2026-12-10", video=GONE, attempt_seq=1))
+        self.assertEqual(self.group(1)["attempt_count"], 0)
+        self.put(rec(1, "2026-12-10", video=GONE, attempt_seq=3))
+        self.assertEqual((self.cands(), self.group(1)["attempt_count"]), ([1], 2))
+        self.put(rec(1, "2026-12-10", video=GONE, attempt_seq=4))
+        self.assertEqual((self.cands(), self.group(1)["attempt_count"]), ([], 3))
 
     def test_instagram_photo_post_is_a_candidate(self):
         miss = ["visual_content", "audio_content"]
@@ -121,15 +138,17 @@ class InstagramFactsTest(Base):
               '<meta property="og:description" content="1 likes, 0 comments - a on May 1, 2026: &quot;cap&quot;">')
 
         def read(*a, **k):
-            fetch_content._last.update(model="yobi", primary_reason=GONE, primary_skipped=True)
+            fetch_content._last.update(model="yobi", primary_reason=C404)
             return "棚の写真。", ""
 
         with patch.object(fetch_content, "_get", return_value=(200, og)), \
-             patch.object(fetch_content, "_instaloader_fetch", return_value={"ok": True, "images": ["https://x.fbcdn.net/1.jpg"]}), \
+             patch.object(fetch_content, "_instaloader_fetch", return_value={
+                 "ok": True, "images": ["https://x.fbcdn.net/%d.jpg" % i for i in range(5)], "image_total": 6}), \
              patch.object(fetch_content, "_gemini_image_understanding", side_effect=read):
             r = fetch_content.fetch_instagram("https://www.instagram.com/p/AbC/")
         f = fetch_content._facts(r["url"], 0, r)
-        self.assertEqual((f["image_model"], f["primary_reason"], f["image_summary"]), ("yobi", GONE, "棚の写真。"))
+        self.assertEqual((f["image_model"], f["primary_reason"], f["image_summary"]), ("yobi", C404, "棚の写真。"))
+        self.assertEqual((f["image_read"], f["image_total"]), (4, 6))
         self.assertEqual(f["missing"], ["audio_content"])
 
 
@@ -169,6 +188,11 @@ class BackfillTest(Base):
                 calls, st = self.run_backfill({i: {"image": reason} for i in range(1, 5)})
                 self.assertEqual((calls, st[key]), ([1], "3"))
 
+    def test_single_404_does_not_stop(self):
+        """主だけ・予備だけの 404 では残りを止めない。"""
+        self.seed()
+        self.assertEqual(self.run_backfill({1: {"video": C404}})[0], [1, 2, 3, 4])
+
     def test_ordinary_failure_does_not_stop(self):
         self.seed()
         calls, st = self.run_backfill({1: {"video": "exception:ServerError:503"}})
@@ -190,62 +214,97 @@ class BackfillTest(Base):
 
 
 class HealthTest(Base):
-    def health(self, today="2026-12-24", *extra):
+    def health(self, today="2026-12-25"):
         out = os.path.join(self.dir, "msg.txt")
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            rc = media_health.main(["--facts-dir", self.dir, "--today", today, "--out", out, *extra])
+            rc = media_health.main(["--facts-dir", self.dir, "--today", today, "--out", out])
         text = ""
         if os.path.exists(out):
             with open(out, encoding="utf-8") as f:
                 text = f.read()
         return rc, buf.getvalue(), text
 
-    def test_three_dead_days_alert_and_two_do_not(self):
-        self.put(rec(1, "2026-12-22", video=C404), rec(2, "2026-12-23", video=C404), rec(3, "2026-12-23", video=C404))
+    def dead(self, *days, **kw):
+        for d in days:
+            self.put(rec(1, d, video=kw.get("video", C404), image=kw.get("image")))
+
+    def test_message_is_one_plain_line_and_details_go_to_the_log(self):
+        self.dead("2026-12-22", "2026-12-23", "2026-12-24", image=C404)
+        rc, log, text = self.health()
+        self.assertEqual((rc, text), (0, "🔴 動画と画像の読み取りが3日続けて全滅。直すまでカードは投稿文だけになります"))
+        self.assertIn("status=alert send=yes video=3/3 image=3/3", log)
+        self.assertIn(C404, log)
+
+    def test_two_days_do_not_alert(self):
+        self.put(*[rec(i, "2026-12-23", video=C404) for i in range(1, 5)])
+        self.dead("2026-12-24")
         self.assertEqual(self.health()[2], "")
-        self.put(rec(4, "2026-12-24", video=C404))
-        rc, line, text = self.health()
-        self.assertEqual(rc, 0)
-        self.assertIn("status=alert video=3/4 image=0/0", line)
-        self.assertIn("動画の読み取りが3日続けて全滅（2026-12-22〜2026-12-24・4件）", text)
 
     def test_images_are_judged_apart_from_videos(self):
         for d in ("2026-12-22", "2026-12-23", "2026-12-24"):
             self.put(rec(1, d, image=C404), rec(2, d, video_summary="読めた。", video_understood=True))
-        text = self.health()[2]
-        self.assertIn("画像の読み取りが3日続けて全滅", text)
-        self.assertNotIn("動画の読み取り", text)
+        self.assertTrue(self.health()[2].startswith("🔴 画像の読み取りが3日"))
 
     def test_one_success_resets(self):
-        for d in ("2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"):
-            self.put(rec(1, d, video=C404))
+        self.dead("2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24")
         self.put(rec(2, "2026-12-23", video_summary="読めた。", video_understood=True))
-        self.assertEqual(self.health()[2], "")
-
-    def test_days_without_media_are_skipped_not_counted(self):
-        for d in ("2026-12-18", "2026-12-20", "2026-12-24"):
-            self.put(rec(1, d, video=C404))
-        self.put(rec(2, "2026-12-22"))                          # 文だけの日
-        self.assertIn("3日続けて全滅", self.health()[2])
-        self.assertEqual(self.health(today="2027-01-20")[2], "")   # 古い記録だけでは鳴らない
-
-    def test_relay_failures_alone_do_not_alert(self):
-        for d in ("2026-12-22", "2026-12-23", "2026-12-24"):
-            self.put(rec(1, d, video="instagram_relay_thumbnail_only"))
         self.assertIn("status=ok", self.health()[1])
 
-    def test_model_gone_alerts_on_day_one_even_when_fallback_works(self):
-        self.put(rec(1, "2026-12-24", video_summary="予備で読めた。", video_understood=True,
-                     video_model="b", primary_reason=GONE))
-        rc, line, text = self.health()
-        self.assertIn("model_gone=yes", line)
-        self.assertIn("_GEMINI_MODEL", text)
-        self.put(rec(2, "2026-12-25", video_summary="読めた。", video_understood=True, video_model="a"))
-        self.assertEqual(self.health(today="2026-12-25")[2], "")   # 直れば止む
+    def test_gap_of_more_than_seven_days_cuts_the_run(self):
+        self.dead("2026-12-09", "2026-12-16", "2026-12-23")             # 7日ずつ＝つながる
+        self.assertIn("video=3/3", self.health(today="2026-12-24")[1])
+        os.remove(os.path.join(self.dir, "2026-12-16.json"))
+        self.dead("2026-12-15", "2026-12-24")                           # 15日と23日の間は8日＝切れる
+        self.assertIn("status=ok send=no video=2/2", self.health()[1])
+
+    def test_sent_on_the_day_after_and_then_weekly(self):
+        days = ["2026-12-%02d" % d for d in range(1, 25)]
+        self.dead(*days)                                                # 条件を満たすのは 12-03
+        sent = [d for d in days if self.health(today=d)[2]]
+        self.assertEqual(sent, ["2026-12-04", "2026-12-11", "2026-12-18"])
+
+    def test_old_records_alone_do_not_alert(self):
+        self.dead("2026-12-01", "2026-12-02", "2026-12-03")
+        self.assertIn("status=ok", self.health(today="2026-12-11")[1])
+
+    def test_only_failures_that_reached_gemini_are_counted(self):
+        for reason in ("instagram_relay_thumbnail_only", "bad_content_type", "gemini_unavailable", "image_download_failed",
+                       "deadline_skipped", "exception:HTTPError:404", "exception:URLError", "exception:TimeoutError"):
+            self.dead("2026-12-22", "2026-12-23", "2026-12-24", video=reason, image=reason)
+            self.assertIn("video=0/0 image=0/0", self.health()[1], reason)
+        for reason in (GONE, "gemini_quota", "gemini_timeout", "exception:ServerError:503", "exception:ServerError",
+                       "exception:RemoteProtocolError"):
+            self.dead("2026-12-22", "2026-12-23", "2026-12-24", video=reason)
+            self.assertIn("video=3/3", self.health()[1], reason)
 
     def test_no_records_is_not_ok(self):
         self.assertEqual(self.health()[0], 2)
+
+    def test_sending_does_not_fail_the_workflow(self):
+        """送った後に exit 1 しない。送信の失敗は python の例外でジョブが落ちる。"""
+        job = _read(".github/workflows/fetch-chain-canary.yml").split("  media-health:")[1]
+        self.assertTrue(job.rstrip().endswith("PY"))
+        self.assertIn("urlopen(req, timeout=20)", job)
+
+
+class PromptTest(unittest.TestCase):
+    def test_instagram_posts_are_fetched_one_by_one_with_timeout(self):
+        text = _read("cloud_routine_prompt.md")
+        a = re.search(r"^   - \*\*グループA（.*$", text, re.M).group(0)
+        b = re.search(r"^   - \*\*グループB（それ以外）.*$", text, re.M).group(0)
+        self.assertIn("`instagram.com` のURL全般", a)
+        self.assertNotIn("nstagram", b)
+
+    def test_404_warning_is_only_expected_where_it_is_visible(self):
+        line = next(x for x in _read("cloud_routine_prompt.md").splitlines() if "returned 404" in x)
+        self.assertIn("手順4で直接動かした", line)
+        self.assertIn("model_stopped", line)
+
+
+def _read(name):
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), name), encoding="utf-8") as f:
+        return f.read()
 
 
 if __name__ == "__main__":

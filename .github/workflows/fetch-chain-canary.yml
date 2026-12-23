@@ -111,7 +111,8 @@ jobs:
 
   # 動画・画像の読み取り（Gemini）が数日続けて全滅したら Slack に知らせる（2026-12-23 追加）。
   # 判定は media_health.py。夜間ランが main に載せた fetch_facts を読むだけで、Gemini は呼ばない。
-  # 上の canary が落ちても動くように別のジョブにする。知らせがある日は、直るまで毎日流して赤にする。
+  # 上の canary が落ちても動くように別のジョブにする。送るのは条件を満たした翌日と
+  # その後7日ごとだけ。知らせを送っても赤にしない（赤は点検か送信の失敗だけ）。
   media-health:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -137,9 +138,8 @@ jobs:
           python3 - <<'PY'
           import json, os, urllib.request
           body = open(os.path.join(os.environ["RUNNER_TEMP"], "media.txt"), encoding="utf-8").read().strip()
-          text = "動画・画像の読み取りの点検\n%s\n<%s|詳しく>" % (body, os.environ["RUN_URL"])
+          text = "%s <%s|詳しく>" % (body, os.environ["RUN_URL"])
           req = urllib.request.Request(os.environ["WEBHOOK"], data=json.dumps({"text": text}).encode(),
                                        headers={"Content-Type": "application/json"})
           urllib.request.urlopen(req, timeout=20).read()
           PY
-          exit 1

@@ -5,18 +5,21 @@
 なぜ要るか: 読み取りが失敗しても夜間ランは ok のまま完走する。2026-11-04〜12-23 はモデルの 404 で
 50日間1件も読めなかったのに、記録（fetch_facts）に残るだけで誰にも届かなかった。
 
-知らせる条件（動画と画像は別々に数える。どちらか一方でも当てはまれば知らせる）:
-  1. 全滅: 読み取りを試した直近の日が --days 日（既定3日）続けて成功0件で、失敗が合わせて3件以上。
-     試していない日は数えない（保存が無い日に鳴らさない）。最後に試した日が7日より前なら鳴らさない。
-  2. モデルが使えない: 最後に試した日に、主か予備のモデルの 404（gemini_model_not_found）がある。
-     予備で読めていても知らせる（もう片方も止まると全滅するので、その前に直す）。
-Reel の中継の不調・許可外ホスト・サイズ超過など、読み取りまで進まなかった件は数えない
-（Reel の中継は reel_health.py が見ている）。
+全滅の条件（動画と画像は別々に数える）:
+  読み取りを試した日が --days 日（既定3日）続けて成功0件で、失敗が合わせて3件以上。
+  試していない日は数えないが、試した日どうしが7日を超えて離れたら、そこで切る。
+  最後に試した日が7日より前なら知らせない。
+失敗に数えるのは Gemini に届いた失敗（_REACHED）だけ。中継の不調・ダウンロードの失敗・鍵やライブラリが
+無い夜（手順1.5 の DEPS_STATUS と ::warning が見る）は数えない。
+
+送る日: 全滅の条件を満たした日（記録の日付）の翌日と、その後は7日ごと。記録の日付だけから決まるので、
+状態の保存は要らない。翌日にするのは、夜間の回の記録が「昨日」の日付で翌朝に載るため。
+GitHub の定期実行がその日に動かなかったら、その回は送られず、次は7日後になる（毎日送るのをやめた代償）。
 
 使い方:
   python3 media_health.py [--facts-dir fetch_facts] [--today YYYY-MM-DD] [--days 3] [--out 文を書くファイル]
-出力: MEDIA_HEALTH: status=ok|alert video=<連続日数>/<件数> image=<…> model_gone=yes|no
-      知らせることがあれば --out に本文を書く（無ければ空のファイル）。
+出力: MEDIA_HEALTH: status=ok|alert send=yes|no video=<日数>/<件数> image=<…> と、全滅のときの理由の内訳。
+      送る日だけ --out に1行の本文を書く（それ以外は空のファイル）。
 終了コード: 判定できたら0。記録が1件も読めなければ2（黙って ok にしない）。
 呼び出し元: .github/workflows/fetch-chain-canary.yml の media-health ジョブ（毎日1回・Slack に流す）。
 """
@@ -29,19 +32,20 @@ import os
 import re
 import sys
 
-from ledger import MODEL_GONE
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 JST = datetime.timezone(datetime.timedelta(hours=9))
 MIN_FAILURES = 3
-STALE_DAYS = 7
+WEEK = 7
 _DAY_RE = re.compile(r"^\d{4}-\d\d-\d\d$")
-# Gemini まで進まなかった失敗
-_NOT_READING = {"understanding_disabled", "no_mp4_variant", "host_not_allowed", "too_large",
-                "instagram_reel_abandoned", "instagram_relay_unavailable",
-                "instagram_relay_not_video", "instagram_relay_thumbnail_only"}
-KINDS = (("video", "動画", "video_summary", "video_reason"),
-         ("image", "画像", "image_summary", "image_reason"))
+# Gemini に届いた失敗。exception: は google-genai の型（ClientError / ServerError）と、応答を待つ間に
+# 切れた httpx の型だけ。urllib の HTTPError・URLError・TimeoutError は動画や画像のダウンロードの失敗。
+_REACHED = re.compile(r"gemini_(?:model_not_found|quota|timeout|empty_response)$"
+                      r"|exception:(?:ClientError|ServerError|ReadTimeout|RemoteProtocolError)(?::\d+)?$")
+KINDS = (("video", "動画"), ("image", "画像"))
+
+
+def _date(day):
+    return datetime.date.fromisoformat(day)
 
 
 def load_days(facts_dir):
@@ -63,54 +67,51 @@ def load_days(facts_dir):
 
 
 def streak(days, kind, today):
-    """(連続で全滅している日付の新しい順のリスト, 理由の Counter)。"""
-    _name, _label, ok_key, reason_key = kind
-    bad_days, reasons = [], collections.Counter()
-    for day in sorted((d for d in days if d <= today), reverse=True):
-        ok, fails = 0, []
-        for r in days[day]:
-            if r.get(ok_key) or (reason_key == "video_reason" and r.get("video_understood")):
-                ok += 1
-            elif r.get(reason_key) and r[reason_key] not in _NOT_READING:
-                fails.append(r[reason_key])
+    """今まで続いている全滅の [(日付, 理由のリスト)]（古い順）。読めた日か7日を超える空きで切る。"""
+    run = []
+    for day in sorted(d for d in days if d <= today):
+        ok = any(r.get(kind + "_summary") or (kind == "video" and r.get("video_understood"))
+                 for r in days[day])
+        fails = [r[kind + "_reason"] for r in days[day] if _REACHED.match(r.get(kind + "_reason") or "")]
         if ok:
-            break
-        if fails:
-            bad_days.append(day)
-            reasons.update(fails)
-    return bad_days, reasons
+            run = []
+        elif fails:
+            if run and (_date(day) - _date(run[-1][0])).days > WEEK:
+                run = []
+            run.append((day, fails))
+    return run
 
 
-def model_gone(days, today):
-    """最後に Gemini を試した日に、主か予備の 404 があるか。"""
-    keys = ("video_reason", "image_reason", "primary_reason", "fallback_reason")
-    for day in sorted((d for d in days if d <= today), reverse=True):
-        tried = [r for r in days[day] if r.get("video_model") or r.get("image_model")
-                 or any((r.get(k) or "").startswith(("exception:", "gemini_")) for k in keys)]
-        if tried:
-            return day if any(r.get(k) == MODEL_GONE for r in tried for k in keys) else ""
-    return ""
+def met_on(run, min_days):
+    """全滅の条件を最初に満たした日。まだなら None。"""
+    total = 0
+    for i, (day, fails) in enumerate(run, 1):
+        total += len(fails)
+        if i >= min_days and total >= MIN_FAILURES:
+            return day
+    return None
 
 
 def judge(days, today, min_days=3):
-    """(状態の1行, 知らせる本文。無ければ "")。"""
-    limit = (datetime.date.fromisoformat(today) - datetime.timedelta(days=STALE_DAYS)).isoformat()
-    lines, stats = [], []
-    for kind in KINDS:
-        bad, reasons = streak(days, kind, today)
-        total = sum(reasons.values())
-        stats.append("%s=%d/%d" % (kind[0], len(bad), total))
-        if len(bad) >= min_days and total >= MIN_FAILURES and bad[0] >= limit:
-            why = "、".join("%s %d件" % x for x in reasons.most_common(3))
-            lines.append("🔴 %sの読み取りが%d日続けて全滅（%s〜%s・%d件）。理由: %s"
-                         % (kind[1], len(bad), bad[-1], bad[0], total, why))
-    gone = model_gone(days, today)
-    if gone and gone >= limit:
-        lines.append("🔴 Gemini のモデルが使えなくなっている（%s に 404）。"
-                     "fetch_content.py の _GEMINI_MODEL / _GEMINI_FALLBACK_MODEL を今あるモデルに替える。"
-                     "失敗した分は、直せば夜間の取り直しに戻る" % gone)
-    return ("MEDIA_HEALTH: status=%s %s model_gone=%s"
-            % ("alert" if lines else "ok", " ".join(stats), "yes" if gone else "no"), "\n".join(lines))
+    """(ログに出す文, 今日送る本文。送らない日は "")。"""
+    stats, detail, dead = [], [], []
+    for kind, label in KINDS:
+        run = streak(days, kind, today)
+        reasons = collections.Counter(f for _d, fails in run for f in fails)
+        stats.append("%s=%d/%d" % (kind, len(run), sum(reasons.values())))
+        met = met_on(run, min_days)
+        if met and (_date(today) - _date(run[-1][0])).days <= WEEK:
+            dead.append((label, len(run), met))
+            detail.append("  %s: %s〜%s・条件を満たした日 %s・%s" % (
+                kind, run[0][0], run[-1][0], met, " ".join("%s=%d" % x for x in reasons.most_common())))
+    text = ""
+    # 動画と画像が両方なら早い方の日を基準にして、1つの障害で送る日を増やさない
+    if dead and (_date(today) - _date(min(m for _l, _n, m in dead))).days % WEEK == 1:
+        text = "🔴 %sの読み取りが%d日続けて全滅。直すまでカードは投稿文だけになります" % (
+            "と".join(x[0] for x in dead), min(x[1] for x in dead))
+    line = "MEDIA_HEALTH: status=%s send=%s %s" % (
+        "alert" if dead else "ok", "yes" if text else "no", " ".join(stats))
+    return "\n".join([line] + detail), text
 
 
 def main(argv=None):
@@ -124,10 +125,8 @@ def main(argv=None):
     if not days:
         print("MEDIA_HEALTH: status=no_data dir=%s" % a.facts_dir)
         return 2
-    line, text = judge(days, a.today, a.days)
-    print(line)
-    if text:
-        print(text)
+    log, text = judge(days, a.today, a.days)
+    print(log)
     if a.out:
         with open(a.out, "w", encoding="utf-8") as f:
             f.write(text)
