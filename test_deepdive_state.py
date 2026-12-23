@@ -69,6 +69,15 @@ class DeepdiveStateTest(unittest.TestCase):
         self.assertEqual(self.run_script().returncode, 0)
         self.assertEqual(self.done(), [3, 4, 5, 6])
 
+    def test_unwanted_mark_does_not_count(self):
+        """「不要」の印だけなら薄くしない。本人が話した節もあれば薄くする。"""
+        self.fill()
+        mark = "## 深掘り（2026-12-24・不要）\n"
+        (self.bm / "rd-1-x.md").write_text(note(1, mark), encoding="utf-8")
+        (self.bm / "rd-2-x.md").write_text(note(2, mark + "\n## 2026-12-30 深掘り\n本人と話した"), encoding="utf-8")
+        self.assertEqual(self.run_script().returncode, 0)
+        self.assertEqual(self.done(), [2])
+
     def test_crlf_note_counts(self):
         self.fill()
         (self.bm / "rd-7-x.md").write_bytes(note(7, "## 2026-10-03 深掘り\n本文").replace("\n", "\r\n").encode("utf-8"))
