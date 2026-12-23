@@ -14,7 +14,7 @@ missing に video_content なし・video_summary あり、かつ reviews の dat
 触れているカードは変えず、described として数えるだけにする。
 書き直し（--apply）: そのカードの .vdesc の中身だけを変える。
 画像は追記だけで、元の文は1文字も消さない:「後日の取り直しで読めた画像の内容：<要約>」。全部の画像を
-読んだと記録から言えないときは「（6枚のうち先頭4枚）」のように読んだ範囲を添える。
+読んだと記録から言えないときは「（6枚のうち4枚）」のように読んだ範囲を添える。
 動画は「今回は動画の内容を取得できなかった。」（この形だけ）とマーカーを消し、「動画の内容：<要約>」を
 末尾に入れる。それ以外の文は残し、「後日の取り直しで読めた動画の内容：<要約>」を足す。要約は外部由来なので HTML エスケープし、
 長さは fetch_content.VIDEO_SUMMARY_MAX で切る。カード外のバイトは1つも変えない（newline="" で読み書き）。
@@ -87,8 +87,8 @@ def image_scope(rec):
     if not isinstance(read, int) or read < 1:
         return "（読めた範囲のみ）"
     if not isinstance(total, int):
-        return "（先頭%d枚のみ）" % read
-    return "" if read >= total else "（%d枚のうち先頭%d枚）" % (total, read)
+        return "（読めた%d枚のみ）" % read
+    return "" if read >= total else "（%d枚のうち%d枚）" % (total, read)   # URL を使えない画像を飛ばすので「先頭」とは書かない
 
 
 def new_inner_image(inner, summary, scope=""):

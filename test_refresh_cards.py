@@ -302,14 +302,14 @@ class ImageRefreshTest(Base):
         self.assertEqual(self.go(desc)[0], desc + "。" + self.SUM)
 
     def test_scope_says_how_many_images_were_read(self):
-        for read, total, want in ((4, 6, "（6枚のうち先頭4枚）"), (4, None, "（先頭4枚のみ）"),
+        for read, total, want in ((4, 6, "（6枚のうち4枚）"), (4, None, "（読めた4枚のみ）"),
                                   (2, 2, ""), (None, None, "（読めた範囲のみ）")):
             self.assertEqual(refresh_cards.image_scope({"image_read": read, "image_total": total}), want)
         self.facts(self.img(1, "2026-12-01", reason="x"), day="2026-12-01")
         self.facts(self.img(1, "2026-12-24", "図。", image_read=4, image_total=6), day="2026-12-24")
         p = self.review("2026-12-01.html", page(card(1, "本文。")))
         self.run_main("--apply")
-        self.assertIn("本文。後日の取り直しで読めた画像の内容（6枚のうち先頭4枚）：図。</div>", self.read(p))
+        self.assertIn("本文。後日の取り直しで読めた画像の内容（6枚のうち4枚）：図。</div>", self.read(p))
 
     def test_no_mention_is_appended_and_second_run_does_nothing(self):
         got, _ = self.go("ツールの紹介。")
