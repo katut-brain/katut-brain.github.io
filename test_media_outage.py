@@ -148,7 +148,9 @@ class SummaryLeadTest(unittest.TestCase):
                   "日影の様子を示しており、以下のような手順が説明・実演されています。",
                   "登壇者はRhino 9の新しい断面表示機能を紹介します。", "動画の講師が、断面の描き方を順に説明します。",
                   "動画では、作者が壁の作り方を日本語字幕つきで紹介します。",
-                  "動画では講師が耐震補強の費用と工期を日本語で説明します。"):
+                  "動画では講師が耐震補強の費用と工期を日本語で説明します。",
+                  "動画では工事費を約150万円、工期を約2週間と説明しており、作業内容は以下の通りです。最初に壁を撤去します。",
+                  "画像の文字は講師が数字を書き写します。", "動画の音声は日本語です。"):
             self.assertEqual(fetch_content.clean_video_summary(s), s)
 
     def test_preamble_only_answer_is_a_failure_that_is_retried(self):
