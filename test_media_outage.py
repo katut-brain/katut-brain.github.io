@@ -16,6 +16,7 @@ import os
 import re
 import tempfile
 import unittest
+from unittest import mock
 from unittest.mock import patch
 
 import backfill
@@ -144,8 +145,21 @@ class SummaryLeadTest(unittest.TestCase):
 
     def test_content_sentence_is_kept(self):
         for s in ("この画像は、4つのポイントがまとめられています。", "Rhino 9の新機能を5つ紹介する内容です。新機能は以下の5点です。",
-                  "日影の様子を示しており、以下のような手順が説明・実演されています。"):
+                  "日影の様子を示しており、以下のような手順が説明・実演されています。",
+                  "登壇者はRhino 9の新しい断面表示機能を紹介します。", "動画の講師が、断面の描き方を順に説明します。",
+                  "動画では、作者が壁の作り方を日本語字幕つきで紹介します。"):
             self.assertEqual(fetch_content.clean_video_summary(s), s)
+
+    def test_preamble_only_answer_is_a_failure_that_is_retried(self):
+        """前置きだけの応答を成功にすると、中身が無いまま取り直しから外れる。"""
+        pre = "動画の内容および音声について、以下の通り要約します。"
+        up = mock.Mock(**{"state.name": "ACTIVE"})
+        client = mock.Mock(**{"files.upload.return_value": up})
+        for text, want in ((pre, ("", "gemini_empty_response")), (pre + "壁が傷む。", (pre + "壁が傷む。", ""))):
+            with mock.patch.object(fetch_content, "_gemini_client", return_value=client), \
+                    mock.patch.object(fetch_content, "_gemini_generate", return_value=mock.Mock(text=text)):
+                self.assertEqual(fetch_content._upload_and_describe("x.mp4", 4000, fetch_content._new_deadline()), want)
+        self.assertEqual(ledger._VIDEO_REASON_KIND["gemini_empty_response"], "transient")
 
 
 class InstagramFactsTest(Base):

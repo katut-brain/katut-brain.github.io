@@ -661,7 +661,8 @@ def _upload_and_describe(tmp_path, max_chars, deadline):
         [uploaded, "この動画に映っている内容と、話されている・聞こえる音声の内容を、日本語で具体的に要約して。" + _LEAD_FIRST],
         deadline)
     out = (resp.text or "").strip()[:max_chars]
-    return (out, "") if out else ("", "gemini_empty_response")
+    # 前置きしか無い応答は、読めなかったのと同じに扱う（成功にすると取り直しに戻らない）
+    return (out, "") if clean_video_summary(out) else ("", "gemini_empty_response")
 
 
 def _gemini_understand_local(path, deadline=None, max_chars=4000):
@@ -846,7 +847,7 @@ def _gemini_image_understanding(photo_urls, max_chars=4000, deadline=None, allow
             "画像に写っている文字・図表の数字は逐語で書き写して。")
         resp = _gemini_generate(parts + [prompt + _LEAD_FIRST], deadline)
         out = (resp.text or "").strip()[:max_chars]
-        if not out:
+        if not clean_video_summary(out):   # 空か、前置きしか無い
             return "", "gemini_empty_response"
         return out, ("partial_download" if failures else "")
     except Exception as e:
@@ -2409,9 +2410,12 @@ def _video_reason_detail(video_reason):
 VIDEO_SUMMARY_MAX = 100   # カードに載る長さ。公開リポに出す本文もここまでに収める
 
 
-# 中身の無い書き出しの1文（「以下の通りです。」「〜を逐語で説明します。」）。文末で見分け、長い文は残す
-_PREAMBLE = re.compile(r"[^。：:]{0,90}?(?:以下の(?:通り|とおり|よう)(?:です|になります|に?(?:要約|説明)します)?"
-                       r"|(?:説明|要約|記述|紹介)します|書き(?:写し|下し|起こし)(?:て説明し)?ます)[。：:]\s*")
+# 中身の無い書き出しの1文。画像・動画を主語にした「内容は以下の通りです。」か、頼んだ作業をなぞる
+# 「逐語で説明します。」「書き写します。」だけ。「登壇者は…を紹介します。」のような中身の文は残す
+_PREAMBLE = re.compile(r"(?=[^。：:]*(?:画像|動画))[^。：:]{0,90}?"
+                       r"(?:(?:内容|要約|まとめ)[^。：:]{0,20}以下の(?:通り|とおり|よう)(?:です|になります|に?(?:要約|説明)します)"
+                       r"|(?:逐語|日本語)で[^。：:]{0,15}(?:説明|要約|記述)します"
+                       r"|(?:全文|文字|テキスト|数字)[^。：:]{0,15}書き(?:写し|下し|起こし)(?:て説明し)?ます)[。：:]\s*")
 
 
 def clean_video_summary(text):
