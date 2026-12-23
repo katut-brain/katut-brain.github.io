@@ -7945,5 +7945,138 @@
   "attempt_seq": 1,
   "prior_success": false,
   "unique_success": true
+ },
+ "https://www.instagram.com/p/Dga17KRk_tc/?lqvp=NWFhaW81aXNqN3d5": {
+  "fetched_at": "2026-12-23T19:10:57Z",
+  "elapsed_ms": 12711,
+  "fetcher_version": "2026-12-23.1",
+  "url": "https://www.instagram.com/p/Dga17KRk_tc/?lqvp=NWFhaW81aXNqN3d5",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "audio_content"
+  ],
+  "raindrop_id": 1976674067,
+  "rid_source": "exact",
+  "text_chars": 440,
+  "text_sha1": "f5a3011e306a8d4edd9bf15dca8e8279354f57f5",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 2,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "1枚目の画像は、緑豊かな庭園に建つ、歴史的な赤レンガ造りとモダンな木造建築が融合した邸宅の全景です。",
+  "image_reason": "",
+  "image_read": 2,
+  "image_total": 2,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/p/Dga17KRk_tc?lqvp=NWFhaW81aXNqN3d5",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.threads.com/share/GHMx6oBn5": {
+  "fetched_at": "2026-12-23T19:10:59Z",
+  "elapsed_ms": 1156,
+  "fetcher_version": "2026-12-23.1",
+  "url": "https://www.threads.com/share/GHMx6oBn5",
+  "route": "threads",
+  "ok": true,
+  "http_status": null,
+  "depth": "shallow",
+  "missing": [
+   "visual_content",
+   "audio_content"
+  ],
+  "raindrop_id": 1976658408,
+  "rid_source": "exact",
+  "text_chars": 41,
+  "text_sha1": "0458f0e8fb53d36c6d6c4b8ace2121ca5a070a0e",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://threads.com/share/GHMx6oBn5",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
  }
 }
