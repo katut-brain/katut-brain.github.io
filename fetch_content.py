@@ -635,6 +635,12 @@ def _classify_video_payload(content_type, data):
     return "bad_content_type"
 
 
+# 公開カードには要約の先頭 VIDEO_SUMMARY_MAX 字だけが載るので、最初の1文を中身にさせる
+# （2026-12-23 の実測で「画像は1枚のみのため逐語で説明します。」だけが保存された）。
+_LEAD_FIRST = ("最初の1文は、何が写っていて何を伝えているかの要点を80字以内で書くこと。"
+               "「以下の通りです」「説明します」のような前置きや、依頼への返事は書かない。")
+
+
 def _upload_and_describe(tmp_path, max_chars, deadline):
     """ローカルの動画を Gemini Files API へ上げて日本語要約を返す。URL は渡さない。"""
     up_rem = _remaining(deadline) - _MIN_CALL_S
@@ -652,7 +658,7 @@ def _upload_and_describe(tmp_path, max_chars, deadline):
     if getattr(uploaded.state, "name", "") != "ACTIVE":
         return "", "gemini_timeout"
     resp = _gemini_generate(
-        [uploaded, "この動画に映っている内容と、話されている・聞こえる音声の内容を、日本語で具体的に要約して。"],
+        [uploaded, "この動画に映っている内容と、話されている・聞こえる音声の内容を、日本語で具体的に要約して。" + _LEAD_FIRST],
         deadline)
     out = (resp.text or "").strip()[:max_chars]
     return (out, "") if out else ("", "gemini_empty_response")
@@ -838,7 +844,7 @@ def _gemini_image_understanding(photo_urls, max_chars=4000, deadline=None, allow
             "これらは1つのSNS投稿に添付された画像です。添付順（1枚目から）を崩さず、"
             "各画像の内容を日本語で具体的に説明して。"
             "画像に写っている文字・図表の数字は逐語で書き写して。")
-        resp = _gemini_generate(parts + [prompt], deadline)
+        resp = _gemini_generate(parts + [prompt + _LEAD_FIRST], deadline)
         out = (resp.text or "").strip()[:max_chars]
         if not out:
             return "", "gemini_empty_response"
@@ -2403,10 +2409,20 @@ def _video_reason_detail(video_reason):
 VIDEO_SUMMARY_MAX = 100   # カードに載る長さ。公開リポに出す本文もここまでに収める
 
 
+# 中身の無い書き出しの1文（「以下の通りです。」「〜を逐語で説明します。」）。文末で見分け、長い文は残す
+_PREAMBLE = re.compile(r"[^。：:]{0,90}?(?:以下の(?:通り|とおり|よう)(?:です|になります|に?(?:要約|説明)します)?"
+                       r"|(?:説明|要約|記述|紹介)します|書き(?:写し|下し|起こし)(?:て説明し)?ます)[。：:]\s*")
+
+
 def clean_video_summary(text):
     """動画理解の本文を、公開カードに載せる短い1〜2文にする（エスケープ前）。冪等。"""
     s = re.sub(r"[*#`>_|]", "", text or "")
     s = re.sub(r"\s+", " ", s).strip()
+    while True:
+        m = _PREAMBLE.match(s)
+        if not m:
+            break
+        s = s[m.end():]
     s = re.sub(r"^この動画(では|には|は)、?", "", s)
     if len(s) <= VIDEO_SUMMARY_MAX:
         return s

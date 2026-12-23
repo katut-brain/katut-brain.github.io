@@ -131,6 +131,23 @@ class LedgerTest(Base):
         self.assertEqual(self.cands(), [1])
 
 
+class SummaryLeadTest(unittest.TestCase):
+    """カードに載る先頭の文が、前置きでなく中身になる（2026-12-23 の実物2件と10〜11月の記録から）。"""
+
+    def test_preamble_is_dropped(self):
+        for pre in ("画像に記載されているテキストの内容は以下の通りです。画像が1枚のみのため、順番通りに全文を書き下します。",
+                    "提供された画像は1枚のみであるため、その画像に含まれる情報を上部から下部へ、セクションおよびカード順に逐語で説明します。",
+                    "動画の内容および音声について、以下の通り要約します。", "動画の画面と音声の内容をまとめると、以下のようになります。",
+                    "提供された画像の内容を日本語で具体的に説明し、文字や数字を書き写します。"):
+            self.assertEqual(fetch_content.clean_video_summary(pre), "", pre)
+            self.assertEqual(fetch_content.clean_video_summary(pre + "廊下の壁が傷む。"), "廊下の壁が傷む。", pre)
+
+    def test_content_sentence_is_kept(self):
+        for s in ("この画像は、4つのポイントがまとめられています。", "Rhino 9の新機能を5つ紹介する内容です。新機能は以下の5点です。",
+                  "日影の様子を示しており、以下のような手順が説明・実演されています。"):
+            self.assertEqual(fetch_content.clean_video_summary(s), s)
+
+
 class InstagramFactsTest(Base):
     def test_photo_post_records_which_model_answered(self):
         """画像投稿も、読めたモデルと主の失敗理由を facts に残す（media_health と ledger が見る）。"""
