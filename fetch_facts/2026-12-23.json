@@ -1,0 +1,67 @@
+{
+ "https://www.instagram.com/p/DhKzOe9vZNF/?hvrq=bDQ2enpib3AxcmVk": {
+  "fetched_at": "2026-12-23T02:37:25Z",
+  "elapsed_ms": 3293,
+  "fetcher_version": "2026-11-04.1",
+  "url": "https://www.instagram.com/p/DhKzOe9vZNF/?hvrq=bDQ2enpib3AxcmVk",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "shallow",
+  "missing": [
+   "visual_content",
+   "audio_content"
+  ],
+  "raindrop_id": 1976042604,
+  "rid_source": "exact",
+  "text_chars": 587,
+  "text_sha1": "a3e9b70de769b759f00ee52007d198dcaa65f605",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "exception:ClientError:404",
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "exception:ClientError:404"
+   }
+  },
+  "unique_url": "https://instagram.com/p/DhKzOe9vZNF?hvrq=bDQ2enpib3AxcmVk",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ }
+}

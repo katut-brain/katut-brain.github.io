@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-23 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2026-12-23 の振り返り</h1>
+  <div class="meta">植栽を平面・立面・パースの3つの視点で設計する（1件）</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>この日の保存は1件。BOSCO GIARDINOが、同じ植栽を平面・立面・パースの3枚で並べた習作だ。軸にあるのは「形の定まらない植物を、どうすれば建築と同じように設計できるのか」という問いで、投稿文は「植物単体の美しさから、植栽構成による空間価値の創造へ」と言い切る。平面では円の重なりにすぎない木が、立面では高さと密度の差になり、パースでは人を包む奥行きになる。</p>
+    <p>建築とランドスケープの接点として見ると、写真のような植物に図面の線を重ね、手前の一部を半透明に抜いた描き方が効いている。前日の12/22にはCapptureの住宅ビジュアルが2件保存されており、設計を1枚の画でどう伝えるかへの関心は2日続いている。前日が「場面の空気」で伝える画だったのに対し、今日は「図面の読み方」で伝える画で、「知る/紹介したい」軸の保存だが、課題のプレゼンボードにもそのまま応用できる。</p>
+    <ul class="pts">
+      <li><b>3枚の役割分担</b>：配置・高さ・体験を別々の図に受け持たせると、植栽も感覚ではなく構成として説明できるという含意がある</li>
+      <li><b>図面と写真的表現の重ね合わせ</b>：正確さと雰囲気を1枚で両立させる一方、図面としてどこまで信頼できるのかという問いを立てる</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>この3枚のうち平面図だけを渡されたとき、パースにある「包まれる感じ」はどこまで読み取れるか？</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">植栽を層で設計する</div>
+    <ul class="ilist">
+      <li><a href="https://www.studiomatrx.org/students/landscape-architecture/elements-of-landscape" target="_blank" rel="noopener"><b>Elements of Landscape（Studio Matrx）</b></a> <span>→ 植物を飾りではなく空間の材料とみなし、高木・亜高木・低木・地被・つる植物の層に分け、苗木ではなく成木の大きさで設計するよう説く教材。小さな中庭の植栽を断面で設計する課題もあり、今回の立面図は「どの層が空間を囲い、どの層が視線を通すか」を確かめる図として読める。</span></li>
+    </ul>
+  </section>
+
+  <h2>🌿 建築・ランドスケープ（1件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/p/DhKzOe9vZNF/?hvrq=bDQ2enpib3AxcmVk" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra9-1.cdninstagram.com/v/t51.82787-15/960729507_18157525318547288_6154430393091517708_n.jpg?stp=c656.0.1968.1968a_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=111&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=5dQIf65qsf0Q7kNvwHRDJ8L&amp;_nc_oc=AdpcVkmGA57Y8dm_st45OCeTh8fIpv1QLBZMxLUudncOeoVG_yL7ZfYbU4kTthLMALc&amp;_nc_zt=23&amp;_nc_ht=scontent-fra9-1.cdninstagram.com&amp;_nc_gid=NAXc2NhIvohq61XRpbL0OQ&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlAhUKLDwVChUCAAAA&amp;oh=00_AQWoKq4CndwTVDp2519hjh2X-ex0D3WTzOYCxjWxL-kr2Q&amp;oe=6B30C45A" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">同じ植栽を平面・立面・パースの3枚で読ませるランドスケープ習作</div><div class="vdesc">BOSCO GIARDINOの植栽デザインスタディ。縦1枚に、樹冠を円で重ねた平面図、高木から下草までの重なりを見せる立面、低い植栽桝を斜めから見たパースを並べる。平面は配置と広がり、立面は高さ・密度・樹形、パースは人が感じる空間という役割分担。大きな葉の株やシダ状の葉、橙色の実をつけた木が、白い壁の前で段をつくる。</div><div class="vsaved">保存 12/23 08:50</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/p/DhKzOe9vZNF/?hvrq=bDQ2enpib3AxcmVk" data-title="同じ植栽を平面・立面・パースの3枚で読ませるランドスケープ習作" data-rid="1976042604">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain<!-- run-timing schema=v2 status=complete target=2026-12-23 run_id=405894b9 saves=1 step1_s=5 step2_s=15 step2_5_s=2 step3_s=4 step4_s=10 step4_5_s=49 step5_s=0 step7_s=2 total_s=87 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>
