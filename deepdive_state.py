@@ -17,6 +17,8 @@ Vault（private）の Explore/bookmarks/rd-*.md のうち、`## ...深掘り` �
 - 前回の一覧から MAX_DROP 件を超えて減るときも書かない（読み取り失敗の疑い）。
   深掘り節を本人が消した正当な減少は、ごく少数なら通る。
 - 「事前リサーチ」節は深掘りではない（見出しに「深掘り」を含まない）。
+- 夜の自動の節（`## 深掘り（日付・自動）`）だけのノートは済みにしない。後から本人が話して
+  別の深掘りの見出しが付いたら済みにする。
 """
 
 import argparse
@@ -30,7 +32,9 @@ STATE = "deepdive_state.json"
 MIN_NOTES = 100   # 実測 567件（2026-10-27）。これ未満は部分的な clone とみなす
 MAX_DROP = 5
 
-HEAD_RE = re.compile(r"^## .*深掘り", re.M)
+# 夜の自動の深掘りの見出し「## 深掘り（日付・自動）」「## 深掘り（日付・自動・再取得待ち1）」は数えない。
+# 薄くするのは本人が話した件だけ（2026-12-23 本人決定）。形の正本は Vault の Templates/deepdive_collect.py の AUTO_RE。
+HEAD_RE = re.compile(r"^## (?!深掘り（\d{4}-\d{2}-\d{2}・自動(?:・[^）]*)?）\s*$).*深掘り", re.M)
 RID_RE = re.compile(r"^raindrop_id:\s*[\"']?(-?\d+)[\"']?\s*$", re.M)
 FRONT_RE = re.compile(r"\A---\n(.*?)\n---\n(.*)\Z", re.S)
 

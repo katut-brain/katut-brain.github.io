@@ -52,6 +52,23 @@ class DeepdiveStateTest(unittest.TestCase):
         self.assertEqual(self.done(), [1, 5])
         self.assertIn("status=ok", r.stdout)
 
+    def test_auto_section_alone_does_not_count(self):
+        """夜の自動の節だけなら薄くしない。後から本人が話した節が付いたら薄くする。"""
+        self.fill()
+        auto = "## 深掘り（2026-12-24・自動）\n本文\n"
+        for rid, body in {
+            1: auto,
+            2: "## 深掘り（2026-12-24・自動・再取得待ち1）\n本文\n\n## 深掘り（2026-12-31・自動・既に調べ済み）\n本文",
+            3: auto + "\n## 2026-12-30 深掘り\n本人と話した",
+            4: "## 深掘り（2026-12-20）\n本人と話した\n\n" + auto,
+            5: "## 深掘り（2026-12-30・自動化の相談）\n本人と話した",
+            6: "## 深掘り（2026-12-30）自動で図面にする話\n本人と話した",
+        }.items():
+            (self.bm / f"rd-{rid}-x.md").write_text(note(rid, body), encoding="utf-8")
+        (self.bm / "rd-7-x.md").write_bytes(note(7, auto).replace("\n", "\r\n").encode("utf-8"))
+        self.assertEqual(self.run_script().returncode, 0)
+        self.assertEqual(self.done(), [3, 4, 5, 6])
+
     def test_crlf_note_counts(self):
         self.fill()
         (self.bm / "rd-7-x.md").write_bytes(note(7, "## 2026-10-03 深掘り\n本文").replace("\n", "\r\n").encode("utf-8"))
