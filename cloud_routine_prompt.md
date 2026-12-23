@@ -23,7 +23,7 @@
 - リポジトリ `katut-brain/katut-brain.github.io` が clone 済み（default branch = `main`）。作業はこのリポ直下。
 - 環境変数 `RAINDROP_TOKEN`（Raindrop API トークン）が設定済み。
 - 環境変数 `TZ=Asia/Tokyo`（日付は日本時間で計算）。
-- 環境変数 `GEMINI_API_KEY`（Gemini API無料枠キー、X動画・Instagram Reel動画の音声+映像理解用）が設定されていれば使う。**未設定でも全体は止まらない**（`fetch_content.py`が自動でタイトルのみにフォールバックする graceful degradation設計）。モデルは `*-latest` ではなく安定版 ID に固定してあり、主は枠の広い flash-lite、予備が flash。
+- 環境変数 `GEMINI_API_KEY`（Gemini API無料枠キー、X動画・Instagram Reel動画の音声+映像理解用）が設定されていれば使う。**未設定でも全体は止まらない**（`fetch_content.py`が自動でタイトルのみにフォールバックする graceful degradation設計）。モデルは `*-latest` ではなく安定版 ID に固定してあり、主は枠の広い flash-lite、予備が flash（ID の正本は `fetch_content.py` の `_GEMINI_MODEL` / `_GEMINI_FALLBACK_MODEL`）。stderr に `::warning::Gemini model … returned 404` が出たら、そのモデルは使えなくなっている。ランは止めず、この行を最終報告に貼る（無人ランでモデル名を書き換えない）。
 - 環境変数 `GROQ_API_KEY`（Groq の音声書き起こし。モデルは `whisper-large-v3`）。**未設定でも止まらない。** 未設定の夜は書き起こしをスキップし、stderr の `::warning::GROQ_API_KEY is unset; audio transcription skipped` と fetch_facts の `stages.transcription.reason=no_api_key` を残して次へ進む。キーの値はログに出さない。クラウド Routine の環境変数にユーザーが設定する。
 - `ffmpeg` と `ffprobe` が PATH に無いときも書き起こしはスキップする（`stages.transcription.reason=ffmpeg_missing`）。クラウド環境に無ければイメージ側で入れておく。ダウンロードしたメディアファイルと、他人のコンテンツの書き起こし全文は、この公開リポジトリにも `fetch_facts` にも残さない。
 - リポ直下に `_build_graph.py` / `_build_feed.py` / `fetch_content.py` / `requirements.txt` / `captures.json` / `reviews/` がある。
@@ -126,6 +126,10 @@
      `video_reason=gemini_quota` を返したため、起動せずに見送った候補数」。`budget_stopped` とは別のカウンタ
      （時間切れではなく Gemini 無料枠切れが理由）。0より大きい夜は「Gemini 無料枠が尽きたので1件で打ち切った」
      ことを示し、これも失敗ではない（試行回数は消費していないので候補のまま残る）。
+   - ⚠️ **`model_stopped` の見方**（2026-12-23 追加）: 直前の候補が `gemini_model_not_found`（主も予備もモデルの 404）
+     を返したため、起動せずに見送った候補数。0より大きい夜は、モデルを替えるまで1件も読めない。どちらの場合も
+     試行回数は消費しない（モデルが使えない回は `ledger.py` が試行に数えない）。知らせは
+     `fetch-chain-canary.yml` の `media-health` ジョブが Slack に出すので、ここでは `BACKFILL_STATUS:` 行を残すだけでよい。
    - 枠を決め直すときの算術（変えない前提）: 1件あたり最大 `--timeout` 秒・上限 `--limit` 件だが、
      **総時間の上限は `--max-total` で決まる**（既定 `limit × timeout + 30`。`backfill.py` は各候補の起動前に
      「残り < `--timeout`」なら起動せず打ち切り、残件数を `budget_stopped` に記録する）。外側のシェル `timeout` は
@@ -181,12 +185,12 @@
    - （旧「運用ゲート（初夜の翌朝、人間が確認する）」の項は 2026-09-04 に通過済みのため削除した。
      状態を見たくなったときの手順は `python3 ledger.py --summary`（`exhausted` 件数と `state` 内訳）と
      `python3 ledger.py <rid>`（個別 history）で変わらない。**これは無人ランの実行指示ではない。**）
-2.6. **公開済みカードの書き直し（手順2.5で動画理解が取れた分）**：次の1コマンドを実行する。LLM は本文に触れない（スクリプトだけが `.vdesc` の中身を置換する）。
+2.6. **公開済みカードの書き直し（手順2.5で動画・画像の理解が取れた分）**：次の1コマンドを実行する。LLM は本文に触れない（スクリプトだけが `.vdesc` の中身を置換する）。
    ```bash
    : > /tmp/card_refresh_files.txt
    FETCH_FACTS_DIR="$PWD/fetch_facts" python3 refresh_cards.py --apply --limit 5
    ```
-   - 出力は `CARD_REFRESH: mode=apply candidates=<N> skipped=<N> limit=5 rewritten=<N> cards=<N> errors=<N> rids=<…> files=<…>` の1行。**この行を削らずランのログに残し、最終報告にそのまま1行貼る**。`candidates` は「取り直しに成功したのに公開済みカードに『※動画の内容は未取得』が残っている rid 数」、`skipped` はそのうち書き直せない形（HTMLタグ入りなど）で触らなかった数（上限を食わない）、`rewritten` は書き直した rid 数（`--limit 5` は rid 単位。同じ rid のカードは全部書き直す）。`candidates=0` が普通。失敗しても（`CARD_REFRESH_ERROR:`・`errors>0`）手順を止めず、手順3へ進む。
+   - 出力は `CARD_REFRESH: mode=apply candidates=<N> skipped=<N> limit=5 rewritten=<N> cards=<N> errors=<N> described=<N> rids=<…> files=<…>` の1行。**この行を削らずランのログに残し、最終報告にそのまま1行貼る**。`candidates` は「取り直しに成功したのに、公開済みカードに『※動画の内容は未取得』が残っている、または画像の内容がまだ入っていない rid 数」、`described` は「画像を取り直せたが、カードが既に画像の中身に触れているので変えなかったカード数」、`skipped` はそのうち書き直せない形（HTMLタグ入りなど）で触らなかった数（上限を食わない）、`rewritten` は書き直した rid 数（`--limit 5` は rid 単位。同じ rid のカードは全部書き直す）。`candidates=0` が普通。失敗しても（`CARD_REFRESH_ERROR:`・`errors>0`）手順を止めず、手順3へ進む。
    - 書き直した `reviews/<日付>.html` の一覧は `/tmp/card_refresh_files.txt` に1行1ファイルで書かれる（書き直しが無い夜は空のファイル）。**手順8がこのファイルを読んで機械的に送る**ので、あなたが覚えたり書き写したりしない。
 3. （先に `python3 run_timing.py mark step3 --run-id <8桁>`）**対象の選定**：`select_targets.py` を実行し、
    まだどの `reviews/*.html` にも載っていない保存すべて（`date >= 2026-06-14`、過去日も含む・上限なし）を対象にする。

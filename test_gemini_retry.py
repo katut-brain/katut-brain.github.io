@@ -106,6 +106,9 @@ class GeminiRetryTest(_MarkerMixin):
         self.assertNotIn("latest", fetch_content._GEMINI_MODEL)
         self.assertNotIn("latest", fetch_content._GEMINI_FALLBACK_MODEL)
         self.assertIn("lite", fetch_content._GEMINI_MODEL)
+        # 2.5 系は過去に使っていた利用者だけに制限され、この鍵では 404（2026-11-04〜12-23 の全滅）
+        self.assertNotIn("gemini-2.5", fetch_content._GEMINI_MODEL + fetch_content._GEMINI_FALLBACK_MODEL)
+        self.assertNotEqual(fetch_content._GEMINI_MODEL, fetch_content._GEMINI_FALLBACK_MODEL)
         captured = {}
 
         class C:
@@ -152,6 +155,40 @@ class GeminiRetryTest(_MarkerMixin):
         self.assertEqual(models, [fetch_content._GEMINI_MODEL])    # 予備を呼ばない・再試行もしない
         self.assertEqual(fetch_content._exception_reason(err), "exception:ClientError:403")
         self.assertFalse(os.path.exists(self.marker))
+
+    def test_primary_404_falls_back_and_skips_primary_next_time(self):
+        """モデルの廃止はモデルごと。主の 404 は再試行せず予備で読み、理由を残す。"""
+        resp, err, models = self._run([404, "ok"])
+        self.assertIsNone(err)
+        self.assertEqual(models, [fetch_content._GEMINI_MODEL, fetch_content._GEMINI_FALLBACK_MODEL])
+        self.assertEqual(fetch_content._last["primary_reason"], fetch_content.MODEL_GONE)
+        _, err, models = self._run(["ok"])
+        self.assertIsNone(err)
+        self.assertEqual(models, [fetch_content._GEMINI_FALLBACK_MODEL])
+        self.assertEqual(fetch_content._last["primary_reason"], fetch_content.MODEL_GONE)
+
+    def test_both_404_is_model_not_found(self):
+        for _ in range(2):   # 2回目は主を飛ばす印がある状態
+            _, err, models = self._run([404])
+            self.assertEqual(fetch_content._exception_reason(err), "gemini_model_not_found")
+            self.assertFalse(fetch_content._is_quota_error(err))
+            self.assertEqual(fetch_content._last["fallback_reason"], "gemini_model_not_found")
+
+    def test_primary_404_then_fallback_failure_reports_the_fallback(self):
+        _, err, _m = self._run([404, 503])
+        self.assertEqual(fetch_content._exception_reason(err), "exception:ServerError:503")
+        self.assertEqual(fetch_content._last["primary_reason"], fetch_content.MODEL_GONE)
+        os.remove(self.marker)
+        _, err, _m = self._run([404, 429])
+        self.assertTrue(fetch_content._is_quota_error(err))
+
+    def test_live_primary_failure_is_not_hidden_by_fallback_404(self):
+        _, err, _m = self._run([503, 503, 404])
+        self.assertEqual(fetch_content._exception_reason(err), "exception:ServerError:503")
+        self.assertEqual(fetch_content._last["fallback_reason"], fetch_content.MODEL_GONE)
+        os.remove(self.marker)
+        _, err, _m = self._run([429, 404])
+        self.assertTrue(fetch_content._is_quota_error(err))
 
     def test_primary_429_falls_back_once_and_marks_6h(self):
         """主の1日の枠切れ(429)は、再試行せず予備を1回。6時間の印に理由を残す。"""

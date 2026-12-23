@@ -311,10 +311,12 @@ def _is_quota_error(e):
 
 
 # *-latest は別名が入れ替わり、混んでいる側に当たりやすい（2026-09〜10 の ServerError の温床）。
-# 安定版の ID に固定する。無料枠は flash が約20回/日、flash-lite が約500回/日。
-# 夜間は最大20件×(動画+画像)なので、枠の広い lite を主、flash を予備にする。
-_GEMINI_MODEL = "gemini-2.5-flash-lite"
-_GEMINI_FALLBACK_MODEL = "gemini-2.5-flash"
+# 安定版の ID に固定する。枠の広い lite を主、枠が別の flash を予備にする。
+# 固定した ID はいつか使えなくなる（2.5 系は 2026-11-04〜12-23 に全件 404）。選ぶときは公式の
+# https://ai.google.dev/gemini-api/docs/deprecations で終了日の発表が無いものを選び、実際に呼んで確かめる
+# （一覧 API に載っていても 404 になる）。gemini-3.1-flash-lite は 2027-05-07 終了の発表があるので使わない。
+_GEMINI_MODEL = "gemini-3.5-flash-lite"
+_GEMINI_FALLBACK_MODEL = "gemini-3.6-flash"
 _GEMINI_RETRY_JITTER = 5   # 秒。指数待ちに 0〜この値を足す（未指定だと SDK 既定の 1 秒）
 _GENERATE_TIMEOUT_S = 75
 _LINK_RESERVE_S = 60
@@ -328,6 +330,19 @@ _last = {}   # 直近の _gemini_generate の記録(model / primary_skipped / pr
 
 class _DeadlineSkipped(Exception):
     """件単位の時間予算が足りず、その処理を始めなかった。"""
+
+
+# モデル自体が使えない(generate_content が 404)ときの理由コード。ledger.py・backfill.py・media_health.py が
+# 同じ文字列を見る(ledger.MODEL_GONE)。Files API や動画本体の 404 はここに入れない(件ごとの失敗なので)。
+MODEL_GONE = "gemini_model_not_found"
+
+
+class _ModelGone(Exception):
+    """generate_content が 404。モデルの廃止・利用者の制限で、どの件を読ませても同じ結果になる。"""
+
+
+def _is_model_gone(e):
+    return isinstance(e, _ModelGone) or _http_status_of(e) == 404
 
 
 def _now():
@@ -457,6 +472,8 @@ def _gemini_generate(contents, deadline=None):
     一過性の失敗(_is_transient_failure)で駄目なら予備モデル(lite)で1回。
     主の 429 は1日の枠切れ(無料枠 20回/日/モデル。枠はモデルごとなので予備は別枠)として予備を1回試し、
     6時間の印を付ける(PerMinute と書かれていれば印なし)。予備も 429 なら gemini_quota。
+    主の 404 はモデルが使えない印。廃止はモデルごとなので予備を1回試し、6時間の印を付ける。
+    予備も 404 なら _ModelGone(gemini_model_not_found)。
     それ以外の 4xx は予備に回さず投げる。
     主が5xx・タイムアウトで2回駄目だったら 15分間、後続の呼び出しは主を飛ばして予備から始める(印ファイル)。
     残りが _MIN_CALL_S 未満なら呼び出しを始めず _DeadlineSkipped。
@@ -482,12 +499,16 @@ def _gemini_generate(contents, deadline=None):
             _last["model"] = _GEMINI_MODEL
             return resp
         except Exception as e:
-            quota = _is_quota_error(e)
-            if not quota and not _is_transient_failure(e):
+            gone = _is_model_gone(e)
+            quota = not gone and _is_quota_error(e)
+            if not gone and not quota and not _is_transient_failure(e):
                 raise
-            primary_err = e
-            _last["primary_reason"] = _exception_reason(e)
-            if quota:
+            primary_err = _ModelGone(_GEMINI_MODEL) if gone else e
+            _last["primary_reason"] = _exception_reason(primary_err)
+            if gone:
+                _mark_primary_down(_PRIMARY_QUOTA_SECONDS, _last["primary_reason"])
+                print("::warning::Gemini model %s returned 404 (not available)" % _GEMINI_MODEL, file=sys.stderr)
+            elif quota:
                 # 表記ゆれ(per minute / per_minute / perminute)を吸収してから判定する
                 if "perminute" not in re.sub(r"[^a-z]", "", str(e).lower()):
                     _mark_primary_down(_PRIMARY_QUOTA_SECONDS, _last["primary_reason"])
@@ -500,8 +521,15 @@ def _gemini_generate(contents, deadline=None):
     try:
         resp = c2.models.generate_content(model=_GEMINI_FALLBACK_MODEL, contents=contents)
     except Exception as e2:
+        if _is_model_gone(e2):
+            _last["fallback_reason"] = MODEL_GONE
+            print("::warning::Gemini model %s returned 404 (not available)" % _GEMINI_FALLBACK_MODEL, file=sys.stderr)
+            if primary_err is not None and not _is_model_gone(primary_err):
+                raise primary_err   # 主は生きている(混雑・枠切れ)。主の失敗を事実として残す
+            raise _ModelGone(_GEMINI_FALLBACK_MODEL)
         _last["fallback_reason"] = "gemini_quota" if _is_quota_error(e2) else _exception_reason(e2)
-        if _is_quota_error(e2) or primary_err is None or _is_quota_error(primary_err):
+        if _is_quota_error(e2) or primary_err is None or _is_quota_error(primary_err) \
+                or _is_model_gone(primary_err):
             raise   # 予備の失敗をそのまま(主が429なら、主の429ではなく予備の失敗が最新の事実)
         raise primary_err
     _last["model"] = _GEMINI_FALLBACK_MODEL
@@ -524,6 +552,8 @@ def _exception_reason(e):
     """例外 → 理由コード "exception:<型名>[:<HTTPステータス>]"。ledger.py は前方一致で transient 扱い。"""
     if isinstance(e, _DeadlineSkipped):
         return "deadline_skipped"
+    if isinstance(e, _ModelGone):
+        return MODEL_GONE
     code = getattr(e, "code", None)
     suffix = ":%d" % code if isinstance(code, int) and not isinstance(code, bool) else ""
     return "exception:" + type(e).__name__[:40] + suffix
@@ -1699,6 +1729,7 @@ def fetch_instagram(url):
     photos = [og_img] if og_img else []
     image_understanding = ""
     image_reason = ""
+    image_model = ""
     local_dir = None
     try:
         if is_reel:
@@ -1736,6 +1767,8 @@ def fetch_instagram(url):
                 image_understanding, image_reason = _gemini_image_understanding(
                     images[:4], deadline=deadline, allowed_hosts=_INSTAGRAM_VIDEO_ALLOWED_HOSTS,
                     instruction="これはInstagramのカルーセルです。添付順（1枚目から）を崩さず説明して。画像内の文字は逐語で。")
+                image_model = _last.get("model", "") if image_understanding else ""
+                meta = _gemini_meta()
                 if image_understanding and not image_reason:
                     missing = ["audio_content"]
                     depth = "partial"
@@ -1768,6 +1801,7 @@ def fetch_instagram(url):
             "likes": likes, "comments": comments, "cover": og_img,
             "photos": photos,
             "image_summary": image_understanding,
+            "image_model": image_model,
             "image_reason": image_reason,
             "note": "og:descriptionは長文截断あり。フル要時はoEmbedへ昇格",
             "depth": depth, "missing": missing,
@@ -2202,7 +2236,7 @@ def fetch_web(url):
 # ---------- ディスパッチャ ----------
 # 取得ロジックを変えたら上げる。過去の取得結果が「どの版で取られたか」を
 # 後から判別できるようにするための版番号。
-FETCHER_VERSION = "2026-11-04.1"
+FETCHER_VERSION = "2026-12-23.1"
 
 
 # ---------- rid解決（captures.json との逆引き） ----------
@@ -2500,7 +2534,7 @@ def _facts(url, started, result):
         # 添付画像の読み取り結果(video_summary と同じ整形・長さ)と、読めなかった理由コード。
         "image_summary": clean_video_summary(result.get("image_summary", "")),
         "image_reason": result.get("image_reason", ""),
-        # 読めたモデル(gemini-flash-latest か予備の gemini-flash-lite-latest)。未読は ""。
+        # 読めたモデル(_GEMINI_MODEL か予備の _GEMINI_FALLBACK_MODEL)。未読は ""。
         "video_model": result.get("video_model", ""),
         "image_model": result.get("image_model", ""),
         # 主モデルを飛ばしたか / 主・予備の失敗理由(予備で成功した件にも主の理由が残る)。

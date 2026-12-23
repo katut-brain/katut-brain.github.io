@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""公開済みカードの「※動画の内容は未取得」を、取り直しに成功した動画理解の内容で書き直す。
+"""公開済みカードに、取り直しに成功した動画・画像の内容を書き入れる。
 
 背景: 2026-10-06〜10-13 の gemini_unavailable は backfill（手順2.5）で取り直されるが、
 select_targets は掲載済み rid を選び直さず、merge_review は追記だけ、check_disclosure --fix は
@@ -8,9 +8,13 @@ select_targets は掲載済み rid を選び直さず、merge_review は追記�
 
 検出（既定・読み取り専用）: ledger の rid グループの最新レコードが video_understood=true・
 missing に video_content なし・video_summary あり、かつ reviews の data-rid 一致カードの .vdesc に
-未取得マーカーが残っている rid（check_disclosure.recovered_rids を共用）。
+未取得マーカーが残っている rid（check_disclosure.recovered_rids を共用）。画像（2026-12-23 追加）は、
+一度読み取りに失敗し（image_reason）その後に読めた（image_summary）rid のカードで、まだ「画像の内容：」が
+無いもの。画像はスクリプトが読めなかった夜もエージェントが自分で見て書くことがあるので、既に画像の中身に
+触れているカードは変えず、described として数えるだけにする。
 書き直し（--apply）: そのカードの .vdesc の中身だけを置換する。「今回は…取得できなかった。」の文と
-マーカーを消し、「動画の内容：<要約>」を末尾に入れる。要約は外部由来なので HTML エスケープし、
+マーカーを消し、「動画の内容：<要約>」を末尾に入れる。決まった形の文が無いカード（check_disclosure --fix が
+マーカーだけ足した等）は元の文を残し、「後日の取り直しで読めた動画の内容：<要約>」を足す。要約は外部由来なので HTML エスケープし、
 長さは fetch_content.VIDEO_SUMMARY_MAX で切る。カード外のバイトは1つも変えない（newline="" で読み書き）。
 書き直せる形のカードだけを先に選び、その rid を --limit 件（既定 5・rid 単位）まで処理する。
 書き直せない形は skipped として数え、上限を食わせない。
@@ -21,6 +25,7 @@ import argparse
 import glob
 import html
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -28,14 +33,27 @@ import check_disclosure as cd  # noqa: E402
 import fetch_content  # noqa: E402
 
 MARKER = cd.MARKERS["video_content"]
+LATER = "後日の取り直しで読めた"
+IMAGE_PREFIX = "画像の内容："
+_FAIL = r"(?:未確認|未取得|(?:取得でき|読み取れ|読め)(?:ていない|ていません|なかった|ず))"
+# 画像が読めなかったことだけを述べた最後の一文（消してよい）
+_IMAGE_FAIL_SENTENCE = re.compile(r"(?:添付)?画像[^。、]{0,20}" + _FAIL + r"$")
+# ほかの欠損と一緒に述べた文（消すと本文未取得などの開示まで失うので残す）
+_IMAGE_FAIL_ANYWHERE = re.compile(r"画像[^。]{0,20}" + _FAIL)
+# エージェントが画像を自分で見て書いたと読める語
+_IMAGE_DESCRIBED = re.compile(r"添付|図解|構成図|」図は|比較図|スクショ|スクリーンショット|写真|画面|レンダー|\d枚")
 DEFAULT_LIMIT = 5
 DEFAULT_FILES_OUT = "/tmp/card_refresh_files.txt"
 
 
-def new_inner(inner, summary):
-    """.vdesc の中身を書き直した文字列。書き直せない形なら None。"""
-    if "<" in inner:
-        return None
+def _summary_html(summary):
+    """要約をカードに入れる形にする（整形・エスケープ・文末の「。」）。空なら ""。"""
+    s = html.escape(fetch_content.clean_video_summary(summary), quote=True)
+    return s + ("" if not s or s.endswith(("。", "…")) else "。")
+
+
+def _split_video_disclosure(inner):
+    """(前の文, 消してよい失敗の文があるか)。末尾が動画の未取得マーカーでなければ None。"""
     idx = inner.find(MARKER)
     if idx < 0 or inner[idx + len(MARKER):].strip("。 \t\r\n") != "":
         return None
@@ -43,23 +61,74 @@ def new_inner(inner, summary):
     core = head[:-1] if head.endswith("。") else head
     cut = core.rfind("。")
     sentence = core[cut + 1:]
-    if not (sentence.startswith("今回は") and "できなかった" in sentence):
+    if sentence.startswith("今回は") and "できなかった" in sentence:
+        return (core[:cut + 1] if cut >= 0 else ""), True
+    return head, False
+
+
+def new_inner(inner, summary):
+    """.vdesc の中身を書き直した文字列。書き直せない形なら None。"""
+    parts = None if "<" in inner else _split_video_disclosure(inner)
+    s = _summary_html(summary)
+    if parts is None or not s:
         return None
-    base = core[:cut + 1] if cut >= 0 else ""
-    s = fetch_content.clean_video_summary(summary)
-    if not s:
-        return None
-    s = html.escape(s, quote=True)
-    out = base + cd.REFRESHED_PREFIX + s + ("" if s.endswith(("。", "…")) else "。")
+    base, dropped = parts
+    if not dropped and base and not base.endswith(("。", "！", "？", "」", "）")):
+        return None   # 文の途中にマーカーがある。どこまでが本文か決められない
+    out = base + ("" if dropped else LATER) + cd.REFRESHED_PREFIX + s
     return None if MARKER in out else out
 
 
+def new_inner_image(inner, summary):
+    """画像の要約を足した .vdesc の中身。書き直せない形なら None、既に画像に触れていれば ""。"""
+    s = _summary_html(summary)
+    if "<" in inner or not s or MARKER in s:
+        return None
+    # 動画の未取得の開示が末尾にあれば、その手前に入れる（マーカーは文末に残す）
+    parts = _split_video_disclosure(inner)
+    if parts is None and MARKER in inner:
+        return None
+    body = (parts[0] if parts else inner).rstrip()
+    tail = inner[len(parts[0]):].lstrip() if parts else ""
+    core = body[:-1] if body.endswith("。") else body
+    cut = core.rfind("。")
+    if _IMAGE_FAIL_SENTENCE.match(core[cut + 1:]):
+        return core[:cut + 1] + IMAGE_PREFIX + s + tail
+    later = bool(_IMAGE_FAIL_ANYWHERE.search(body))
+    if not later and _IMAGE_DESCRIBED.search(body):
+        return ""
+    if body and not body.endswith(("。", "！", "？", "…")):
+        body += "。"
+    return body + (LATER if later else "") + IMAGE_PREFIX + s + tail
+
+
+def recovered_images(facts_dir):
+    """{rid(str): 要約}。画像の読み取りに失敗した記録があり、その後に全部読めた rid。"""
+    old = cd.ledger.FACTS_DIR
+    cd.ledger.FACTS_DIR = facts_dir
+    try:
+        groups = cd.ledger._build_groups(cd.ledger._load_all_records())
+    finally:
+        cd.ledger.FACTS_DIR = old
+    out = {}
+    for key, g in groups.items():
+        failed = False
+        for r in g["records"]:   # 古い順
+            if r.get("image_reason"):
+                failed = True
+            elif failed and key[0] == "rid" and (r.get("image_summary") or "").strip():
+                out[str(key[1])] = r["image_summary"]
+    return out
+
+
 def plan(reviews_dir, facts_dir):
-    """({rid: summary}, [(path, rid, card, inner_span, new_inner or None)]) を返す。
-    対象は未取得マーカーが残っている回収済み rid のカード全部。"""
+    """([(path, rid, card, inner_span, new_inner or None)], described) を返す。
+    対象は、動画の未取得マーカーが残る回収済み rid と、画像の内容がまだ無い回収済み rid のカード全部。
+    described は、エージェントが既に画像の中身を書いていたので変えないカードの数。"""
     ok = {rid: r["video_summary"] for rid, r in cd.recovered_rids(facts_dir).items()
           if (r.get("video_summary") or "").strip()}
-    items = []
+    ok_image = recovered_images(facts_dir)
+    items, described = [], 0
     for path in sorted(glob.glob(os.path.join(reviews_dir, "*.html"))):
         try:
             _raw, cards = cd.load_review_cards(path)[:2]
@@ -68,13 +137,25 @@ def plan(reviews_dir, facts_dir):
             continue
         for c in cards:
             rid = c.get("rid")
-            if rid not in ok or not cd._marker_disclosed(cd.vdesc_text(c["raw"]), MARKER):
+            text = cd.vdesc_text(c["raw"])
+            video = rid in ok and cd._marker_disclosed(text, MARKER)
+            image = rid in ok_image and IMAGE_PREFIX not in text
+            if not video and not image:
                 continue
             span = cd._vdesc_span(c["raw"])
             inner = c["raw"][span[0]:span[1]] if span else None
-            new = new_inner(inner, ok[rid]) if inner is not None else None
+            new = None
+            if inner is not None and image:
+                new = new_inner_image(inner, ok_image[rid])
+                if new == "":
+                    new = None
+                    described += 1
+                    if not video:
+                        continue
+            if inner is not None and video:
+                new = new_inner(new or inner, ok[rid]) or new
             items.append((path, rid, c["start"], span, new))
-    return items
+    return items, described
 
 
 def rewrite_file(path, edits):
@@ -141,10 +222,10 @@ def main(argv=None):
         return 0
     _truncate(a.files_out)
     limit = max(a.limit, 0)
-    candidates = skipped = rewritten_rids = cards_written = errors = 0
+    described = candidates = skipped = rewritten_rids = cards_written = errors = 0
     files = []
     try:
-        items = plan(a.reviews_dir, a.facts_dir)
+        items, described = plan(a.reviews_dir, a.facts_dir)
         rids = []
         for _p, rid, _c, _s, _n in items:
             if rid not in rids:
@@ -179,9 +260,9 @@ def main(argv=None):
     if a.apply:
         _write_files_out(a.files_out, files)
     print("CARD_REFRESH: mode=%s candidates=%d skipped=%d limit=%d rewritten=%d cards=%d "
-          "errors=%d rids=%s files=%s"
+          "errors=%d described=%d rids=%s files=%s"
           % ("apply" if a.apply else "detect", candidates, skipped, limit, rewritten_rids,
-             cards_written, errors, ",".join(chosen) or "-", ",".join(files) or "-"))
+             cards_written, errors, described, ",".join(chosen) or "-", ",".join(files) or "-"))
     return 0
 
 

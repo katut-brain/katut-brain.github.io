@@ -170,6 +170,7 @@ _VIDEO_REASON_KIND = {
     "truncated_download":       "transient",   # 接続断
     "gemini_quota":             "transient",   # 無料枠切れ。翌日戻る
     "gemini_empty_response":    "transient",   # 例外は無いが中身が空
+    "gemini_model_not_found":   "transient",   # モデルが使えない(404)。モデルを直せば読める
 }
 
 
@@ -186,6 +187,33 @@ GEMINI_OUTAGE_DAYS = ("2026-10-06", "2026-10-13")
 def _is_gemini_outage(rec):
     return (rec.get("video_reason") == "gemini_unavailable"
             and GEMINI_OUTAGE_DAYS[0] <= (rec.get("_day") or "") <= GEMINI_OUTAGE_DAYS[1])
+
+
+# モデル自体が使えない(generate_content が 404)ときの理由コード。正本は fetch_content.MODEL_GONE
+# （ledger は fetch_content を読めない環境でも動かすので、文字列をここにも置く。一致はテストで見る）。
+MODEL_GONE = "gemini_model_not_found"
+
+# 2026-11-04 に固定した gemini-2.5 系が「過去に使っていた利用者だけ」に制限されていて、主・予備とも
+# 全件 404 になった。この版の取得側は専用コードを持たず exception:ClientError:404 と書いた。
+# 日付でなく版で絞る: 直した版が動き始めた時点で自動的に対象外になる（終わりの日を書かなくてよい）。
+_MODEL_404_FETCHER = "2026-11-04.1"
+_MODEL_404_CODE = "exception:ClientError:404"
+
+
+def _is_model_outage(rec):
+    """その試行が「モデルが使えない」せいで失敗したか。件のせいではないので試行に数えない。
+
+    数えると、障害の間に全件が試行上限に達し、モデルを直しても二度と取り直されない
+    （2026-11-04〜12-23 に83件がこうなった）。毎晩の無駄撃ちは backfill.py が1件目で止める。
+    """
+    codes = [c for c in (rec.get("video_reason"), rec.get("image_reason")) if c]
+    if MODEL_GONE in codes:
+        return True
+    if rec.get("fetcher_version") == _MODEL_404_FETCHER and _MODEL_404_CODE in codes:
+        return True
+    # 主が 404 で、予備も混雑・枠切れなどで読めなかった回（主が生きていれば読めたはず）
+    return (rec.get("primary_reason") == MODEL_GONE and bool(rec.get("fallback_reason"))
+            and any(c.startswith(("exception:", "gemini_")) for c in codes))
 
 
 def _video_reason_kind(rec):
@@ -291,9 +319,11 @@ def _reason_kind(rec):
         return "permanent"
     if rec.get("ok") and missing and set(missing) <= _STRUCTURAL_MISSING:
         # 画像の読み取りが一過性の理由で失敗した記録(image_reason あり)は取り直す価値がある。
-        # 試行は既存の上限(DEFAULT_MAX_ATTEMPTS)で止まる。
+        # 試行は既存の上限(DEFAULT_MAX_ATTEMPTS)で止まる。Instagram の画像投稿は欠損を
+        # image_content でなく visual_content と書く（Threads は image_reason を持たないので入らない）。
         ir = rec.get("image_reason")
-        if ir and "image_content" in missing and ir not in _IMAGE_PERMANENT_REASONS:
+        if ir and {"image_content", "visual_content"} & set(missing) \
+                and ir not in _IMAGE_PERMANENT_REASONS:
             return "transient"
         # 構造的な穴だけが欠けている。再取得しても同じ結果になる
         return "permanent"
@@ -350,9 +380,10 @@ def _build_groups(records, max_attempts=DEFAULT_MAX_ATTEMPTS):
         # 残るのは最後の1レコードだけなので len() では回数を取りこぼす。
         # fetch_content 側が引き継いでいる attempt_seq を足して実試行回数にする
         # （attempt_seq を持たない旧レコードは1回とみなす）。
-        # 環境障害の期間の gemini_unavailable は試行に数えない（GEMINI_OUTAGE_DAYS 参照）。
+        # 環境障害の期間の gemini_unavailable（GEMINI_OUTAGE_DAYS）と、モデルが使えない回
+        # （_is_model_outage）は試行に数えない。
         attempt_count = sum(_attempt_seq_of(r) for r in recs_sorted
-                            if not _is_gemini_outage(r))
+                            if not _is_gemini_outage(r) and not _is_model_outage(r))
         exhausted = state == "open" and attempt_count >= max_attempts
         summary[key] = {
             "key": key,

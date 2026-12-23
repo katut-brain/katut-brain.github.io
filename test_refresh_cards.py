@@ -211,6 +211,16 @@ class RefreshTest(Base):
         self.assertEqual(self.read(p), old)
         self.assertEqual(out["skipped"], "1")
 
+    def test_marker_added_by_fix_is_rewritten_and_text_kept(self):
+        """check_disclosure --fix がマーカーだけ足したカードや、言い回しの違う開示。元の文は残す。"""
+        for body in ("船の並ぶ港町を作った事例。", "続きと動画は今回取得できなかった。"):
+            p = self.review("2026-10-04.html", page(card(1, body + MARK + "。")))
+            self.facts(rec(1, True, "港を歩く。"))
+            out = self.run_main("--apply")
+            self.assertEqual(self.read(p), page(card(1, body + "後日の取り直しで読めた動画の内容：港を歩く。")))
+            self.assertEqual(out["rewritten"], "1")
+            self.assertEqual(self.run_main()["candidates"], "0")
+
     def test_files_out_cleared_when_nothing_written(self):
         with open(self.fo, "w", encoding="utf-8") as f:
             f.write("reviews/stale.html\n")
@@ -248,6 +258,71 @@ class RefreshTest(Base):
         self.assertEqual(self.read(p), old)
         self.assertEqual(os.listdir(self.rv), ["2026-10-04.html"])   # .refresh.tmp を残さない
         self.assertEqual(self.read(self.fo), "")
+
+
+class ImageRefreshTest(Base):
+    """画像の読み取りに失敗した投稿が、取り直しで読めたらカードに入る。"""
+
+    def img(self, rid, day, summary="", reason="", **kw):
+        r = rec(rid, False, missing=[] if summary and not reason else ["image_content"], day=day)
+        r.update(image_summary=summary, image_reason=reason, **kw)
+        return r
+
+    def go(self, desc, summary="棒グラフ。売上<3倍", recover=True):
+        self.facts(self.img(1, "2026-12-01", reason="gemini_model_not_found"), day="2026-12-01")
+        if recover:
+            self.facts(self.img(1, "2026-12-24", summary), day="2026-12-24")
+        p = self.review("2026-12-01.html", page(card(1, desc), card(2, "他。")))
+        out = self.run_main("--apply")
+        html = self.read(p)
+        self.assertIn(card(2, "他。"), html)
+        return re.search(r'vdesc">(.*?)</div>', html).group(1), out
+
+    SUM = "画像の内容：棒グラフ。売上&lt;3倍。"
+
+    def test_failure_sentence_is_replaced(self):
+        for tail in ("添付画像は未確認。", "添付画像の中身は今回取得できなかった。", "添付画像6枚の中身は今回は取得できなかった"):
+            got, out = self.go("本文。" + tail)
+            self.assertEqual(got, "本文。" + self.SUM)
+            self.assertEqual((out["rewritten"], out["files"].count("html")), ("1", 1))
+
+    def test_no_mention_is_appended_and_second_run_does_nothing(self):
+        got, _ = self.go("ツールの紹介。")
+        self.assertEqual(got, "ツールの紹介。" + self.SUM)
+        self.assertEqual(self.run_main()["candidates"], "0")
+
+    def test_mixed_failure_sentence_is_kept(self):
+        got, _ = self.go("要点。記事本文と画像の中身は取得できていない。")
+        self.assertEqual(got, "要点。記事本文と画像の中身は取得できていない。後日の取り直しで読めた" + self.SUM)
+
+    def test_card_already_describing_the_image_is_left_alone(self):
+        got, out = self.go("添付図解は3層の構成。")
+        self.assertEqual(got, "添付図解は3層の構成。")
+        self.assertEqual((out["candidates"], out["described"]), ("0", "1"))
+
+    def test_not_recovered_or_never_failed_is_untouched(self):
+        self.assertEqual(self.go("本文。", recover=False)[0], "本文。")
+        os.remove(os.path.join(self.ff, "2026-12-01.json"))
+        self.facts(self.img(1, "2026-12-24", "最初から読めた。"), day="2026-12-24")
+        self.assertEqual(self.run_main()["candidates"], "0")
+
+    def test_partial_download_does_not_count_as_recovered(self):
+        self.facts(self.img(1, "2026-12-24", "一部だけ。", reason="partial_download"), day="2026-12-24")
+        self.assertEqual(self.go("本文。", recover=False)[0], "本文。")
+
+    def test_video_disclosure_stays_at_the_end(self):
+        """動画も未取得のカード。画像を先に入れても、動画の開示マーカーは文末に残る。"""
+        got, _ = self.go("本文。" + DISC)
+        self.assertEqual(got, "本文。" + self.SUM + DISC)
+        self.assertTrue(check_disclosure._marker_disclosed(got, MARK))
+
+    def test_video_and_image_recovered_together(self):
+        self.facts(self.img(1, "2026-12-01", reason="gemini_model_not_found"), day="2026-12-01")
+        r = dict(self.img(1, "2026-12-24", "図。"), video_understood=True, video_summary="歩く。")
+        self.facts(r, day="2026-12-24")
+        p = self.review("2026-12-01.html", page(card(1, "本文。" + DISC)))
+        self.run_main("--apply")
+        self.assertIn('vdesc">本文。画像の内容：図。動画の内容：歩く。</div>', self.read(p))
 
 
 class DisclosureAfterRefreshTest(Base):

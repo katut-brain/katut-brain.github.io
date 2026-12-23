@@ -148,6 +148,19 @@ def _is_quota_reason(video_reason):
     return video_reason.lower().startswith(_QUOTA_EXCEPTION_PREFIXES)
 
 
+def _stop_reason(rec):
+    """この後の候補も同じ理由で必ず失敗するなら、その種類。続けてよければ ""。
+
+    "model": モデルが使えない（主も予備も 404）。1件で分かるので残りは起動しない。
+    "quota": 無料枠切れ。画像だけの投稿は理由が image_reason に入るので両方を見る。
+    """
+    import ledger
+    reasons = (rec.get("video_reason"), rec.get("image_reason"))
+    if ledger.MODEL_GONE in reasons:
+        return "model"
+    return "quota" if any(_is_quota_reason(r) for r in reasons) else ""
+
+
 # テストが差し替える実行口。None のときだけ本番のサブプロセス実行を使う。
 # 本番パスとテストパスの分岐はここ1点だけ（CEO指定）。
 # シグネチャ: run_one(url, timeout, env) -> None（成功/失敗は呼び出し側が
@@ -294,13 +307,17 @@ def _default_target():
 
 def _improved(prev_rec, new_rec):
     """直前(TARGET以前で最新)のレコードと、今回子プロセスが書いた新レコードを比較して
-    「改善」か判定する。改善条件: depthが既知の4段階で向上した、または ok が
-    False→True に変わった。depth が未知/None で比較不能な場合は improved に数えない
+    「改善」か判定する。改善条件: depthが既知の4段階で向上した、ok が
+    False→True に変わった、または動画・画像の要約が新しく付いた。depth が未知/None で比較不能な場合は improved に数えない
     （unchanged扱い。2026-09-03 Codexレビュー指摘）。"""
     prev_ok = bool(prev_rec.get("ok")) if prev_rec else False
     new_ok = bool(new_rec.get("ok"))
     if (not prev_ok) and new_ok:
         return True
+    # 本文など別の欠損が残って depth が動かなくても、動画・画像が新しく読めたら改善
+    for key in ("video_summary", "image_summary"):
+        if new_rec.get(key) and not (prev_rec or {}).get(key):
+            return True
     prev_rank = _depth_rank(prev_rec.get("depth")) if prev_rec else None
     new_rank = _depth_rank(new_rec.get("depth"))
     if prev_rank is not None and new_rank is not None and new_rank > prev_rank:
@@ -556,7 +573,7 @@ def _write_run_evidence(target, **fields):
         _release_evidence_lock(lock_fd)
 
 
-def run(target, limit, max_attempts, dry_run, timeout, max_total=None):
+def run(target, limit, max_attempts, dry_run, timeout, max_total=None, rids=None):
     import ledger
 
     if max_total is None:
@@ -564,6 +581,8 @@ def run(target, limit, max_attempts, dry_run, timeout, max_total=None):
     deadline = time.monotonic() + max_total if max_total > 0 else None
 
     candidates = ledger.backfill_candidates(target, max_attempts=max_attempts)
+    if rids is not None:   # 手元で件を選んで取り直すとき用。候補の条件（試行上限など）は緩めない
+        candidates = [g for g in candidates if g["key"][1] in rids]
     total_candidates = len(candidates)
     picked = candidates[:limit]
 
@@ -638,13 +657,18 @@ def run(target, limit, max_attempts, dry_run, timeout, max_total=None):
     # レビュー指摘・P1）。無料枠は同一 GEMINI_API_KEY をプロセス内の全候補が
     # 共有するため、1件で gemini_quota が観測された時点でそれ以降は同じ理由で
     # 失敗する可能性が高く、試すだけ無駄なうえ exhausted を早める副作用がある。
-    quota_hit = False
+    # モデルが使えない（404）ときも同じ。残りも必ず失敗するので起動しない。
+    model_stopped = 0
+    stop = ""
 
     for idx, g in enumerate(picked):
-        if quota_hit:
-            # 前の候補で gemini_quota を観測済み。この候補（以降すべて）は
-            # 起動しない。試行回数を消費しないので、翌晩そのまま候補に残る。
-            quota_stopped = len(picked) - idx
+        if stop:
+            # 前の候補で gemini_quota か gemini_model_not_found を観測済み。この候補
+            # （以降すべて）は起動しない。試行回数を消費しないので、翌晩そのまま候補に残る。
+            if stop == "model":
+                model_stopped = len(picked) - idx
+            else:
+                quota_stopped = len(picked) - idx
             break
 
         # 総時間予算のチェック（2026-09-05 追加）。この候補を短縮せずに1回分
@@ -726,12 +750,11 @@ def run(target, limit, max_attempts, dry_run, timeout, max_total=None):
             failed += 1
             continue
 
-        # gemini_quota の観測（rid_mismatch や改善判定より前に見る）。この候補
+        # gemini_quota・モデル 404 の観測（rid_mismatch や改善判定より前に見る）。この候補
         # 自身のカウンタ（attempted/failed/rid_mismatch等）は下の通常ロジックで
         # そのまま数える——起動して書き込みまで到達した事実は変わらないため。
         # 止めるのは「次以降の候補を起動するかどうか」だけ（ループ先頭で見る）。
-        if _is_quota_reason(new_rec.get("video_reason")):
-            quota_hit = True
+        stop = _stop_reason(new_rec)
 
         # attempted の3条件（すべて満たさなければ failed / rid_mismatch）:
         # (1) URL一致 … _read_record_for(target, url) で既にURLキー一致は保証済み
@@ -768,10 +791,10 @@ def run(target, limit, max_attempts, dry_run, timeout, max_total=None):
 
     print("BACKFILL_STATUS: target=%s candidates=%d attempted=%d improved=%d unchanged=%d "
           "failed=%d exhausted_skipped=%d rid_mismatch=%d rid_changed_skipped=%d stub_written=%d "
-          "unreadable_day_file=%d budget_stopped=%d quota_stopped=%d"
+          "unreadable_day_file=%d budget_stopped=%d quota_stopped=%d model_stopped=%d"
           % (target, total_candidates, attempted, improved, unchanged, failed,
              exhausted_skipped, rid_mismatch, rid_changed_skipped, stub_written,
-             unreadable_day_file, budget_stopped, quota_stopped))
+             unreadable_day_file, budget_stopped, quota_stopped, model_stopped))
     if not dry_run:
         # 完了時に status=started を上書きする。BACKFILL_STATUS と同じ数字を
         # 成果物側にも残すので、ログが読めなくても「その夜に何をしたか」が追える。
@@ -782,7 +805,8 @@ def run(target, limit, max_attempts, dry_run, timeout, max_total=None):
             unchanged=unchanged, failed=failed, exhausted_skipped=exhausted_skipped,
             rid_mismatch=rid_mismatch, rid_changed_skipped=rid_changed_skipped,
             stub_written=stub_written, unreadable_day_file=unreadable_day_file,
-            budget_stopped=budget_stopped, quota_stopped=quota_stopped)
+            budget_stopped=budget_stopped, quota_stopped=quota_stopped,
+            model_stopped=model_stopped)
     return 0
 
 
@@ -795,7 +819,12 @@ def main(argv):
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT)
     parser.add_argument("--max-total", type=int, default=None,
                         help="総時間予算(秒)。既定は limit×timeout。0で無効化。")
+    parser.add_argument("--rids", default=None,
+                        help="候補をこの raindrop_id だけに絞る（カンマ区切り。手元での取り直し用）")
     args = parser.parse_args(argv)
+    rids = None
+    if args.rids is not None:
+        rids = {int(x) for x in args.rids.split(",") if x.strip()}
 
     target = args.target or _default_target()
     os.environ["FACTS_DATE"] = target
@@ -818,7 +847,7 @@ def main(argv):
 
     try:
         return run(target, args.limit, max_attempts, args.dry_run, args.timeout,
-                   max_total=args.max_total)
+                   max_total=args.max_total, rids=rids)
     except Exception as e:
         traceback.print_exc(file=sys.stderr)
         print("BACKFILL_STATUS: target=%s candidates=0 attempted=0 improved=0 unchanged=0 "
