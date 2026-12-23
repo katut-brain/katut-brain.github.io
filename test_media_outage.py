@@ -147,7 +147,8 @@ class SummaryLeadTest(unittest.TestCase):
         for s in ("この画像は、4つのポイントがまとめられています。", "Rhino 9の新機能を5つ紹介する内容です。新機能は以下の5点です。",
                   "日影の様子を示しており、以下のような手順が説明・実演されています。",
                   "登壇者はRhino 9の新しい断面表示機能を紹介します。", "動画の講師が、断面の描き方を順に説明します。",
-                  "動画では、作者が壁の作り方を日本語字幕つきで紹介します。"):
+                  "動画では、作者が壁の作り方を日本語字幕つきで紹介します。",
+                  "動画では講師が耐震補強の費用と工期を日本語で説明します。"):
             self.assertEqual(fetch_content.clean_video_summary(s), s)
 
     def test_preamble_only_answer_is_a_failure_that_is_retried(self):
