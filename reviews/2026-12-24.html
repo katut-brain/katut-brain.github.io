@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-24 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+    <a class="back" href="../index.html">← 戻る</a>
+    <h1>2026-12-24 の振り返り</h1>
+    <div class="meta">完成した像の裏側を分解して見る日：CG・建築の作り方と「何が残るか」（17件）</div>
+
+    <section class="summary">
+      <h2>まとめ</h2>
+      <p>17件に通っているのは、出来上がった画よりも「どの順で組み立てたか」への関心。Houdiniの町、Lómagnúpurの合成、D5やPhotoshopの手順、Grasshopperの操作と、分解して真似できる形の保存が並び、この日は「作りたい」軸が強く動いた。AIとBlender・3Dの話題は12/18、12/20にも現れていて、今週くり返し戻ってくる関心になっている。</p>
+      <p>もう一方には、作ったものの何が残るのかという筋がある。磯崎新の版画、建てられることを条件にした「ヴァーチュアル・ハウス」コンペ、鐘の音が町の形を決めたという話、シザの扉の重い音。紙・音・寸法といった建物本体の外側にも建築は宿る、という含意がある。日付が変わった後（12/25未明）の保存6件を含む。</p>
+      <ul class="pts">
+        <li><b>AIと手の分担</b>：形はAIが出し、反射や影の違和感を言葉にするのは人、という分担が具体的な作例で見えてきた</li>
+        <li><b>分解映像という教材</b>：CLAY→レンダー→合成のように段階を見せる投稿は、そのまま制作手順の型になる</li>
+        <li><b>紙と画面に残る建築</b>：版画も仮想住宅も、建てないことを思考の場にできるかという問いを立てる</li>
+      </ul>
+      <div class="q"><b>次に考える問い：</b>AIが形を一気に出せるとき、バルセロナ・パビリオンを自分で作り込んで身につく「秩序の理解」は、AIへの修正指示の言葉でどこまで代えられるのか。</div>
+    </section>
+
+    <h2>🔎 深掘り（関連記事）</h2>
+    <section class="notes">
+      <div class="ntag">AIと3Dモデリングの分担</div>
+      <ul class="ilist">
+        <li><a href="https://arxiv.org/abs/2601.05016v1" target="_blank" rel="noopener"><b>Planner–Actor–Criticで3Dモデリングを進める研究（arXiv）</b></a> <span>→ 計画・実行・批評の役を分け、人が監督しながらBlenderを操作させると、一発指示より形の精度が上がるという報告。自分で試すなら「作る指示」と「見て直す指示」を分けるのが鍵になりそう。</span></li>
+      </ul>
+      <div class="ntag">磯崎新の版画</div>
+      <ul class="ilist">
+        <li><a href="https://www.pref.saitama.lg.jp/g2212/news/page/news2026121501.html" target="_blank" rel="noopener"><b>企画展「磯崎新の版画 建築家が版画をつくること」（埼玉県立近代美術館）</b></a> <span>→ 2027年2月6日〜5月9日開催。300点を超える版画制作から建築思想に迫る構成で、「紙は残る」という発言を実物で確かめられる機会。</span></li>
+      </ul>
+    </section>
+
+    <h2>🏛️ 建築・空間（4件）</h2>
+    <div class="cards">
+      <div class="vcard">
+        <a class="vlink" href="https://www.instagram.com/reel/DhVD0e7gHVJ/?hvrq=bXZyNDVrMW44MTFs" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t51.82787-15/958843662_18656515507010458_7313563574859601387_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=5m7vw06bX8MQ7kNvwFiLCLW&amp;_nc_oc=Adrn6faT6ARCCoNgZ6McCqmadcXaGGSdtkfubY78oRx8_sCk4m7CVF-WALOTx94qVzM&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-1.cdninstagram.com&amp;_nc_gid=pIfbczlXa0-hz-PvKOWIUg&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUOAAAA&amp;oh=00_AQWw5f-A4xyeRMU9YkUC3urCEgjXSgoHbB_KWzgMi4G9Qw&amp;oe=6B3317A4" onerror="this.remove()"><span class="ph">Instagram</span></div>
+          <div class="vbody"><div class="vtitle">シザの教会、高さ10mの扉で締める一年</div><div class="vdesc">マルコ・デ・カナヴェーゼスの教会で、人の手が巨大な木の扉を押して閉じる。閉まりきった瞬間の重い音まで含めて、寸法を体で測らせる映像。</div><div class="vsaved">保存 12/24 23:49</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhVD0e7gHVJ/?hvrq=bXZyNDVrMW44MTFs" data-title="シザの教会、高さ10mの扉で締める一年" data-rid="1977773382">💬 AIと話す</button>
+      </div>
+      <div class="vcard">
+        <a class="vlink" href="https://www.instagram.com/reel/DhSlEAfqoKV/?knvt=MThwcWsyanRudTIzNg==" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t51.71878-15/958843598_4724670387846772_6294468890370530157_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=k1N6bKh9DjQQ7kNvwG3BYyH&amp;_nc_oc=AdrZJkbs52zVjZYYT1sLdlQ4FK5T1973RYsGAoix-URYpENm8n_XRThDbsxZzna-qoc&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-1.cdninstagram.com&amp;_nc_gid=iSG4f3P3C-S7DoZyLB8d_w&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUKAAAA&amp;oh=00_AQXjVx_VcLwVZQJeK_jvWxp-gY6CUI6Iyk8R4TPc0wrd5Q&amp;oe=6B32FED5" onerror="this.remove()"><span class="ph">Instagram</span></div>
+          <div class="vbody"><div class="vtitle">鐘の音が届く範囲が、町の形を決めた</div><div class="vdesc">鐘が町の中心に置かれたというより、音の届く所に家を建てる必要があったから鐘が中に来る、という見方。この考え方を扱うのがサウンドスケープだと語る。</div><div class="vsaved">保存 12/24 23:49</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhSlEAfqoKV/?knvt=MThwcWsyanRudTIzNg==" data-title="鐘の音が届く範囲が、町の形を決めた" data-rid="1977781557">💬 AIと話す</button>
+      </div>
+      <div class="vcard">
+        <a class="vlink" href="https://www.tokinowasuremono.com/blog/35735/?utm_source=chatgpt.com" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://www.tokinowasuremono.com/archive-blog/imgs/1/c/1ce190dd-s.jpg" onerror="this.remove()"><span class="ph">ときの忘れもの</span></div>
+          <div class="vbody"><div class="vtitle">磯崎新「建築は100年後に残らなくても、紙は残る」</div><div class="vdesc">磯崎は1977年から版画を作り続け、同ギャラリーと現代版画センターの版元分だけで250点超。85年の東京都庁舎コンペにもシルクスクリーンで臨み、版画を余技でなく表現手段に選んでいた。</div><div class="vsaved">保存 12/25 01:30</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.tokinowasuremono.com/blog/35735/?utm_source=chatgpt.com" data-title="磯崎新「建築は100年後に残らなくても、紙は残る」" data-rid="1977859524">💬 AIと話す</button>
+      </div>
+      <div class="vcard">
+        <a class="vlink" href="https://x.com/taroigarashi/status/2136099744510558259?Ki=ZfChMeqWc9ks8p95-s0&amp;s=12" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://pbs.twimg.com/card_img/2136099746045685760/N8SjspOW?format=jpg&amp;name=medium" onerror="this.remove()"><span class="ph">X</span></div>
+          <div class="vbody"><div class="vtitle">五十嵐太郎の旧稿：1998年の「ヴァーチュアル・ハウス」コンペ</div><div class="vdesc">1997年ベルリンで6組が200㎡以内・「建てられること」という条件に回答。アイゼンマンは関係性、ヌーヴェルは素材、伊東豊雄は記憶を軸にし、単なるデジタル表現主義を求めない問いだった。</div><div class="vsaved">保存 12/24 23:59</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/taroigarashi/status/2136099744510558259?Ki=ZfChMeqWc9ks8p95-s0&amp;s=12" data-title="五十嵐太郎の旧稿：1998年の「ヴァーチュアル・ハウス」コンペ" data-rid="1977796080">💬 AIと話す</button>
+      </div>
+    </div>
+
+    <h2>🧊 3D・CG制作（8件）</h2>
+    <div class="cards">
+      <div class="vcard">
+        <a class="vlink" href="https://x.com/shion_takk/status/2136063726750966077?LW=Ew1vjt2_A10UlGRRdsk&amp;s=12" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://jf.x.com/images/media-preview/2136063726750966077" onerror="this.remove()"><span class="ph">X</span></div>
+          <div class="vbody"><div class="vtitle">バルセロナ・パビリオンで試すVibe Modeling</div><div class="vdesc">投稿者は、AI丸投げの質は上がったがディテールの秩序まで作り込むのは大変だと指摘。引用元の@xoboy1251は、石や金属の反射、影の向きを実物写真と比べて言葉で直したという。</div><div class="vsaved">保存 12/24 23:57</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/shion_takk/status/2136063726750966077?LW=Ew1vjt2_A10UlGRRdsk&amp;s=12" data-title="バルセロナ・パビリオンで試すVibe Modeling" data-rid="1977795161">💬 AIと話す</button>
+      </div>
+      <div class="vcard">
+        <a class="vlink" href="https://www.threads.com/share/FBxyVmcpt" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://scontent-fra5-1.cdninstagram.com/v/t51.71878-15/958298408_1839023370649053_1273964768855565167_n.jpg?stp=cmp1_dst-jpg_e35_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=a54f6b&amp;efg=eyJlZmdfdGFnIjoiYmVzdF9pbWFnZV91cmxnZW4uRkVFRC42NDB4NjQwLkMzIn0%3D&amp;_nc_ohc=mnDNkfx7YkMQ7kNvwEBfHWP&amp;_nc_oc=AdrfI1xptp3FgWT_8r4pvRZiw3Y81foWiBhdKUfb1LtLtCNoKsWWuZ4NqFQnOSIyWRs&amp;_nc_zt=23&amp;_nc_ht=scontent-fra5-1.cdninstagram.com&amp;_nc_gid=NsF9aMWqwz8tsSyivmXDwg&amp;_nc_ss=7c30f&amp;_nc_ct=FQQlAhUKLDwVChUKAAAA&amp;oh=00_AQVciNVTaFh68ai8MgBor5VMPj6JuwdHW9bUTZYBf7PHVg&amp;oe=6B32FD1A&amp;ig_cache_key=MDJSQVF6QmloNUhqa0hsSWdHQU4yOXZmNEhOUWl1RVdfai14ODpjbXAxX2RzdC1qcGdfZTM1X3R0Ng%3D%3D" onerror="this.remove()"><span class="ph">Threads</span></div>
+          <div class="vbody"><div class="vtitle">BlenderをToolcraftに持ち込んで試す</div><div class="vdesc">Toolcraft内でEeveeの素早いプレビューとCyclesの最終レンダーを使い分けられる、というAlex Barashkovの紹介。※画像の内容は未取得 ※音声の内容は未取得</div><div class="vsaved">保存 12/24 23:31</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.threads.com/share/FBxyVmcpt" data-title="BlenderをToolcraftに持ち込んで試す" data-rid="1977748396">💬 AIと話す</button>
+      </div>
+      <div class="vcard">
+        <a class="vlink" href="https://www.instagram.com/reel/DhVO_U0oDec/?avpt=MW41Mjk3OHp6NHJlaA==" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://scontent-lhr6-1.cdninstagram.com/v/t51.82787-15/958289237_1905058203839643_3384404560206194702_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=9TehPu59hgQQ7kNvwGW4Jqz&amp;_nc_oc=AdoJfyGrrKKo1BJd612nJEifNJaNIHoxxe5--3nzbfaFmHYhPPhSeGuinElUlJ3sy3A&amp;_nc_zt=23&amp;_nc_ht=scontent-lhr6-1.cdninstagram.com&amp;_nc_gid=hxeOlKlu5yAwBj4EpYOWoA&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUMAAAA&amp;oh=00_AQVfYHZiHS4MXs-2rCWm_OhVQylw-LiSEoD9T0omso75uA&amp;oe=6B330EFC" onerror="this.remove()"><span class="ph">Instagram</span></div>
+          <div class="vbody"><div class="vtitle">Grasshopper 2の知られていない11の操作</div><div class="vdesc">入力をAlt+クリックでスライダーを呼び出す、複数スライダーをCtrl+ドラッグで結合、リレーをダブルクリックで値を凍結など。一部はRhino 9プレリリース版が必要。</div><div class="vsaved">保存 12/24 23:51</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhVO_U0oDec/?avpt=MW41Mjk3OHp6NHJlaA==" data-title="Grasshopper 2の知られていない11の操作" data-rid="1977792874">💬 AIと話す</button>
+      </div>
+      <div class="vcard">
+        <a class="vlink" href="https://www.instagram.com/reel/DhQ6YRoMkIA/?hvrq=aGx6djVxMWlwcWtr" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t51.82787-15/960724801_1482373967346148_5464271000965792502_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=110&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=gZcP5j8ZhpQQ7kNvwGhvtgH&amp;_nc_oc=Adp92kdPkhLdZftWOabcS5cjWHvcPr_tEugmfBfFbuje6qp0jOaF0rNZwEC9DmwI2a0&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-1.cdninstagram.com&amp;_nc_gid=a09CHWfFY2jysxgp0zF9ug&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUMAAAA&amp;oh=00_AQUo66AnFURAZV8vcPnfBTdNO3-nooGfAgC_-Slkgf0vfw&amp;oe=6B32D827" onerror="this.remove()"><span class="ph">Instagram</span></div>
+          <div class="vbody"><div class="vtitle">Houdiniで組んだ砂漠の町「Mos Espa」の内訳</div><div class="vdesc">何もない地面から部品、建物、住民、煙が順に加わる全CGの分解映像。SolarisのUSDワークフローで組み、Karma XPUでレンダー、Nukeで仕上げ。</div><div class="vsaved">保存 12/24 22:29</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhQ6YRoMkIA/?hvrq=aGx6djVxMWlwcWtr" data-title="Houdiniで組んだ砂漠の町「Mos Espa」の内訳" data-rid="1977712619">💬 AIと話す</button>
+      </div>
+      <div class="vcard">
+        <a class="vlink" href="https://www.instagram.com/reel/DflDOpZg6DM/?gwpx=bmtncXoydXUzdDMx" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://scontent-fra9-1.cdninstagram.com/v/t51.82787-15/938935752_17976307947011380_1968966655556674576_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=111&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=yAtbu0GOWXAQ7kNvwG-6S4w&amp;_nc_oc=Adq05tNc2pJR1YbZj9emBJrkZgAi_VkRolTLZ9GbFdn52L2-w5u0E82sUfHKOXsolNw&amp;_nc_zt=23&amp;_nc_ht=scontent-fra9-1.cdninstagram.com&amp;_nc_gid=K58uHv7Yo5JlQkgUgMkaBg&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUMAAAA&amp;oh=00_AQVbwdI_uMNMlCxtygvukLzArYdoezjIVS9Un9Ygf8ApfA&amp;oe=6B3307EC" onerror="this.remove()"><span class="ph">Instagram</span></div>
+          <div class="vbody"><div class="vtitle">全CGで作るアイスランドの山 Lómagnúpur</div><div class="vdesc">素地（CLAY）、生レンダー、合成の3段階を公開。カード状の雲にdeep holdoutを使い、NukeでZパスから大気を足し、Magnific AIの素材を投影して形状を増やさず細部を稼いだ。</div><div class="vsaved">保存 12/25 01:23</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DflDOpZg6DM/?gwpx=bmtncXoydXUzdDMx" data-title="全CGで作るアイスランドの山 Lómagnúpur" data-rid="1977852850">💬 AIと話す</button>
+      </div>
+      <div class="vcard">
+        <a class="vlink" href="https://www.instagram.com/reel/DgEpJMys_Ud/?evlk=ejczbHNxbDQwYWhk" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://scontent-fra9-1.cdninstagram.com/v/t51.71878-15/920137684_1659977532270130_268387118076735231_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzIifQ%3D%3D&amp;_nc_ohc=-ggX1JO9MNwQ7kNvwHJfhD8&amp;_nc_oc=AdpOwW7cACss5PW-UfU2O4a9-3w8ihvOWhWoTFvqYWoo9n2xGiHswmSrFQTsRGT0pSM&amp;_nc_zt=23&amp;_nc_ht=scontent-fra9-1.cdninstagram.com&amp;_nc_gid=xv21wmgrUQhwQycXl0vgbA&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUILDwVChUOAAAA&amp;oh=00_AQWh67bNbDElWvhVGCbbuJbvOJMHUQzpkSr3v8gjLXo6mA&amp;oe=6B33059D" onerror="this.remove()"><span class="ph">Instagram</span></div>
+          <div class="vbody"><div class="vtitle">CGの山景色が実写に近づいていく過程</div><div class="vdesc">CGで作った山の風景が段階を追って写実に寄っていく様子を、アンビエントなBGMとともに見せる。</div><div class="vsaved">保存 12/24 23:51</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgEpJMys_Ud/?evlk=ejczbHNxbDQwYWhk" data-title="CGの山景色が実写に近づいていく過程" data-rid="1977792935">💬 AIと話す</button>
+      </div>
+      <div class="vcard">
+        <a class="vlink" href="https://www.instagram.com/reel/DhS3H6VIaxe/?avpt=MTV0aTQxeTljMGFpYg==" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t51.71878-15/983039799_1833032581295554_9132262040578058872_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=110&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=LpCiioDjrwQQ7kNvwEzlVsK&amp;_nc_oc=Adqnh4ImFnfbLJjWMtlVVuu7bbJ4e9sNinak96tQmIGsjU0-eZZZFrUhleuYJdO87kw&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-1.cdninstagram.com&amp;_nc_gid=gPZUhSyo9G5Hal3NPqKOvw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUOAAAA&amp;oh=00_AQXaNhKg_6DZ7Bh8NVJB12LBCL9OR4h5biqtjOU_g79e0Q&amp;oe=6B32EB5E" onerror="this.remove()"><span class="ph">Instagram</span></div>
+          <div class="vbody"><div class="vtitle">ドローン映像と3Dモデルを見比べる地形づくり</div><div class="vdesc">実際の地形がモデルとして立ち上がり、角度を変えて照合される。作者はシェーダー遊びと記し、3ds Max・V-Ray・Corona・Forest Packのタグを付けている。</div><div class="vsaved">保存 12/24 22:47</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhS3H6VIaxe/?avpt=MTV0aTQxeTljMGFpYg==" data-title="ドローン映像と3Dモデルを見比べる地形づくり" data-rid="1977724955">💬 AIと話す</button>
+      </div>
+      <div class="vcard">
+        <a class="vlink" href="https://www.instagram.com/reel/DhAt2LGo9GB/?knvt=NHRjb3BkYWtlZGly" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://scontent-fra3-2.cdninstagram.com/v/t51.82787-15/958103869_18611614108069158_8270171261006925493_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=100&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=MbHELBPWKWMQ7kNvwHyEhWT&amp;_nc_oc=AdqHguLRrxPFjrU1JadUiVlA-gGBKfS-0AejGyXr0wjJ3sFRs7gRAQ0tog33BzCM_ww&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-2.cdninstagram.com&amp;_nc_gid=j5Uj3fMXcj2LENvCz-u6Sw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUMAAAA&amp;oh=00_AQVJ0D2pleBTbjL-kZNgnNOnB_7pIChPEFkzvghTElfZTw&amp;oe=6B330BA1" onerror="this.remove()"><span class="ph">Instagram</span></div>
+          <div class="vbody"><div class="vtitle">SketchUp × D5 Renderの作業風景</div><div class="vdesc">建物の素材と色を差し替え、植栽や周囲の建物を置き、最後に明るさ・影・背景を整える順で画が仕上がる。</div><div class="vsaved">保存 12/24 23:48</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhAt2LGo9GB/?knvt=NHRjb3BkYWtlZGly" data-title="SketchUp × D5 Renderの作業風景" data-rid="1977763219">💬 AIと話す</button>
+      </div>
+    </div>
+
+    <h2>🛠️ 表現ツール・素材（5件）</h2>
+    <div class="cards">
+      <div class="vcard">
+        <a class="vlink" href="https://www.instagram.com/reel/DfY88FWxwTE/?bqrl=MWZsMzVxaWZyeTdvZA==" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://scontent-lhr11-1.cdninstagram.com/v/t51.82787-15/894460996_18109084481204551_4909527962656577126_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=108&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=ToOpoKoUGYcQ7kNvwHMEp5L&amp;_nc_oc=AdomjUTxIJVaOChMEl6LIeDCCcdiHDMDFPzPKTjHJuGjthQWuBcJgzZ5Ix7_5q9Dm4M&amp;_nc_zt=23&amp;_nc_ht=scontent-lhr11-1.cdninstagram.com&amp;_nc_gid=3rOqHeG6QvPk47g-x8gfOw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUEAAAA&amp;oh=00_AQXQJQGk0CHwscMB-CF1OtHkADBYWeCa2W4IYzzMtdhTlQ&amp;oe=6B32ED68" onerror="this.remove()"><span class="ph">Instagram</span></div>
+          <div class="vbody"><div class="vtitle">クリエイター向けの参照サイト4選</div><div class="vdesc">テクスチャのtexture.ninja、色パレットや教材のlospec、筋肉と骨を調べるz-anatomy、時間制限でドローイング練習するsketchdaily。</div><div class="vsaved">保存 12/24 22:47</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DfY88FWxwTE/?bqrl=MWZsMzVxaWZyeTdvZA==" data-title="クリエイター向けの参照サイト4選" data-rid="1977724753">💬 AIと話す</button>
+      </div>
+      <div class="vcard">
+        <a class="vlink" href="https://www.instagram.com/reel/DhU4kxHTyPd/?jplx=MWI3YXJtdHdlM25maA==" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://scontent-fra5-1.cdninstagram.com/v/t51.82787-15/958126005_18446503936182601_9020317434633721413_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=5M19YwUKoY0Q7kNvwEOvW7l&amp;_nc_oc=AdpacyyXg1phsp9HPFFkd7Ts-qBpHtnPQJLjd1p3h8_Jq15ENKN0qKzDoQIdn8ZUyVk&amp;_nc_zt=23&amp;_nc_ht=scontent-fra5-1.cdninstagram.com&amp;_nc_gid=FsSdeOsC1M8OJG6GJszLCA&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUEAAAA&amp;oh=00_AQXXr_b-Mpvgqg09efOLavzFCW1GxHd3WHzA_ywWwbRXxw&amp;oe=6B33078E" onerror="this.remove()"><span class="ph">Instagram</span></div>
+          <div class="vbody"><div class="vtitle">寸法を図で引ける「Dimensions.com」</div><div class="vdesc">家具・家電・乗り物・人物の寸法図と、活動に必要な空間の広さがまとまっていて、平面の検討にそのまま使える建築学生向けサイト。</div><div class="vsaved">保存 12/25 01:24</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhU4kxHTyPd/?jplx=MWI3YXJtdHdlM25maA==" data-title="寸法を図で引ける「Dimensions.com」" data-rid="1977853609">💬 AIと話す</button>
+      </div>
+      <div class="vcard">
+        <a class="vlink" href="https://www.instagram.com/reel/DdjfRd8okjj/?lqvp=eW9sbXdhNGxwbW15" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://scontent-fra3-2.cdninstagram.com/v/t51.82787-15/819002861_18584579173069158_4561662948129001942_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=111&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzIifQ%3D%3D&amp;_nc_ohc=NSJnC1UCEAoQ7kNvwGgpm7S&amp;_nc_oc=Adr_jdeg91OW8Fm9SOjvveLiZ2THZi5XdvjYyGYiA30WsLVkcSHxWoSNGYcdf5Xc-aA&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-2.cdninstagram.com&amp;_nc_gid=If-mjlP24b0Vs3fvmdJnqQ&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUILDwVChUMAAAA&amp;oh=00_AQVh1g5WfoArayrEf58r0zFjtN6Gawb-wZFAEHRaftEE_Q&amp;oe=6B330F5A" onerror="this.remove()"><span class="ph">Instagram</span></div>
+          <div class="vbody"><div class="vtitle">Photoshopだけで断面図の色を作る</div><div class="vdesc">建築断面の画像全体を、青系からピンク、緑へと切り替えていく手順。3Dレンダーを使わずに雰囲気を選べる。</div><div class="vsaved">保存 12/25 01:25</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DdjfRd8okjj/?lqvp=eW9sbXdhNGxwbW15" data-title="Photoshopだけで断面図の色を作る" data-rid="1977853717">💬 AIと話す</button>
+      </div>
+      <div class="vcard">
+        <a class="vlink" href="https://www.instagram.com/reel/DfVi6WFNRso/?lqvp=NXVhOHpzYWRrd205" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://scontent-fra3-2.cdninstagram.com/v/t51.82787-15/856658079_29580078974908852_6910731278263605683_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=5dencerWB5QQ7kNvwFcy3Fe&amp;_nc_oc=AdrH5uBHTmvQyUYyRn5bIjYGbhwPgTGR_wWJB7YFc8ZyrFRtvbYEwElJiwY8FQr6ZG0&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-2.cdninstagram.com&amp;_nc_gid=a0swWziIZRcOBYK9cFq_Xw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUMAAAA&amp;oh=00_AQWu8iefrrw1Zkg9ka_8GxTOO9Gx8itQtyDj_v4nxHoK6w&amp;oe=6B3300E9" onerror="this.remove()"><span class="ph">Instagram</span></div>
+          <div class="vbody"><div class="vtitle">Photoshopの点描エフェクト</div><div class="vdesc">スマートオブジェクト化→ピクセレート「ポインテライズ」をセルサイズ5→しきい値の調整レイヤー→紙の質感を重ねる、の4段。</div><div class="vsaved">保存 12/25 01:26</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DfVi6WFNRso/?lqvp=NXVhOHpzYWRrd205" data-title="Photoshopの点描エフェクト" data-rid="1977857903">💬 AIと話す</button>
+      </div>
+      <div class="vcard">
+        <a class="vlink" href="https://www.instagram.com/reel/DhTEVjHhEll/?jplx=ZHVjNXo3OHZxYjRo" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t15.5256-10/982611799_1847990023179098_6813741891978775271_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=sBc6twDgBbAQ7kNvwEBHLjb&amp;_nc_oc=AdqZTUIrDmciA5n2Soz_zeSy4aoSc8hHso7Q6IBUzDp9c-wXHI12sGKxG50rfEYMlvk&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-1.cdninstagram.com&amp;_nc_gid=XV0rg83d4nls7JZQnmfN6w&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUKAAAA&amp;oh=00_AQVctm8zUOS7c9bjSP38MoqCo4pCguTtOn2uvxvxzhDhVg&amp;oe=6B331235" onerror="this.remove()"><span class="ph">Instagram</span></div>
+          <div class="vbody"><div class="vtitle">松のブラシで埋めるアイソメの森</div><div class="vdesc">線画の地形と建物に色を重ね、自作の松ブラシを複製して森にするタイムラプス。断面や立面の植栽にも使える。</div><div class="vsaved">保存 12/25 01:27</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhTEVjHhEll/?jplx=ZHVjNXo3OHZxYjRo" data-title="松のブラシで埋めるアイソメの森" data-rid="1977858187">💬 AIと話す</button>
+      </div>
+    </div>
+
+    <footer>毎朝の同期で自動生成 ｜ katut-brain<!-- run-timing schema=v2 status=complete target=2026-12-24 run_id=ea5287e7 saves=17 step1_s=7 step2_s=15 step2_5_s=67 step3_s=6 step4_s=308 step4_5_s=51 step5_s=0 step7_s=1 total_s=455 -->
+</footer>
+  </div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>
