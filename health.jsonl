@@ -635,3 +635,13 @@
 {"ts": "2026-12-24T01:52:34+00:00", "env": "gha", "kind": "canary", "channel": "threads", "method": "og_meta", "ok": true, "ms": 638, "error": ""}
 {"ts": "2026-12-24T01:52:34+00:00", "env": "gha", "kind": "canary", "channel": "web", "method": "web_direct", "ok": true, "ms": 34, "error": ""}
 {"ts": "2026-12-24T01:52:35+00:00", "env": "gha", "kind": "canary", "channel": "web", "method": "web_jina", "ok": true, "ms": 1015, "error": ""}
+{"ts": "2026-12-24T13:12:02+00:00", "env": "gha", "kind": "canary", "channel": "x_post", "method": "x_grokbot", "ok": true, "ms": 26295, "error": ""}
+{"ts": "2026-12-24T13:12:02+00:00", "env": "gha", "kind": "canary", "channel": "x_post", "method": "x_fxtwitter", "ok": true, "ms": 62, "error": ""}
+{"ts": "2026-12-24T13:12:02+00:00", "env": "gha", "kind": "canary", "channel": "x_post", "method": "x_vxtwitter", "ok": true, "ms": 116, "error": ""}
+{"ts": "2026-12-24T13:12:02+00:00", "env": "gha", "kind": "canary", "channel": "x_post", "method": "x_publish_oembed", "ok": true, "ms": 201, "error": ""}
+{"ts": "2026-12-24T13:12:02+00:00", "env": "gha", "kind": "canary", "channel": "youtube", "method": "yt_oembed", "ok": true, "ms": 76, "error": ""}
+{"ts": "2026-12-24T13:12:02+00:00", "env": "gha", "kind": "canary", "channel": "instagram", "method": "ig_oembed", "ok": true, "ms": 404, "error": ""}
+{"ts": "2026-12-24T13:12:03+00:00", "env": "gha", "kind": "canary", "channel": "instagram", "method": "og_meta", "ok": true, "ms": 752, "error": ""}
+{"ts": "2026-12-24T13:12:04+00:00", "env": "gha", "kind": "canary", "channel": "threads", "method": "og_meta", "ok": true, "ms": 1051, "error": ""}
+{"ts": "2026-12-24T13:12:05+00:00", "env": "gha", "kind": "canary", "channel": "web", "method": "web_direct", "ok": true, "ms": 259, "error": ""}
+{"ts": "2026-12-24T13:12:05+00:00", "env": "gha", "kind": "canary", "channel": "web", "method": "web_jina", "ok": true, "ms": 413, "error": ""}
