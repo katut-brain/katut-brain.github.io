@@ -8078,5 +8078,821 @@
   "attempt_seq": 1,
   "prior_success": false,
   "unique_success": true
+ },
+ "https://www.instagram.com/reel/Dd5m7I4Ryr6/?stkn=OXQ4eThwajBxMXhn": {
+  "fetched_at": "2026-12-24T12:12:41Z",
+  "elapsed_ms": 21659,
+  "fetcher_version": "2026-12-23.1",
+  "url": "https://www.instagram.com/reel/Dd5m7I4Ryr6/?stkn=OXQ4eThwajBxMXhn",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1876058632,
+  "rid_source": "exact",
+  "text_chars": 1211,
+  "text_sha1": "f2e0cbf90ec44cdded2f9940e04af1edb07b16e6",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "動画では、音声アシスタント「Jarvis」を利用したRevitでの家具レイアウト自動化の様子が紹介されている。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_api_key",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/Dd5m7I4Ryr6?stkn=OXQ4eThwajBxMXhn",
+  "success": true,
+  "transcript_reason": "no_api_key",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/bond_ai1/status/2106250139849687188?s=12": {
+  "fetched_at": "2026-12-24T12:13:00Z",
+  "elapsed_ms": 17658,
+  "fetcher_version": "2026-12-23.1",
+  "url": "https://x.com/bond_ai1/status/2106250139849687188?s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1876138822,
+  "rid_source": "exact",
+  "text_chars": 2757,
+  "text_sha1": "1e3a44a2ca73b4306d6f4adde1be3597dd0e8b0c",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "GitHub上の「Agent Reach」というオープンソースリポジトリの紹介や機能、導入方法について、スマホの画面を通して説明している。",
+  "image_summary": "メルマガ登録者限定の「AI活用の秘宝を一挙公開 門外不出24大特典」という無料プレゼントの案内画像です。 上部には以下の特典が並んでいます。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_api_key",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/bond_ai1/status/2106250139849687188",
+  "success": true,
+  "transcript_reason": "no_api_key",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/makeai_ceo/status/2106213587966705962?s=12": {
+  "fetched_at": "2026-12-24T12:13:18Z",
+  "elapsed_ms": 16056,
+  "fetcher_version": "2026-12-23.1",
+  "url": "https://x.com/makeai_ceo/status/2106213587966705962?s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "article_body"
+  ],
+  "raindrop_id": 1876244514,
+  "rid_source": "exact",
+  "text_chars": 722,
+  "text_sha1": "554e2f1e1aa04cd01561734fe05b21c26829c3db",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "ClaudeとCodexを同時に動かせる無料アプリ「Orca」の主な機能や使い方を4つの観点から解説した動画。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_api_key",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/makeai_ceo/status/2106213587966705962",
+  "success": true,
+  "transcript_reason": "no_api_key",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/kensuu/status/2106700101444157573?s=12": {
+  "fetched_at": "2026-12-24T12:13:31Z",
+  "elapsed_ms": 12603,
+  "fetcher_version": "2026-12-23.1",
+  "url": "https://x.com/kensuu/status/2106700101444157573?s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "article_body"
+  ],
+  "raindrop_id": 1876574799,
+  "rid_source": "exact",
+  "text_chars": 358,
+  "text_sha1": "ed7dd73614fcdef84f5f0c73ef8212c7b6c4d08f",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "ポッドキャスト制作のワークフロー管理画面が映されており、音声起こしやライティングなどの工程ごとのタスク状況や予算が視覚的に表現されている。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_api_key",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/kensuu/status/2106700101444157573",
+  "success": true,
+  "transcript_reason": "no_api_key",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/ut_codex/status/2106643075905048745?s=12": {
+  "fetched_at": "2026-12-24T12:13:48Z",
+  "elapsed_ms": 15338,
+  "fetcher_version": "2026-12-23.1",
+  "url": "https://x.com/ut_codex/status/2106643075905048745?s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1876577832,
+  "rid_source": "exact",
+  "text_chars": 773,
+  "text_sha1": "1b3b6240fd94ce6580f80423deb93c87370fd5a4",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "動画には、「続きが気になって止まらないアニメ TOP3」というタイトルでランキング形式のアニメ紹介ショート動画が映っています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_api_key",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/ut_codex/status/2106643075905048745",
+  "success": true,
+  "transcript_reason": "no_api_key",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/tetumemo/status/2107627471566942477?s=12": {
+  "fetched_at": "2026-12-24T12:14:28Z",
+  "elapsed_ms": 38981,
+  "fetcher_version": "2026-12-23.1",
+  "url": "https://x.com/tetumemo/status/2107627471566942477?s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1879583924,
+  "rid_source": "exact",
+  "text_chars": 2659,
+  "text_sha1": "255e249da742a6231909f67522dc5b9c337557a7",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "動画では、ClaudeとGoogle Workspaceの連携機能を利用してスライドを自動生成する様子が紹介されている。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_api_key",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/tetumemo/status/2107627471566942477",
+  "success": true,
+  "transcript_reason": "no_api_key",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DeFPdZ8zQwY/": {
+  "fetched_at": "2026-12-24T12:17:44Z",
+  "elapsed_ms": 30981,
+  "fetcher_version": "2026-12-23.1",
+  "url": "https://www.instagram.com/reel/DeFPdZ8zQwY/",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1879531600,
+  "rid_source": "exact",
+  "text_chars": 200,
+  "text_sha1": "150e2fd3049b8dda944739c38122b4e78dc3e8c2",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "CADソフトウェア上で3Dモデルが作成・編集される様子。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_api_key",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DeFPdZ8zQwY",
+  "success": true,
+  "transcript_reason": "no_api_key",
+  "attempt_seq": 2,
+  "prior_success": true,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DeGWjL5zCUl/": {
+  "fetched_at": "2026-12-24T12:15:08Z",
+  "elapsed_ms": 17414,
+  "fetcher_version": "2026-12-23.1",
+  "url": "https://www.instagram.com/reel/DeGWjL5zCUl/",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1879663089,
+  "rid_source": "exact",
+  "text_chars": 679,
+  "text_sha1": "6db66aa3638c091948b41315f75b0ac1e0484349",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "AIコードエディタ「Claude Code」をより効率的に使うための4つの必須プラグインとその特徴を日本語で紹介しています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_api_key",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DeGWjL5zCUl",
+  "success": true,
+  "transcript_reason": "no_api_key",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DeJSmTdBPkV/": {
+  "fetched_at": "2026-12-24T12:15:31Z",
+  "elapsed_ms": 20675,
+  "fetcher_version": "2026-12-23.1",
+  "url": "https://www.instagram.com/reel/DeJSmTdBPkV/",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1879664790,
+  "rid_source": "exact",
+  "text_chars": 1320,
+  "text_sha1": "5a5eb9b0c99d0f8715e96b93a5631378bff5c949",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "「Revit x Jarvis」を用いたIllustratorとPhotoshopの自動化ワークフローの実演を映している。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_api_key",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DeJSmTdBPkV",
+  "success": true,
+  "transcript_reason": "no_api_key",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DeOTBKBRfh1/": {
+  "fetched_at": "2026-12-24T12:15:52Z",
+  "elapsed_ms": 18992,
+  "fetcher_version": "2026-12-23.1",
+  "url": "https://www.instagram.com/reel/DeOTBKBRfh1/",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1880607713,
+  "rid_source": "exact",
+  "text_chars": 1464,
+  "text_sha1": "eedf903e1c554459553e184e1e3bb526415467ba",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "Claude、Rhino、Adobe Illustratorを使って、CADなどの図面データを自動で整理・加工してプレゼン資料用に仕上げる手順を解説している。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_api_key",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DeOTBKBRfh1",
+  "success": true,
+  "transcript_reason": "no_api_key",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DeRlbzwC2ys/?cplk=cDZhMHRzZDR4ODcw": {
+  "fetched_at": "2026-12-24T12:18:08Z",
+  "elapsed_ms": 888,
+  "fetcher_version": "2026-12-23.1",
+  "url": "https://www.instagram.com/reel/DeRlbzwC2ys/?cplk=cDZhMHRzZDR4ODcw",
+  "route": "instagram",
+  "ok": false,
+  "http_status": null,
+  "depth": "none",
+  "missing": [
+   "fetch_failed"
+  ],
+  "raindrop_id": 1883281375,
+  "rid_source": "exact",
+  "text_chars": 0,
+  "text_sha1": "",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "og:meta無し（JS殻/ログイン壁の可能性）",
+  "fail_reason": "instagram_no_og_meta",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DeRlbzwC2ys?cplk=cDZhMHRzZDR4ODcw",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://www.instagram.com/reel/DeToSP9AwFv/?srtk=MTM4NXpweTFhc3c5dg==": {
+  "fetched_at": "2026-12-24T12:16:19Z",
+  "elapsed_ms": 19617,
+  "fetcher_version": "2026-12-23.1",
+  "url": "https://www.instagram.com/reel/DeToSP9AwFv/?srtk=MTM4NXpweTFhc3c5dg==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1884867950,
+  "rid_source": "exact",
+  "text_chars": 615,
+  "text_sha1": "e817248a4cd1ba7b3ebad216b0bed78937295e8f",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "Unlayered Slicerを使った3Dプリンターでの非平面プリントの設定方法と手順を解説しています。 Unlayered Slicerをダウンロードして起動し、プリンターを追加します。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_api_key",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DeToSP9AwFv?srtk=MTM4NXpweTFhc3c5dg==",
+  "success": true,
+  "transcript_reason": "no_api_key",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
  }
 }
