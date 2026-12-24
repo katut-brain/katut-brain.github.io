@@ -50,7 +50,7 @@ def _clear_grokbot_env():
 _clear_grokbot_env()
 
 TWEET = {"tweet": {"text": "hello from fxtwitter", "author": {"screen_name": "u"}, "created_at": "d"}}
-SYND = {"text": "hello from syndication", "user": {"screen_name": "u"}, "created_at": "d"}
+VX = {"text": "hello from vxtwitter", "user_screen_name": "u", "date": "d"}
 URL = "https://x.com/u/status/123456789"
 
 
@@ -84,25 +84,33 @@ class ChainTest(unittest.TestCase):
 
     def test_failover_to_next_method(self):
         fc.http_get = fake_http({"api.fxtwitter.com": (503, ""),
-                                 "syndication.twimg.com": (200, json.dumps(SYND))})
+                                 "api.vxtwitter.com": (200, json.dumps(VX))})
         out = fc.fetch(URL)
         self.assertTrue(out["ok"])
-        self.assertEqual(out["method"], "x_syndication")
-        self.assertEqual([t["method"] for t in out["tried"]], ["x_fxtwitter", "x_syndication"])
+        self.assertEqual(out["method"], "x_vxtwitter")
+        self.assertEqual([t["method"] for t in out["tried"]], ["x_fxtwitter", "x_vxtwitter"])
         self.assertFalse(out["tried"][0]["ok"])
 
     def test_empty_body_counts_as_failure(self):
         # 200 でも本文が空なら「取れた」と数えない
         empty = {"tweet": {"text": "", "author": {}, "created_at": ""}}
         fc.http_get = fake_http({"api.fxtwitter.com": (200, json.dumps(empty)),
-                                 "syndication.twimg.com": (200, json.dumps(SYND))})
-        self.assertEqual(fc.fetch(URL)["method"], "x_syndication")
+                                 "api.vxtwitter.com": (200, json.dumps(VX))})
+        self.assertEqual(fc.fetch(URL)["method"], "x_vxtwitter")
+
+    def test_syndication_kept_but_not_in_order(self):
+        # 2026-12-24 に順番から外した（HTTP 403 が続くため）。相手が戻ったときに足せるよう、関数は動くまま残す
+        self.assertNotIn("x_syndication", fc.load_registry()["x_post"]["methods"])
+        fc.http_get = fake_http({"syndication.twimg.com": (200, json.dumps({"text": "s", "user": {"screen_name": "u"}}))})
+        self.assertEqual(fc.run_method("x_syndication", URL)["text"], "s")
+        fc.http_get = fake_http({"syndication.twimg.com": (403, "")})
+        self.assertRaises(fc.FetchError, fc.run_method, "x_syndication", URL)
 
     def test_all_fail_reports_every_attempt(self):
         fc.http_get = fake_http({})
         out = fc.fetch(URL)
         self.assertFalse(out["ok"])
-        self.assertEqual(len(out["tried"]), 3)
+        self.assertEqual(len(out["tried"]), 2)
 
     def test_demote_after_three_failures_then_recover(self):
         cfg = fc.load_registry()["x_post"]
@@ -129,10 +137,9 @@ class ChainTest(unittest.TestCase):
         os.environ["FETCHCHAIN_ENV"] = "gha"
         try:
             fc.http_get = fake_http({"api.fxtwitter.com": (503, ""),
-                                     "syndication.twimg.com": (200, json.dumps({"text": "just setting up my twttr"})),
                                      "api.vxtwitter.com": (200, json.dumps({"text": "just setting up my twttr"}))})
             out = fc.fetch(URL)
-            self.assertEqual(out["method"], "x_syndication")
+            self.assertEqual(out["method"], "x_vxtwitter")
             self.assertNotIn("x_fxtwitter", [t["method"] for t in out["tried"]])
             rep = fc.canary()
             x = rep["channels"]["x_post"]
@@ -200,13 +207,12 @@ class ChainTest(unittest.TestCase):
     def test_canary_flags_wrong_content(self):
         # 取れたが期待する文字列が無い（ページが別物に変わった等）→ 失敗扱い
         fc.http_get = fake_http({"api.fxtwitter.com": (200, json.dumps(TWEET)),
-                                 "syndication.twimg.com": (200, json.dumps(SYND)),
                                  "api.vxtwitter.com": (200, json.dumps({"text": "other"})),
                                  "youtube.com/oembed": (200, json.dumps({"title": "Never Gonna Give You Up"})),
                                  "en.wikipedia.org": (200, "<title>x</title>" + "web scraping " * 40),
                                  "r.jina.ai": (200, "Title: t\n" + "web scraping " * 40)})
         rep = fc.canary()
-        self.assertEqual(rep["channels"]["x_post"]["level"], "down")  # 期待文字列が3つとも無い
+        self.assertEqual(rep["channels"]["x_post"]["level"], "down")  # 期待文字列が2つとも無い
         self.assertEqual(rep["channels"]["youtube"]["level"], "ok")
         self.assertEqual(rep["channels"]["web"]["level"], "ok")
 

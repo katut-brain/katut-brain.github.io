@@ -14,7 +14,7 @@ python -m unittest test_fetchchain test_vet
 
 | 系統 | 手段（優先順） | 取れるもの |
 |---|---|---|
-| x_post | x_fxtwitter → x_syndication → x_vxtwitter | 本文・日時・投稿者・生データ（fxtwitter は画像・引用・X Article の本文も） |
+| x_post | x_fxtwitter → x_vxtwitter | 本文・日時・投稿者・生データ（fxtwitter は画像・引用・X Article の本文も） |
 | youtube | yt_dlp_subs → yt_oembed | 字幕（元の言語を優先）・題名・投稿者・日付／題名と投稿者だけ |
 | instagram | ig_oembed → og_meta | キャプション・投稿者・投稿日時（media_id から）／og:description |
 | threads | og_meta | og:description（本文の頭） |
@@ -54,6 +54,7 @@ python vet.py <パッケージ.whl か展開済みフォルダ>   # 終了コー
 - **安全の保証ではない**: 実行時に組み立てるコード・後から落とすコード・バイナリの中身・依存パッケージは見えない
 
 ## 既知の限界
+- `x_syndication`（cdn.syndication.twimg.com）は 2026-12-24 に順番から外した。12/19 から GitHub Actions で毎回 HTTP 403、12/24 に PC からも 403。関数は `fetchchain.py` に残してあり、相手が戻ったら `sources.json` の `x_post` の `methods` に足せば使える（夜間の `fetch_content.py` は自前で syndication を先に試し、だめなら fetch-chain に回すので、この変更の影響を受けない）
 - 見本の投稿が消えると、その系統は全滅の誤報になる（見本を差し替える）
 - ログインが要る取得（X の検索・Reddit・Instagram のカルーセルの2枚目以降）は対象外。PC の会話では、全部だめなときに会話の本体が本人の Chrome で「読むだけ」で開く（sns-fetcher の指示文）
 - Instagram の年齢制限アカウントは本文が取れない（日時だけ）
