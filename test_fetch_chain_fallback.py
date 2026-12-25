@@ -147,6 +147,61 @@ class FallbackTest(unittest.TestCase):
         self.assertEqual((r["ok"], r["fail_reason"], r["fetch_chain_tried"]),
                          (False, "x_syndication_http_503", "error:KeyError"))
 
+    def run_links(self, text, facets, quote=None, linked=None):
+        """リンクを辿る段まで通し、(結果, 展開した t.co) を返す。リンク先の取得は偽。"""
+        tw = {"text": "本文", "raw_text": {"text": text, "facets": facets}, "author": {"name": "N", "screen_name": "h"},
+              "created_timestamp": 1790812800}
+        if quote is not None:
+            tw["quote"] = quote
+        opened = []
+        with patch("fetch_content._get", return_value=(403, "")), \
+             patch.object(fc, "http_get", chain_http({"api.fxtwitter.com": (200, json.dumps({"tweet": tw}))})), \
+             patch.object(fc, "_check_public", lambda url: None), \
+             patch("fetch_content._expand_tco", side_effect=lambda u, *a: (opened.append(u), "https://example.com/x")[1]), \
+             patch("fetch_content._fetch_x_embedded_link", return_value=linked):
+            r = fetch_content.fetch_x(URL, follow_links=True)
+        self.assertTrue(r["ok"])
+        return r, opened
+
+    MEDIA = {"type": "media", "original": "https://t.co/pic1", "replacement": "https://x.com/h/status/123/photo/1"}
+    QLINK = {"type": "url", "original": "https://t.co/quo1", "replacement": "https://x.com/q/status/456"}
+    OUTSIDE = {"type": "url", "original": "https://t.co/art1", "replacement": "https://example.com/x"}
+    QUOTE = {"id": "456", "url": "https://x.com/q/status/456", "text": "引用元の本文", "author": {"screen_name": "q"}}
+
+    def test_own_media_and_quote_links_are_not_articles(self):
+        r, opened = self.run_links("本文 https://t.co/quo1 https://t.co/pic1", [self.MEDIA, self.QLINK], self.QUOTE)
+        self.assertEqual(opened, [])
+        self.assertEqual((r["depth"], r["missing"]), ("full", []))
+        self.assertIn("引用元の本文", r["text"])
+
+    def test_outside_link_is_still_followed_and_still_flagged(self):
+        r, opened = self.run_links("本文 https://t.co/pic1 https://t.co/art1", [self.MEDIA, self.OUTSIDE])
+        self.assertEqual(opened, ["https://t.co/art1"])
+        self.assertEqual((r["depth"], r["missing"]), ("partial", ["article_body"]))   # 本当の欠けは残す
+        r, _ = self.run_links("本文 https://t.co/pic1 https://t.co/art1", [self.MEDIA, self.OUTSIDE],
+                              linked={"label": "記事本文", "title": "", "text": "記事の中身"})
+        self.assertEqual((r["depth"], r["missing"]), ("full", []))
+        self.assertIn("記事の中身", r["text"])
+
+    def test_x_links_whose_content_we_lack_are_still_followed(self):
+        text = "本文 https://t.co/quo1"
+        for q in (None, {"id": "456"}, dict(self.QUOTE, id="789"), dict(self.QUOTE, article={"title": "長い記事"})):
+            r, opened = self.run_links(text, [self.QLINK], q)
+            self.assertEqual((opened, r["missing"]), (["https://t.co/quo1"], ["article_body"]), q)
+
+    def test_text_right_after_a_link_is_not_part_of_it(self):
+        r, opened = self.run_links("資料（https://t.co/art1）。続きの本文 https://t.co/pic1、おわり", [self.MEDIA, self.OUTSIDE],
+                                   linked={"label": "記事本文", "title": "", "text": "記事の中身"})
+        self.assertEqual((opened, r["missing"]), (["https://t.co/art1"], []))
+        _, opened = self.run_links("資料 https://t.co/art1続きの本文", [self.OUTSIDE])
+        self.assertEqual(opened, ["https://t.co/art1"])
+
+    def test_odd_facets_change_nothing(self):
+        for facets in (None, 5, "x", [None, 3, {}, {"type": "media"}, {"type": "media", "original": 7},
+                                      {"type": "url", "original": "https://t.co/pic1", "replacement": []}]):
+            r, opened = self.run_links("本文 https://t.co/pic1", facets, self.QUOTE)
+            self.assertEqual((opened, r["missing"]), (["https://t.co/pic1"], ["article_body"]), facets)
+
     def test_no_fallback_when_time_is_short(self):
         with patch("fetch_content._remaining", return_value=30):
             r, _ = self.run_x((503, ""), {"api.fxtwitter.com": (200, json.dumps(FX))})

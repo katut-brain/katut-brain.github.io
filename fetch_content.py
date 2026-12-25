@@ -1028,6 +1028,31 @@ def _str(v):
     return v if isinstance(v, str) else ""
 
 
+_TCO_RE = re.compile(r"https://t\.co/[A-Za-z0-9]+")
+
+
+def _non_article_tco(raw_text, quoted):
+    """fxtwitter の raw_text.facets から、辿らなくてよい t.co を集める。
+    投稿自身の写真・動画（中身は media で取れている）と、中身を取れた引用元へのリンク。
+    外の記事と同じに辿ると、読めずに article_body の欠けが誤って付き、無駄な取り直しになる（2026-12-25）。
+    引用元が X Article のときは本文が別に要るので外さない。形が想定外なら何も外さない（従来どおり辿る）。"""
+    facets = raw_text.get("facets")
+    qid = ""
+    if isinstance(quoted, dict) and not quoted.get("article") and _normalize_quote(quoted):
+        qid = str(quoted.get("id") or "")
+    out = set()
+    for f in facets if isinstance(facets, list) else []:
+        if not isinstance(f, dict):
+            continue
+        m = _TCO_RE.match(_str(f.get("original")))
+        if not m:
+            continue
+        st = re.search(r"/status/(\d+)", _str(f.get("replacement")))
+        if f.get("type") == "media" or (f.get("type") == "url" and qid and st and st.group(1) == qid):
+            out.add(m.group(0))
+    return out
+
+
 def _chain_tweet_inner(url):
     from fetch_chain import fetchchain as _fc
     out = _fc.fetch(url, exclude=("x_syndication", "x_grokbot"))
@@ -1054,7 +1079,7 @@ def _chain_tweet_inner(url):
         quoted = t.get("quote") if isinstance(t.get("quote"), dict) else t.get("quoted_tweet")
         out_d = {"text": text, "user": {"name": _str(a.get("name")), "screen_name": _str(a.get("screen_name"))},
                  "created_at": _iso_from_epoch(t.get("created_timestamp")), "favorite_count": t.get("likes"),
-                 "mediaDetails": md}
+                 "mediaDetails": md, "non_article_tco": _non_article_tco(rt, quoted)}
         if isinstance(quoted, dict):
             out_d["quoted_tweet"] = quoted
         return out_d, tried
@@ -1287,7 +1312,9 @@ def _fetch_x_impl(url, follow_links=True, understand_video=True, deadline=None, 
     article_label = "記事本文"
     depth = "full"
     missing = []
-    tco_matches = re.findall(r"https://t\.co/\S+", tweet_text) if follow_links else []
+    # 直後に「）。」や本文が続いても、リンクだけを切り出す（\S+ だと続きまで含めて展開に失敗していた）
+    not_article = d.get("non_article_tco") or ()   # fxtwitter で取れたときだけ入る
+    tco_matches = [x for x in _TCO_RE.findall(tweet_text) if x not in not_article] if follow_links else []
     if tco_matches:
         try:
             # 全リンクを展開し、X Articleへのリンクが(先頭以外にあっても)無いか優先的に探す
@@ -2249,7 +2276,7 @@ def fetch_web(url):
 # ---------- ディスパッチャ ----------
 # 取得ロジックを変えたら上げる。過去の取得結果が「どの版で取られたか」を
 # 後から判別できるようにするための版番号。
-FETCHER_VERSION = "2026-12-23.1"
+FETCHER_VERSION = "2026-12-25.1"
 
 
 # ---------- rid解決（captures.json との逆引き） ----------
