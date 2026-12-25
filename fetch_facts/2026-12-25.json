@@ -1,0 +1,275 @@
+{
+ "https://www.instagram.com/reel/DglkrybpyGx/?bqrl=MWVpemx2dWJrMGptZQ==": {
+  "fetched_at": "2026-12-25T14:55:27Z",
+  "elapsed_ms": 18635,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DglkrybpyGx/?bqrl=MWVpemx2dWJrMGptZQ==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1978367570,
+  "rid_source": "exact",
+  "text_chars": 255,
+  "text_sha1": "ef0c5cf7e98f2288ec9fd2c1c7a5f044319d26d8",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "建築図面のデザインが、photoshopを使ってどんどん完成していく様子が映されている。 初めに背景の色を合わせるため、画像を配置して不透明度を調整している。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "fail",
+    "reason": "http_403",
+    "flagged": 0,
+    "duration_s": 45
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DglkrybpyGx?bqrl=MWVpemx2dWJrMGptZQ==",
+  "success": true,
+  "transcript_reason": "http_403",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/p/DgyBCdkAh__/?knvt=MXU5ejR1anBnNG5odQ==": {
+  "fetched_at": "2026-12-25T14:55:32Z",
+  "elapsed_ms": 4059,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/p/DgyBCdkAh__/?knvt=MXU5ejR1anBnNG5odQ==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "shallow",
+  "missing": [
+   "visual_content",
+   "audio_content"
+  ],
+  "raindrop_id": 1978373846,
+  "rid_source": "exact",
+  "text_chars": 174,
+  "text_sha1": "e0dea1f99dfbef2c7aae7d78fa7c7b1e1e85c077",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "not_understood"
+   }
+  },
+  "unique_url": "https://instagram.com/p/DgyBCdkAh__?knvt=MXU5ejR1anBnNG5odQ==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/kotohibi_3d/status/2136350596752085348?M5=fXbO2qNj1vxxrso01Ok&s=12": {
+  "fetched_at": "2026-12-25T14:55:51Z",
+  "elapsed_ms": 18515,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/kotohibi_3d/status/2136350596752085348?M5=fXbO2qNj1vxxrso01Ok&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1978688883,
+  "rid_source": "exact",
+  "text_chars": 2665,
+  "text_sha1": "a9a58dc859ce965b427714128637d50acf0db5da",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 2,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "横浜市の港北ジャンクションの高架下を対象として、360度カメラを用いた点群データから3Dモデルを作成し、Three.jsを用いてWebブラウザ上で動作させる一連の制作プロセスを分かりやすく解説している…",
+  "image_summary": "高架橋周辺の道路や歩道、駐車場の風景が様々なアングルで写されており、車窓や歩行視点からの街並みの様子を伝えている。",
+  "image_reason": "",
+  "image_read": 2,
+  "image_total": 2,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "fail",
+    "reason": "http_403",
+    "flagged": 0,
+    "duration_s": 75
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/kotohibi_3d/status/2136350596752085348?M5=fXbO2qNj1vxxrso01Ok",
+  "success": true,
+  "transcript_reason": "http_403",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/tanabe_fragm/status/2136006024939413684?EC=hxN7ZypJDy-rx25exPg&s=12": {
+  "fetched_at": "2026-12-25T14:56:17Z",
+  "elapsed_ms": 24181,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/tanabe_fragm/status/2136006024939413684?EC=hxN7ZypJDy-rx25exPg&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1978739421,
+  "rid_source": "exact",
+  "text_chars": 1091,
+  "text_sha1": "aae0af0ba49ead1c0ffd3fa3c059362458fc0dab",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "カメラも動画生成AIも使わず、AIが書いたプログラムで制作した映像の作り方を7つの手順で説明している動画。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "fail",
+    "reason": "http_403",
+    "flagged": 0,
+    "duration_s": 108
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/tanabe_fragm/status/2136006024939413684?EC=hxN7ZypJDy-rx25exPg",
+  "success": true,
+  "transcript_reason": "http_403",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ }
+}

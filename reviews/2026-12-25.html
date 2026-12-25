@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-25 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2026-12-25 の振り返り</h1>
+  <div class="meta">「本物らしさ」をどう組み立てるか：建築の絵づくりと、Opus 5.6でコードから作る3D・映像（4件）</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>4件に通じるのは、完成した一枚の裏にある「重ね方」への関心だ。テルメ・ヴァルスの図面は画像の不透明度と影を少しずつ積み、実写風の映像は形・汚れ・光を順に積み、港北JCTは点群から写真照合まで段階を踏む。手で描くか、AIに書かせるかが違っても、説得力は工程の設計から生まれるという含意がある。</p>
+    <p>午前は建築を「どう見せるか」、夜は現実の風景を「どう再現するか」に寄った。作り方の解説が中心で、「作りたい」軸が動いた日と読める。Opus 5.6と3Dへの関心は昨日から2日続いている。</p>
+    <ul class="pts">
+      <li><b>絵の空気</b>：図面もパースも、植栽・水・光といった建物以外の要素が場の印象を決めるという含意がある</li>
+      <li><b>AIの3D・映像</b>：見本や現地の点群のような「照合先」を先に用意する手順が、二つの事例に共通する</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>写真と見分けがつかない再現が半日でできるとき、建築の絵に残すべき「あえて写実にしない部分」はどこだろう？</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">AIに作らせる3Dの検証</div>
+    <ul class="ilist">
+      <li><a href="https://roo.beehiiv.com/p/opus-5-6-blender" target="_blank" rel="noopener"><b>Opus 5.6 Blender Test: What It Built and What It Got Wrong</b></a> <span>→ 机の小景を作らせた試験では、照明や材質は良い一方、葉が鉢から浮き、カメラが照明の傘を切った。レンダリングを見て直す往復を指示に組み込むのが要点。</span></li>
+    </ul>
+    <div class="ntag">建築ビジュアルとAI</div>
+    <ul class="ilist">
+      <li><a href="https://www.architectmagazine.com/technology/how-ai-is-reshaping-architectural-visualization-workflows-in-2026" target="_blank" rel="noopener"><b>How AI Is Reshaping Architectural Visualization Workflows in 2026</b></a> <span>→ 仕上げの反復作業がAIに移り、ビジュアルは最終成果物より検討と説明の道具になるという見立て（Chaos社の提供記事なので割り引いて読みたい）。</span></li>
+    </ul>
+  </section>
+
+  <h2>🏛 建築の絵づくり（2件）</h2>
+  <div class="cards">
+      <div class="vcard">
+        <a class="vlink" href="https://www.instagram.com/reel/DglkrybpyGx/?bqrl=MWVpemx2dWJrMGptZQ==" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://scontent-fra5-1.cdninstagram.com/v/t15.5256-10/906130126_1952011246165648_3931999954036684779_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=HgxfP_Aju5MQ7kNvwF2psJu&amp;_nc_oc=AdpH4VWgGKUuC-oQqqUXwQrbUCHkfJY7tnEpTiJR3HOuWHtiMmItbN7HAW1JYZgm7Ig&amp;_nc_zt=23&amp;_nc_ht=scontent-fra5-1.cdninstagram.com&amp;_nc_gid=uyBrglpb_4EZgAETmoOJjA&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUKAAAA&amp;oh=00_AQULQkpVAgI07Ba-p7zPkrgNHEHhqlTPTUu8Nzf6yASoxg&amp;oe=6B3393D8" onerror="this.remove()"><span class="ph">Instagram</span></div>
+          <div class="vbody"><div class="vtitle">ツムトアの「テルメ・ヴァルス」を描く建築図面</div><div class="vdesc">背景色に合わせて画像を重ね、不透明度を調整しながら水や山、草木を足していく。黄色の地と影で奥行きが出るまでを追うPhotoshopの制作過程。</div><div class="vsaved">保存 12/25 10:28</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DglkrybpyGx/?bqrl=MWVpemx2dWJrMGptZQ==" data-title="ツムトアの「テルメ・ヴァルス」を描く建築図面" data-rid="1978367570">💬 AIと話す</button>
+      </div>
+      <div class="vcard">
+        <a class="vlink" href="https://www.instagram.com/p/DgyBCdkAh__/?knvt=MXU5ejR1anBnNG5odQ==" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://scontent-lhr11-1.cdninstagram.com/v/t51.82787-15/942003304_18049664501830422_8095254226831431182_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=107&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=N-3aJhBSqMEQ7kNvwGH6JN2&amp;_nc_oc=AdpEzdstfMLyaWPIcgJ-Hrr2V9Ip9ooGKOVGxcFyadzDnDuljGEXxfhuGXjWsfmvGRI&amp;_nc_zt=23&amp;_nc_ht=scontent-lhr11-1.cdninstagram.com&amp;_nc_gid=eVxXNAYqabEazEeoGEGklQ&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlFBUKLDwVChUKAAAA&amp;oh=00_AQWWhAdfp3TGAQmz279AYAInoLD_YshmbldeUn9tpdzqTg&amp;oe=6B339CBF" onerror="this.remove()"><span class="ph">Instagram</span></div>
+          <div class="vbody"><div class="vtitle">Cappture：オークランド Grey Lynn の計画の宣伝用ビジュアル</div><div class="vdesc">@thedevelopmentcollective 設計の計画を可視化した一枚。サムネイルでは赤褐色の縦張り外壁の2階建てに、植栽と水盤、屋外暖炉、夕方の光が添えられている。</div><div class="vsaved">保存 12/25 10:45</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/p/DgyBCdkAh__/?knvt=MXU5ejR1anBnNG5odQ==" data-title="Cappture：オークランド Grey Lynn の計画の宣伝用ビジュアル" data-rid="1978373846">💬 AIと話す</button>
+      </div>
+  </div>
+
+  <h2>🤖 AIで作る3D・映像（2件）</h2>
+  <div class="cards">
+      <div class="vcard">
+        <a class="vlink" href="https://x.com/kotohibi_3d/status/2136350596752085348?M5=fXbO2qNj1vxxrso01Ok&amp;s=12" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://jf.x.com/images/media-preview/2136350596752085348" onerror="this.remove()"><span class="ph">X</span></div>
+          <div class="vbody"><div class="vtitle">港北JCTをOpus 5.6で広域モデリングし直す</div><div class="vdesc">「制限時間は無いのでフォトリアルに」と指定し、12時間ほど作業を継続中。引用元の動画は、OSMO360の撮影→COLMAPの点群→Blenderでの生成→写真との照合→Three.js書き出しまでの8段階を見せる。</div><div class="vsaved">保存 12/25 20:39</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/kotohibi_3d/status/2136350596752085348?M5=fXbO2qNj1vxxrso01Ok&amp;s=12" data-title="港北JCTをOpus 5.6で広域モデリングし直す" data-rid="1978688883">💬 AIと話す</button>
+      </div>
+      <div class="vcard">
+        <a class="vlink" href="https://x.com/tanabe_fragm/status/2136006024939413684?EC=hxN7ZypJDy-rx25exPg&amp;s=12" target="_blank" rel="noopener">
+          <div class="thumb"><img src="https://jf.x.com/images/media-preview/2136006024939413684" onerror="this.remove()"><span class="ph">X</span></div>
+          <div class="vbody"><div class="vtitle">Opus 5.6で実写風の映像を作る7手順</div><div class="vdesc">カメラも動画生成AIも使わず、プログラムで作る解説。画像AIで見本を1枚決め、形・汚れと雨粒1万以上・2色の光を重ね、360枚を書き出して音も計算で付ける。引用元によると制作は約3時間。</div><div class="vsaved">保存 12/25 22:11</div></div>
+        </a>
+        <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/tanabe_fragm/status/2136006024939413684?EC=hxN7ZypJDy-rx25exPg&amp;s=12" data-title="Opus 5.6で実写風の映像を作る7手順" data-rid="1978739421">💬 AIと話す</button>
+      </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain<!-- run-timing schema=v2 status=complete target=2026-12-25 run_id=906ba54a saves=4 step1_s=8 step2_s=14 step2_5_s=2 step3_s=3 step4_s=79 step4_5_s=44 step5_s=0 step7_s=5 total_s=155 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+   var url = btn.getAttribute('data-url');
+   var title = btn.getAttribute('data-title');
+   var rid = btn.getAttribute('data-rid');
+   var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+   var workdir = 'C:\\Users\\katut';
+   var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+   var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+     'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+     bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+     'あればそのノートに今回の深掘り内容を追記する。' +
+     'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+     '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+   var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+   location.href = link;
+ }
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>
