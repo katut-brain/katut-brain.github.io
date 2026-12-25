@@ -271,5 +271,891 @@
   "attempt_seq": 1,
   "prior_success": false,
   "unique_success": true
+ },
+ "https://www.instagram.com/reel/DfWpyNQMEfn/?rpxt=ZWV2b2NtOXk5d2Vo": {
+  "fetched_at": "2026-12-25T19:10:46Z",
+  "elapsed_ms": 16611,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DfWpyNQMEfn/?rpxt=ZWV2b2NtOXk5d2Vo",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1915542460,
+  "rid_source": "exact",
+  "text_chars": 719,
+  "text_sha1": "238ef6d733d84b483f9e7136067f7e780aeae0d9",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "有料のサブスクリプションアプリを自分で無料で作成できるClaudeのスキル「レプリカ」が紹介されています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "fail",
+    "reason": "http_403",
+    "flagged": 0,
+    "duration_s": 39
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DfWpyNQMEfn?rpxt=ZWV2b2NtOXk5d2Vo",
+  "success": true,
+  "transcript_reason": "http_403",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/hukugyootaku/status/2119779942770880813?a=e3gw6AREMKeiDDcWlK4&s=12": {
+  "fetched_at": "2026-12-25T19:10:54Z",
+  "elapsed_ms": 8042,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/hukugyootaku/status/2119779942770880813?a=e3gw6AREMKeiDDcWlK4&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1921500334,
+  "rid_source": "exact",
+  "text_chars": 11462,
+  "text_sha1": "147731f54683cbe9d8342cf0e87738f9ba1b6846",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "SNS投稿に添付された1枚目の画像で、2027年に株価1.5倍から3倍以上を狙う日本株・米国株の30銘柄発掘を目的としたリサーチ専門チームのマスタープロンプトを表示しています。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 5,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/hukugyootaku/status/2119779942770880813?a=e3gw6AREMKeiDDcWlK4",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/fukku_ai_bd/status/2119205754641215545?a=DzTL-aptI7CgkjLOKgc&s=12": {
+  "fetched_at": "2026-12-25T19:11:12Z",
+  "elapsed_ms": 17508,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/fukku_ai_bd/status/2119205754641215545?a=DzTL-aptI7CgkjLOKgc&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1921935363,
+  "rid_source": "exact",
+  "text_chars": 4134,
+  "text_sha1": "ad371c8ead231cb43fc3eb3cc0d43a11c545e0c8",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "KEITOのAIエコシステム全体像を示し、Claude Codeを中心とした多階層の自動化・開発ワークフローを可視化している。 左から右へ11列でたどれます。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/fukku_ai_bd/status/2119205754641215545?a=DzTL-aptI7CgkjLOKgc",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/higa_kwhg/status/2119759844144222510?a=HpHJzZrQYljuVdMK1IY&s=12": {
+  "fetched_at": "2026-12-25T19:11:19Z",
+  "elapsed_ms": 6765,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/higa_kwhg/status/2119759844144222510?a=HpHJzZrQYljuVdMK1IY&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1921936265,
+  "rid_source": "exact",
+  "text_chars": 508,
+  "text_sha1": "cceb51f90ba72ca5419464c4dbffdd94529ef90d",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 2,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "未来的な都市計画の模型と、それが森林地帯に建設された完成予想図を対比させている。 1枚目：灰色のグリッド状の都市模型の中央に、2つの巨大な丸みを帯びたチューブ状の構造物が並んでいる。",
+  "image_reason": "",
+  "image_read": 2,
+  "image_total": 2,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/higa_kwhg/status/2119759844144222510?a=HpHJzZrQYljuVdMK1IY",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/memuringo7544/status/2120426960698724853?a=XKdbNyoPdvpw0Rzfn8Y&s=12": {
+  "fetched_at": "2026-12-25T19:11:32Z",
+  "elapsed_ms": 12191,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/memuringo7544/status/2120426960698724853?a=XKdbNyoPdvpw0Rzfn8Y&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "article_body"
+  ],
+  "raindrop_id": 1924275076,
+  "rid_source": "exact",
+  "text_chars": 4758,
+  "text_sha1": "e712aad6e7b1c617a2e3959221dea09f1a801463",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 4,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "AIサービスの利用制限状況を表示するScriptableウィジェットの導入画面と、チャットアプリでの作成者とのやり取りを示す4枚の画像です。 1枚目： iPhoneのホーム画面のスクリーンショット。",
+  "image_reason": "",
+  "image_read": 4,
+  "image_total": 6,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/memuringo7544/status/2120426960698724853?a=XKdbNyoPdvpw0Rzfn8Y",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhXb6XvKQAF/?evlk=dzgxMnIyOTRnMnZh": {
+  "fetched_at": "2026-12-25T19:11:52Z",
+  "elapsed_ms": 12529,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhXb6XvKQAF/?evlk=dzgxMnIyOTRnMnZh",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1978997119,
+  "rid_source": "exact",
+  "text_chars": 682,
+  "text_sha1": "ed07805ef6d660ab469a8284af0dc3001965b326",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "3Dプリンターのスライサーにおける「通常のスライス」と、プラグインを使用した「ノンフラナー（非平面）スライス」を比較し、その仕上がりの違いを分かりやすく紹介する動画です。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "fail",
+    "reason": "http_403",
+    "flagged": 0,
+    "duration_s": 16
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhXb6XvKQAF?evlk=dzgxMnIyOTRnMnZh",
+  "success": true,
+  "transcript_reason": "http_403",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/xoboy1251/status/2136431788062822533?LW=ZzkIMPUo5nRCC3uTlVQ&s=12": {
+  "fetched_at": "2026-12-25T19:12:06Z",
+  "elapsed_ms": 14187,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/xoboy1251/status/2136431788062822533?LW=ZzkIMPUo5nRCC3uTlVQ&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1979058502,
+  "rid_source": "exact",
+  "text_chars": 704,
+  "text_sha1": "c8916a81802334c89ff541ef33cc20c18cf417ff",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "緑に囲まれたモダンな近代建築の建物の屋外の様子が映し出されている。動画には、鳥のさえずりと風がそよぐ環境音が聞こえる。",
+  "image_summary": "美しい緑の木々に囲まれた、ガラス張りのモダンな建築「ファンズワース邸」と、その洗練されたインテリアデザインを写した画像4枚は以下の通りです。",
+  "image_reason": "",
+  "image_read": 4,
+  "image_total": 4,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "fail",
+    "reason": "http_403",
+    "flagged": 0,
+    "duration_s": 3
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/xoboy1251/status/2136431788062822533?LW=ZzkIMPUo5nRCC3uTlVQ",
+  "success": true,
+  "transcript_reason": "http_403",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/mllkwalkee/status/2136408548233924659?Ob=gZD-eK8euLAgnjpAki0&s=12": {
+  "fetched_at": "2026-12-25T19:12:20Z",
+  "elapsed_ms": 12764,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/mllkwalkee/status/2136408548233924659?Ob=gZD-eK8euLAgnjpAki0&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1979072727,
+  "rid_source": "exact",
+  "text_chars": 799,
+  "text_sha1": "c23adae57c2e34aca2e278f52088cfa2a53c1be4",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "UIデザインを洗練させるための10の改善ポイントについて、具体的なUIのビジュアル変化を交えて解説する動画。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/mllkwalkee/status/2136408548233924659?Ob=gZD-eK8euLAgnjpAki0",
+  "success": true,
+  "transcript_reason": "http_403",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/nebulucia/status/2136178847640928716?WB=MWyoqO95q9OZalJ8vos&s=12": {
+  "fetched_at": "2026-12-25T19:12:31Z",
+  "elapsed_ms": 10489,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/nebulucia/status/2136178847640928716?WB=MWyoqO95q9OZalJ8vos&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1979074381,
+  "rid_source": "exact",
+  "text_chars": 492,
+  "text_sha1": "a2defb208898dd6eb3b864da6a7c2deca76f74ab",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "雨の中のエディンバラの街並みを映し出し、歴史ある美しい建物の魅力を伝えています。動画はスコットランドのエディンバラで撮影されており、趣のある建物や伝統的な街並みが随所に登場します。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "fail",
+    "reason": "http_403",
+    "flagged": 0,
+    "duration_s": 44
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/nebulucia/status/2136178847640928716?WB=MWyoqO95q9OZalJ8vos",
+  "success": true,
+  "transcript_reason": "http_403",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/p/DhVvAhADp8_/?img_index=4&avpt=OW9iNXo4czVwNnB0": {
+  "fetched_at": "2026-12-25T19:12:39Z",
+  "elapsed_ms": 7495,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/p/DhVvAhADp8_/?img_index=4&avpt=OW9iNXo4czVwNnB0",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "audio_content"
+  ],
+  "raindrop_id": 1978995680,
+  "rid_source": "exact",
+  "text_chars": 521,
+  "text_sha1": "14e55c7020a6f83e329190ee65e47122091dd4d2",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 2,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "このカルーセル投稿は、3Dモデリングソフト「Blender」を用いた洗練されたインテリアパースの制作プロセスを視覚的に伝えています。",
+  "image_reason": "",
+  "image_read": 2,
+  "image_total": 2,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/p/DhVvAhADp8_?avpt=OW9iNXo4czVwNnB0",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhWENzIy3Ry/?avpt=MWw5ZWE2cHUxNDlmMA==": {
+  "fetched_at": "2026-12-25T19:12:56Z",
+  "elapsed_ms": 12727,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhWENzIy3Ry/?avpt=MWw5ZWE2cHUxNDlmMA==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1978997175,
+  "rid_source": "exact",
+  "text_chars": 458,
+  "text_sha1": "708926820e8abc1e7a24ffa4d3581e02988911ed",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "3Dモデリングソフトを使用した建築やインテリアのデザインプロセスが紹介されています。 動画は、白いワイヤーフレームの廊下の3Dモデルがカラーの完成形に変化するシーンから始まります。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "fail",
+    "reason": "http_403",
+    "flagged": 0,
+    "duration_s": 5
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhWENzIy3Ry?avpt=MWw5ZWE2cHUxNDlmMA==",
+  "success": true,
+  "transcript_reason": "http_403",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/shion_takk/status/2136492167992578142?R5=tq8CZcnLJJC3X6wb8Nc&s=12": {
+  "fetched_at": "2026-12-25T19:13:19Z",
+  "elapsed_ms": 21692,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/shion_takk/status/2136492167992578142?R5=tq8CZcnLJJC3X6wb8Nc&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1979073546,
+  "rid_source": "exact",
+  "text_chars": 3401,
+  "text_sha1": "7aac0f24e3e80890229d2f3afcc938473c8d7699",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "港や空港などにある12のキットを組み合わせ、天候に応じて形を変える建築を描くアニメーション動画。",
+  "image_summary": "港・空港・畑・遊園地などの物と、建物や暮らしの道具を組み合わせた「12のキット」を紹介する画像です。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 7,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "fail",
+    "reason": "http_403",
+    "flagged": 0,
+    "duration_s": 94
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/shion_takk/status/2136492167992578142?R5=tq8CZcnLJJC3X6wb8Nc",
+  "success": true,
+  "transcript_reason": "http_403",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/vtuberkaibou/status/2136383949316423987?LW=1KfUrbHeXnA1AB-V2dg&s=12": {
+  "fetched_at": "2026-12-25T19:13:32Z",
+  "elapsed_ms": 13113,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/vtuberkaibou/status/2136383949316423987?LW=1KfUrbHeXnA1AB-V2dg&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1979074679,
+  "rid_source": "exact",
+  "text_chars": 2791,
+  "text_sha1": "8d899ee837158d40d5fe071106f33aeb4a860064",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "Blender向けの樹木生成アドオン「GroveScape V2」の機能を紹介する動画。 動画では、以下の内容が紹介されている。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "silent",
+    "flagged": 0,
+    "duration_s": 26
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/vtuberkaibou/status/2136383949316423987?LW=1KfUrbHeXnA1AB-V2dg",
+  "success": true,
+  "transcript_reason": "silent",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
  }
 }
