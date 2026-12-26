@@ -200,5 +200,541 @@
   "attempt_seq": 1,
   "prior_success": false,
   "unique_success": true
+ },
+ "https://x.com/claudeai/status/2120206365759094857?a=4Zof-hBIqdAAx-zy7tw&s=12": {
+  "fetched_at": "2026-12-26T19:10:52Z",
+  "elapsed_ms": 18522,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/claudeai/status/2120206365759094857?a=4Zof-hBIqdAAx-zy7tw&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1923026125,
+  "rid_source": "exact",
+  "text_chars": 531,
+  "text_sha1": "38f44bd54379a1b96a81970f477e585206a6e2ec",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "AIアシスタントのClaudeによる新機能「Artifacts」の紹介動画。ホワイトボード、スプレッドシート、データ分析をクラウド上で共同作成できる機能を実演している。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 10,
+    "duration_s": 57
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/claudeai/status/2120206365759094857?a=4Zof-hBIqdAAx-zy7tw",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/room_206_ai/status/2120186760122777707?a=vCiwiVC2BTAmOo676nM&s=12": {
+  "fetched_at": "2026-12-26T19:10:59Z",
+  "elapsed_ms": 5296,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/room_206_ai/status/2120186760122777707?a=vCiwiVC2BTAmOo676nM&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1923027858,
+  "rid_source": "exact",
+  "text_chars": 899,
+  "text_sha1": "400a5e1cca3a0b800fa8af700f58f7fce0a50e2e",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "ライフログをAI秘書「じゅら」に集める仕組みの全体図を示したもので、収集、保存、活用の流れを解説しています。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/room_206_ai/status/2120186760122777707?a=vCiwiVC2BTAmOo676nM",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DfhloGBoFZM/": {
+  "fetched_at": "2026-12-26T19:11:00Z",
+  "elapsed_ms": 800,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DfhloGBoFZM/",
+  "route": "instagram",
+  "ok": false,
+  "http_status": 429,
+  "depth": "none",
+  "missing": [
+   "fetch_failed"
+  ],
+  "raindrop_id": 1927313899,
+  "rid_source": "exact",
+  "text_chars": 0,
+  "text_sha1": "",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "HTTP 429",
+  "fail_reason": "instagram_http_429",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DfhloGBoFZM",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://www.instagram.com/reel/Dc-unewPqkG/": {
+  "fetched_at": "2026-12-26T19:11:17Z",
+  "elapsed_ms": 15235,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/Dc-unewPqkG/",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1930405322,
+  "rid_source": "exact",
+  "text_chars": 597,
+  "text_sha1": "d0cca63ce928a066c04db0f7bfec5084dc3f21f6",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "映像には、建築のCAD図面が表示されており、音楽に合わせて拡大されていく様子が映されています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 0,
+    "duration_s": 11
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/Dc-unewPqkG",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/Dfs59atsSB6/": {
+  "fetched_at": "2026-12-26T19:11:32Z",
+  "elapsed_ms": 14301,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/Dfs59atsSB6/",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "video_content"
+  ],
+  "raindrop_id": 1931359496,
+  "rid_source": "exact",
+  "text_chars": 86,
+  "text_sha1": "9c796944e1de8f0b6efea201c86f6bb840647937",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "instagram_relay_thumbnail_only",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "fail",
+    "reason": "instagram_relay_thumbnail_only"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "instagram_relay_thumbnail_only"
+   }
+  },
+  "unique_url": "https://instagram.com/reel/Dfs59atsSB6",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://www.instagram.com/reel/DhaIPBXzbX-/?knvt=OTdyc251Z3Vtajlu": {
+  "fetched_at": "2026-12-26T19:11:56Z",
+  "elapsed_ms": 13321,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhaIPBXzbX-/?knvt=OTdyc251Z3Vtajlu",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1979949638,
+  "rid_source": "exact",
+  "text_chars": 384,
+  "text_sha1": "f0272390075101ab14f7dbdf50af9f2153165596",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "徐々に彩色されていき、美しい朝の風景が現れる、アルプスの名峰マッターホルンの姿を映し出しています。 以下の通りです。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 0,
+    "duration_s": 9
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhaIPBXzbX-?knvt=OTdyc251Z3Vtajlu",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhU1LKhMrSI/?hvrq=MXI5em1hazh2YnVyZw==": {
+  "fetched_at": "2026-12-26T19:12:17Z",
+  "elapsed_ms": 20205,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhU1LKhMrSI/?hvrq=MXI5em1hazh2YnVyZw==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1980044361,
+  "rid_source": "exact",
+  "text_chars": 1121,
+  "text_sha1": "2c4001b95ec982d9d03811aacc6186d795954dd9",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "クロードにNVIDIAの最強AIを搭載してモンスター級スペックのAIを使うためのコツを解説した動画。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 0,
+    "duration_s": 43
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhU1LKhMrSI?hvrq=MXI5em1hazh2YnVyZw==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/m46t4/status/2136650420944785446?Ki=G2Q9h71b48vjMg2NGZA&s=12": {
+  "fetched_at": "2026-12-26T19:12:19Z",
+  "elapsed_ms": 1341,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/m46t4/status/2136650420944785446?Ki=G2Q9h71b48vjMg2NGZA&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1980063134,
+  "rid_source": "exact",
+  "text_chars": 720,
+  "text_sha1": "c7825f6f294abe7efbae89ef9300d6a18302be58",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/m46t4/status/2136650420944785446?Ki=G2Q9h71b48vjMg2NGZA",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
  }
 }
