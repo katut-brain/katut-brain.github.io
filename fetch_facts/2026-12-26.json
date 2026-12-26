@@ -130,5 +130,75 @@
   "attempt_seq": 1,
   "prior_success": false,
   "unique_success": true
+ },
+ "https://x.com/shion_takk/status/2136436235447181717?5F=fScaX8GQCixId6zzFz4&s=12": {
+  "fetched_at": "2026-12-26T15:00:17Z",
+  "elapsed_ms": 21928,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/shion_takk/status/2136436235447181717?5F=fScaX8GQCixId6zzFz4&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1979826178,
+  "rid_source": "exact",
+  "text_chars": 1151,
+  "text_sha1": "37eea1c634cd1fb6a4ffbb909baa129bea418d05",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "動画の冒頭では、「8 House」というデンマークのコペンハーゲンにある集合住宅の建築の形状がどのように作られたのかのプロセスが示されています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 2,
+    "duration_s": 30
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/shion_takk/status/2136436235447181717?5F=fScaX8GQCixId6zzFz4",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
  }
 }
