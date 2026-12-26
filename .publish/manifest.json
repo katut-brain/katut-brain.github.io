@@ -1,0 +1,7 @@
+{
+  "base": "e9d571002d5be46fa2ccc82efbd0204f9b7f8347",
+  "message": "index: 2026-12-26",
+  "files": [
+    {"path": "capture_index.json", "blob": "b77a83925552381700348cd63e62502eb0f0f5ad", "sha256": "d88e57c6777c9bf22f36dd91349248e25a0149e7c858b9232d18945aabbb5577", "bytes": 20985}
+  ]
+}
