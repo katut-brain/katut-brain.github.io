@@ -349,6 +349,8 @@ def post_transcription(path, timeout):
     req = urllib.request.Request(
         GROQ_URL, data=body, method="POST",
         headers={"Authorization": "Bearer " + key,
+                 # 既定の Python-urllib のままだと、鍵の確認より前に 403 で弾かれる
+                 "User-Agent": "katut-capture/1.0",
                  "Content-Type": "multipart/form-data; boundary=" + boundary})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
