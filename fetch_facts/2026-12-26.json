@@ -1,0 +1,134 @@
+{
+ "https://www.instagram.com/reel/DgwGSteBKLU/?cnvx=MW1peG54bTFmd2lkZw==": {
+  "fetched_at": "2026-12-26T07:29:12Z",
+  "elapsed_ms": 16395,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DgwGSteBKLU/?cnvx=MW1peG54bTFmd2lkZw==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1979579962,
+  "rid_source": "exact",
+  "text_chars": 84,
+  "text_sha1": "1b9208f491c519edc5fd92478fd6dc34eff04249",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "建築パースの作成手順がわかる動画です。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 2,
+    "duration_s": 45
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DgwGSteBKLU?cnvx=MW1peG54bTFmd2lkZw==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhV_OJFS0Aa/?bqrl=MWx3bWx6cjYxMzZnZQ==": {
+  "fetched_at": "2026-12-26T07:29:26Z",
+  "elapsed_ms": 14063,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhV_OJFS0Aa/?bqrl=MWx3bWx6cjYxMzZnZQ==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1979580421,
+  "rid_source": "exact",
+  "text_chars": 1670,
+  "text_sha1": "d1d93374d191503b181c2e299baecc54f505ddce",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "デザイン制作ソフトのPhotoshopやProcreateを用いて、設計図である建築断面図を魅力的に仕上げる手順を解説しています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 10
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhV_OJFS0Aa?bqrl=MWx3bWx6cjYxMzZnZQ==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ }
+}

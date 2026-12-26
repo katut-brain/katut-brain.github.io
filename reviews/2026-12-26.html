@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-26 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2026-12-26 の振り返り</h1>
+  <div class="meta">線画を「伝わる図」に変える順番：建築の断面図とパースの仕上げ方（2件）</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>午後に続けて保存した2本は、どちらも建築の図を仕上げていく過程を見せるリールだった。特に断面図の方は、陰影→色→質感→地面と空→植栽と人物→強調という重ね順がそのまま見える。仕上がりの雰囲気だけでなく、「何をどの順で足すと断面が読めるようになるか」を手順として持ち帰れる、という含意がある。</p>
+    <p>今週は建築の図や絵づくりの保存が続いていて、@vistaenplantamx は12/25にも2件保存している。今日は「知る」より、自分の図面に使う「作りたい」側の軸が動いた2件と読める。</p>
+    <ul class="pts">
+      <li><b>重ね順</b>：影を先に決めてから色と質感、点景は終盤に置くという流れを、自分の断面図で1枚試す価値がある</li>
+      <li><b>道具との切り分け</b>：ブラシセットの宣伝として作られた動画なので、順番は参考にしつつ、道具を買う必要があるかは別に考えたい</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>断面図に雲や人物を足していくとき、どこまでが空間を読ませる情報で、どこから雰囲気だけの飾りになるのか？</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">断面図の仕上げ方</div>
+    <ul class="ilist">
+      <li><a href="https://learnarchitecture.net/articles/34243-architectural-sections-photoshop.html" target="_blank" rel="noopener"><b>Photoshopで建築断面図を仕上げる手順（learnarchitecture.net）</b></a> <span>→ 切断面は真っ黒でなく濃いグレーで塗り、素材は4〜6種・彩度を30〜50%落とすという具体的な上限がある。足し算より、発表サイズで読めるかを基準に絞る視点。</span></li>
+      <li><a href="https://architizer.com/blog/practice/tools/video-tutorials-to-improve-section-renders/" target="_blank" rel="noopener"><b>断面レンダリングを良くする9本の動画講座（Architizer）</b></a> <span>→ 陰影を重ねる写実寄りから、線の太さと色線で見せる簡素な表現まで幅がある。仕上げは一択ではなく、図で何を伝えるかで型を選べる。</span></li>
+    </ul>
+  </section>
+
+  <h2>🏛 建築の絵づくり（2件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DgwGSteBKLU/?cnvx=MW1peG54bTFmd2lkZw==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t51.82787-15/946854644_18159087226539880_2332620137275732710_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=bNkHI6dy6K0Q7kNvwGC3uat&_nc_oc=AdqeD4NPDRvcMWsVj1dQXfzMYiAAd7OdNlkwBTZCl2pwBUhd1lrNSBiW-EthK2xVBng&_nc_zt=23&_nc_ht=scontent-fra3-1.cdninstagram.com&_nc_gid=qIfIHr5-TfqIQfkJwoPskg&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVChUMAAAA&oh=00_AQWMYcoUeuE3vzUFdl7lDya92ru1AzZcVBzcpiWlqwXjbA&oe=6B351505" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">建築パースを作る手順（@vistaenplantamx）</div><div class="vdesc">約45秒のリールで、建築パースを組み立てていく手順を見せる内容。読み取れたのは手順の映像であることまでで、使っている道具や各工程の中身は拾えていない。</div><div class="vsaved">保存 12/26 14:01</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgwGSteBKLU/?cnvx=MW1peG54bTFmd2lkZw==" data-title="建築パースを作る手順（@vistaenplantamx）" data-rid="1979579962">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DhV_OJFS0Aa/?bqrl=MWx3bWx6cjYxMzZnZQ==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t51.82787-15/969805348_17921584335506466_8669975452409918160_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=lfAFWex9J0IQ7kNvwFvBFjk&_nc_oc=AdqXMPoHTsnOHARgkXELRU88cKoyMMFB_lFiP-bxiO1ksI4BrmqP-9oYBynZgLlB9K4&_nc_zt=23&_nc_ht=scontent-fra3-1.cdninstagram.com&_nc_gid=O-510wI3kSepY3Jx8JUh4w&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQVzx8j2DitSkKcxFSKQ5NlqMuKDl5oALtfxdOgalnxZPQ&oe=6B351F7E" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">白い線画の断面図を10秒で仕上げる順番（Aika Design Studio）</div><div class="vdesc">Rhinoの陰影→手描きの影→色→テクスチャ→水面と細部→地面のハッチング→雲→植栽→人物→屋根の強調、と重ねる順が見える。最後は220種超の建築用ブラシ（Procreate／Photoshop向け・期間限定40%オフ）の宣伝で、「Section」とコメントするとリンクが届く形式。</div><div class="vsaved">保存 12/26 14:02</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhV_OJFS0Aa/?bqrl=MWx3bWx6cjYxMzZnZQ==" data-title="白い線画の断面図を10秒で仕上げる順番（Aika Design Studio）" data-rid="1979580421">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain<!-- run-timing schema=v2 status=complete target=2026-12-26 run_id=07d9a5d3 saves=2 step1_s=7 step2_s=10 step2_5_s=1 step3_s=3 step4_s=71 step4_5_s=0 step5_s=0 step7_s=1 total_s=93 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>
