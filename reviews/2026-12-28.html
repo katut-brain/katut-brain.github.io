@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-28 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2026-12-28 の振り返り</h1>
+  <div class="meta">CGを「CGらしさ」の外へ出す2本の3D映像（保存2件）</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>朝に保存した2本はどちらも3DCGのリールで、「CGをどう見せれば人の目に新鮮に映るか」という問いでつながる。室内レンダリングのほうは写真の光・画角・構図を借りて実写に寄せ、「20XX Tokyo」のほうは読み込み前のような画面から夜景へ切り替えてCGであることを演出に使う。向きは逆だが、どちらも見え方の設計が主役になっている。3Dや Blender の保存はこの1週間ほぼ毎日続いていて、流行追いより育っている関心と読める。</p>
+    <ul class="pts">
+      <li><b>写真に寄せる</b>：光と画角と構図の実験が、空間や家具を見せる手段になるという含意がある</li>
+      <li><b>CGを隠さない</b>：未完成に見える一瞬を冒頭に置くと、完成画の驚きを作れるのではという問いを立てる</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>自分の建築パースは、実写らしさと「CGだから作れる驚き」のどちらで人の目を止めたいのか。</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">写真の作法で作る3Dレンダリング</div>
+    <ul class="ilist">
+      <li><a href="https://www.maxon.net/article/architectural-rendering-techniques" target="_blank" rel="noopener"><b>Mastering Architectural Rendering Techniques: A Professional Guide (2026)</b></a> <span>→ 室内は人の目の高さ（約1.5〜1.7m）に置き、超広角を避けて垂直線を整えると写真らしくなる。光は窓や照明器具など実在の光源を根拠に主・補助・アクセントの順で組むのが要点。</span></li>
+    </ul>
+  </section>
+
+  <h2>🧊 3DCG・映像表現（2件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DhdKZpBT5lO/?hvrq=MWh3ZGkybDl4YnM3OA==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-zrh1-1.cdninstagram.com/v/t15.5256-10/983159948_1345644901038217_1486572788431111533_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=110&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=6eiFjCoBoMwQ7kNvwGn1Sq8&amp;_nc_oc=Adr4HqXUGecK4ExLmt4TXsv96zTNLqdRNvPMDLlYiuGfsECzVDRDZ01p2i6dlk4xdes&amp;_nc_zt=23&amp;_nc_ht=scontent-zrh1-1.cdninstagram.com&amp;_nc_gid=BWsvL512oENuieR7Mv1bsw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUKAAAA&amp;oh=00_AQbCyeDmrd0E-4A_0cvy_3nU9hkruM_BSzERhAFGCX4v8w&amp;oe=6B377882" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">写真の発想で作るインテリアの3Dレンダリング</div><div class="vdesc">Gabriel Laporte が光・パース・構図を写真のように試す制作過程。Blender での配置・モデリングから、赤基調の部屋や木目壁の空間などの完成画へ。添えた言葉は「3Dレンダーは3Dレンダーらしく見えなくていい」。</div><div class="vsaved">保存 12/28 07:01</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhdKZpBT5lO/?hvrq=MWh3ZGkybDl4YnM3OA==" data-title="写真の発想で作るインテリアの3Dレンダリング" data-rid="1981325831">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DhcEJ_yTh6X/?avpt=MTNhYW9tNmN4dW9hZg==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra9-1.cdninstagram.com/v/t51.82787-15/957934407_18023817239972342_1935409325607447870_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=qvU4WwqwpGUQ7kNvwFIm6Mk&amp;_nc_oc=AdpqNOpf57FVBUo2Xb5Ue3y2sfkxLpdyd05SkygBOumIWj-JSa-jiCOYCmawSmixAcw&amp;_nc_zt=23&amp;_nc_ht=scontent-fra9-1.cdninstagram.com&amp;_nc_gid=lfQY4pYolaxrdlvCePFeDw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUOAAAA&amp;oh=00_AQYZRbvWyzYSRlQ9CN-3dG7MHJJnbiPvVKNAzCTd6We8KA&amp;oe=6B375029" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">20XX Tokyo：ワイヤーフレーム風から一変する夜景</div><div class="vdesc">Cz♡ の Blender 作品。紫のワイヤーフレーム風の未読込のような画面が1秒で切り替わり、クジラのホログラムが浮かぶサイバーパンクの夜景に。冒頭に合成音声「Sorry, you do not have enough load to make this call」が流れる。</div><div class="vsaved">保存 12/28 07:04</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhcEJ_yTh6X/?avpt=MTNhYW9tNmN4dW9hZg==" data-title="20XX Tokyo：ワイヤーフレーム風から一変する夜景" data-rid="1981327520">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain<!-- run-timing schema=v2 status=complete target=2026-12-28 run_id=85d32e62 saves=2 step1_s=6 step2_s=11 step2_5_s=1 step3_s=5 step4_s=158 step4_5_s=28 step5_s=0 step7_s=1 total_s=210 -->
+</footer>
+</div>
+<script>
+ function openChat(btn) {
+   var url = btn.getAttribute('data-url');
+   var title = btn.getAttribute('data-title');
+   var rid = btn.getAttribute('data-rid');
+   var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+   var workdir = 'C:\\Users\\katut';
+   var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+   var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+     'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+     bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+     'あればそのノートに今回の深掘り内容を追記する。' +
+     'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+     '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+   var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+   location.href = link;
+ }
+
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>

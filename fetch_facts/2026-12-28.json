@@ -1,0 +1,134 @@
+{
+ "https://www.instagram.com/reel/DhdKZpBT5lO/?hvrq=MWh3ZGkybDl4YnM3OA==": {
+  "fetched_at": "2026-12-27T23:01:47Z",
+  "elapsed_ms": 15862,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhdKZpBT5lO/?hvrq=MWh3ZGkybDl4YnM3OA==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1981325831,
+  "rid_source": "exact",
+  "text_chars": 930,
+  "text_sha1": "ce2f2a640c87a6ed79f092aa7246d6608432d373",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "動画では、Blenderなどの3D制作ソフトを使ったルームデザインのプロセスが映されており、CGのリアルな表現について紹介されています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 11
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhdKZpBT5lO?hvrq=MWh3ZGkybDl4YnM3OA==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": true,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhcEJ_yTh6X/?avpt=MTNhYW9tNmN4dW9hZg==": {
+  "fetched_at": "2026-12-27T23:01:31Z",
+  "elapsed_ms": 12094,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhcEJ_yTh6X/?avpt=MTNhYW9tNmN4dW9hZg==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1981327520,
+  "rid_source": "exact",
+  "text_chars": 329,
+  "text_sha1": "c38cfdcea6ab963d2454611bf60121662add2884",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "音声合成によって、メッセージ「Sorry You do not have enough load to make this call」が「Sorry」「Not」「Load」「Make」「Call」の順…",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 0,
+    "duration_s": 8
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhcEJ_yTh6X?avpt=MTNhYW9tNmN4dW9hZg==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": true
+ }
+}
