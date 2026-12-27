@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T01:43:34+00:00",
+  "checked_at": "2026-12-27T01:00:24+00:00",
   "env": "gha",
   "channels": {
     "x_post": {
@@ -8,19 +8,19 @@
         {
           "method": "x_fxtwitter",
           "ok": true,
-          "ms": 495,
+          "ms": 542,
           "error": ""
         },
         {
           "method": "x_vxtwitter",
           "ok": true,
-          "ms": 100,
+          "ms": 92,
           "error": ""
         },
         {
           "method": "x_publish_oembed",
           "ok": true,
-          "ms": 100,
+          "ms": 101,
           "error": ""
         }
       ]
@@ -37,7 +37,7 @@
         {
           "method": "yt_oembed",
           "ok": true,
-          "ms": 48,
+          "ms": 68,
           "error": ""
         }
       ]
@@ -48,13 +48,13 @@
         {
           "method": "ig_oembed",
           "ok": true,
-          "ms": 600,
+          "ms": 291,
           "error": ""
         },
         {
           "method": "og_meta",
           "ok": true,
-          "ms": 1301,
+          "ms": 946,
           "error": ""
         }
       ]
@@ -65,7 +65,7 @@
         {
           "method": "og_meta",
           "ok": true,
-          "ms": 452,
+          "ms": 834,
           "error": ""
         }
       ]
@@ -76,13 +76,13 @@
         {
           "method": "web_direct",
           "ok": true,
-          "ms": 164,
+          "ms": 159,
           "error": ""
         },
         {
           "method": "web_jina",
           "ok": false,
-          "ms": 116,
+          "ms": 137,
           "error": "HTTP 401"
         }
       ]
