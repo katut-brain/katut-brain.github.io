@@ -98,29 +98,91 @@ class DiscordTest(unittest.TestCase):
         self.assertEqual(len(log.getvalue().splitlines()), 2)
         workflow = Path(__file__).resolve().parents[1] / '.github/workflows/fetch-chain-canary.yml'
         text = workflow.read_text(encoding='utf-8')
-        slack, discord = text.split('- name: Notify Discord', 1)
+        discord = text.split('- name: Notify Discord', 1)[1]
+        step, rest = discord.split('- name: Save the record', 1)
+        save, slack = rest.split('- name: Notify Slack', 1)
         self.assertIn('python notify.py ../state/status.json ../discover.txt', slack)
-        step = discord.split('- name:', 1)[0]
         self.assertIn('continue-on-error: true', step)
         self.assertIn('!cancelled()', step)
+        self.assertNotIn('steps.discover.outcome ==', step)
+        self.assertIn('DISCOVER_OUTCOME: ${{ steps.discover.outcome }}', step)
+        self.assertIn('RUN_URL:', step)
         self.assertIn('python notify.py --discord', step)
+        self.assertIn('!cancelled()', save)
+        self.assertIn('git add discord-alerts.json', save)
 
-    @patch('notify.os')
-    @patch('http.client.HTTPSConnection')
-    def test_stale_report_and_recovery(self, conn, env):
-        env.environ = self.hooks
-        conn.return_value.getresponse.return_value.status = 200
-        conn.return_value.getresponse.return_value.read.return_value = b'{"id":"123"}'
-        current, events, previous = Mock(), Mock(), Mock()
-        current.read_text.return_value = json.dumps(dict(self.status, checked_at='today'))
-        events.read_text.return_value = 'promoted channel=web'
-        previous.read_text.return_value = current.read_text.return_value
-        notify.discord_main(current, events, previous)
-        conn.assert_not_called()
-        previous.read_text.return_value = json.dumps({'checked_at': 'yesterday',
-                                                      'channels': {'x_post': {'level': 'ok'}}})
-        notify.discord_main(current, events, previous)
-        self.assertEqual(conn.return_value.request.call_count, 2)
+    def setUp(self):
+        from tempfile import TemporaryDirectory
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        self.files = (root / 'status.json', root / 'events.txt', root / 'previous.json')
+        self.receipts = root / 'discord-alerts.json'
+        self.env = dict(self.hooks, DISCOVER_OUTCOME='success', RUN_URL='https://example.invalid/run')
+        self.files[0].write_text(json.dumps(dict(self.status, checked_at='today')))
+        self.files[1].write_text('')
+        self.files[2].write_text(json.dumps(dict(self.status, checked_at='yesterday')))
+
+    @patch('notify._post_discord', return_value=True)
+    def test_receipts_and_recovery(self, post):
+        notify.discord_main(*self.files, env={})
+        post.assert_not_called()
+        post.side_effect = [False, True, True]
+        with redirect_stderr(io.StringIO()):
+            notify.discord_main(*self.files, env=self.env)
+        notify.discord_main(*self.files, env=self.env)
+        self.assertEqual(json.loads(self.receipts.read_text()), ['x_post'])
+        notify.discord_main(*self.files, env=self.env)
+        self.assertEqual(post.call_count, 2)
+        self.assertIn('[詳しく](<https://example.invalid/run>)', post.call_args.args[1]['content'].splitlines()[0])
+        self.files[0].write_text(json.dumps({'checked_at': 'today', 'channels': {'x_post': {'level': 'ok'}}}))
+        notify.discord_main(*self.files, env={})
+        self.assertEqual(json.loads(self.receipts.read_text()), [])
+        self.files[0].write_text(json.dumps(dict(self.status, checked_at='tomorrow')))
+        notify.discord_main(*self.files, env=self.env)
+        self.assertEqual(post.call_count, 3)
+
+    @patch('notify._post_discord', side_effect=[True, OSError(), True])
+    def test_only_retry_unconfirmed_channel(self, post):
+        self.files[0].write_text(json.dumps({'checked_at': 'today', 'channels': {
+            'x_post': {'level': 'down'}, 'web': {'level': 'down'}}}))
+        with redirect_stderr(io.StringIO()):
+            notify.discord_main(*self.files, env=self.env)
+        self.assertEqual(json.loads(self.receipts.read_text()), ['x_post'])
+        notify.discord_main(*self.files, env=self.env)
+        self.assertEqual(post.call_count, 3)
+        self.assertIn('Web ページ', post.call_args.args[1]['content'])
+        self.assertEqual(json.loads(self.receipts.read_text()), ['web', 'x_post'])
+
+    @patch('notify._post_discord', return_value=True)
+    def test_stale_missing_or_invalid_report(self, post):
+        self.receipts.write_text('["x_post"]')
+        self.files[1].write_text('promoted channel=web')
+        for body in (self.files[2].read_text(), '{', '{}', None):
+            post.reset_mock()
+            if body is None:
+                self.files[0].unlink()
+            else:
+                self.files[0].write_text(body)
+            notify.discord_main(*self.files, env=self.env)
+            post.assert_called_once()
+            url, payload = post.call_args.args
+            self.assertEqual(url, self.hooks['DISCORD_WEBHOOK_LOG'])
+            self.assertEqual(payload['flags'], 4096)
+            self.assertIn('点検できませんでした', payload['content'])
+            self.assertEqual(json.loads(self.receipts.read_text()), ['x_post'])
+
+    @patch('notify._post_discord', return_value=True)
+    def test_discovery_failure_and_duplicate_events(self, post):
+        self.files[0].write_text(json.dumps({'checked_at': 'today', 'channels': {
+            'x_post': {'level': 'down'}, 'web': {'level': 'degraded'}}}))
+        self.files[1].write_text(('added_trial channel=web name=a\nadded_trial channel=web name=b\n'
+                                  'promoted channel=web\npromoted channel=x_post\n') * 2)
+        notify.discord_main(*self.files, env=dict(self.env, DISCOVER_OUTCOME='failure'))
+        self.assertEqual([c.args[1]['content'][0] for c in post.call_args_list], ['🔴', '🟡'])
+        post.reset_mock()
+        notify.discord_main(*self.files, env=self.env)
+        self.assertEqual([c.args[1]['content'][0] for c in post.call_args_list], ['🟡', '🔧', '✅', '✅'])
 
     def test_degraded_transitions(self):
         now = {'channels': {'x_post': {'level': 'degraded'}}}
@@ -128,22 +190,22 @@ class DiscordTest(unittest.TestCase):
         for level in ('ok', 'down'):
             before = {'channels': {'x_post': {'level': level}}}
             messages = list(notify.discord_messages(now, '', before))
-            self.assertEqual([(alert, text[0]) for alert, text in messages], [(False, '🟡')])
+            self.assertEqual([(alert, text[0]) for alert, text in messages], [(None, '🟡')])
 
     def test_changes(self):
         before = {'channels': {'threads': {'level': 'down'}, 'x_post': {'level': 'ok'}}}
         now = {'channels': {'threads': {'level': 'down'}, 'x_post': {'level': 'down'},
                             'web': {'level': 'degraded'}, 'instagram': {'level': 'ok'}}}
         events = 'added_trial channel=x_post name=m\npromoted channel=youtube\ncandidate_failed channel=web'
-        messages = list(notify.discord_messages(now, events, before))
+        messages = list(notify.discord_messages(now, events, before, {'threads'}))
         self.assertEqual([(alert, text[0]) for alert, text in messages],
-                         [(True, '🔴'), (False, '🟡'), (False, '🔧'), (False, '✅')])
+                         [('x_post', '🔴'), (None, '🟡'), (None, '🔧'), (None, '✅')])
         self.assertIn('AI に「X の取り方を直して」', messages[0][1])
         for _, text in messages:
             self.assertLessEqual(len(text.splitlines()), 5)
             self.assertLessEqual(len(text), 2000)
             self.assertTrue(text.splitlines()[0].endswith('**'))
-        self.assertEqual(list(notify.discord_messages(before, '', before)), [])
+        self.assertEqual(list(notify.discord_messages(before, '', before, {'threads'})), [])
 
 
 if __name__ == "__main__":

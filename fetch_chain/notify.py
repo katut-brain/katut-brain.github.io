@@ -36,29 +36,35 @@ def message(status, events=""):
     return "\n".join(lines)
 
 
-def discord_messages(status, events, previous):
+def discord_messages(status, events, previous, delivered=(), run_url=''):
+    """Yield (alert channel or None for logs, message)."""
+    if status is None:
+        yield None, '⚠️ **SNS の取り方を点検できませんでした**'
+        return
     for ch, result in status['channels'].items():
         name = NAMES.get(ch)
         if not name:
             continue
         subject = {'web': 'Web ページ', 'youtube': 'YouTube の動画情報'}.get(ch, f'{name} の投稿')
-        if previous.get('channels', {}).get(ch, {}).get('level') == result['level']:
-            continue
-        if result['level'] == 'down':
-            yield True, (f'🔴 **{subject}が読めなくなっています**\n'
-                         f'→ AI に「{name} の取り方を直して」と頼んでください')
-        elif result['level'] == 'degraded':
-            yield False, f'🟡 **{subject}は別の方法で読めています**\n一部の取り方が使えなくなりました'
+        if result['level'] == 'down' and ch not in delivered:
+            link = f' [詳しく](<{run_url}>)' if run_url else ''
+            yield ch, (f'🔴 **{subject}が読めなくなっています**{link}\n'
+                       f'→ AI に「{name} の取り方を直して」と頼んでください')
+        elif result['level'] == 'degraded' and previous.get('channels', {}).get(ch, {}).get('level') != 'degraded':
+            yield None, f'🟡 **{subject}は別の方法で読めています**\n一部の取り方が使えなくなりました'
+    seen = set()
     for line in events.splitlines():
         fields = line.split()
         parts = dict(p.split('=', 1) for p in fields[1:] if '=' in p)
-        name = NAMES.get(parts.get('channel'))
-        if not name:
+        ch = parts.get('channel')
+        name = NAMES.get(ch)
+        if not name or (fields[0], ch) in seen:
             continue
+        seen.add((fields[0], ch))
         if fields[0] == 'added_trial':
-            yield False, f'🔧 **{name} の新しい取り方を試し始めました**'
+            yield None, f'🔧 **{name} の新しい取り方を試し始めました**'
         elif fields[0] == 'promoted':
-            yield False, f'✅ **{name} の新しい取り方を正式に採用しました**'
+            yield None, f'✅ **{name} の新しい取り方を正式に採用しました**'
 
 
 def _post_discord(url, payload):
@@ -88,8 +94,27 @@ def _post_discord(url, payload):
         time.sleep(delay)
 
 
-def send_discord(status, events, previous, env):
-    for alert, text in discord_messages(status, events, previous):
+def _read_json(path, default):
+    try:
+        return json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return default
+
+
+def _save_alerts(path, delivered):
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(sorted(delivered)) + '\n', encoding='utf-8')
+    tmp.replace(path)
+
+
+def send_discord(status, events, previous, env, receipts=None):
+    delivered = set()
+    if status is not None and receipts is not None:
+        prior = set(_read_json(receipts, []))
+        delivered = {ch for ch in prior if status['channels'].get(ch, {}).get('level') == 'down'}
+        if prior != delivered:
+            _save_alerts(receipts, delivered)
+    for alert, text in discord_messages(status, events, previous, delivered, env.get('RUN_URL')):
         url = env.get('DISCORD_WEBHOOK_ALERT' if alert else 'DISCORD_WEBHOOK_LOG')
         if not url:
             continue
@@ -98,6 +123,9 @@ def send_discord(status, events, previous, env):
             payload['flags'] = 4096
         try:
             if _post_discord(url, payload):
+                if alert and receipts is not None:
+                    delivered.add(alert)
+                    _save_alerts(receipts, delivered)
                 continue
         except Exception:
             # Transport exceptions may contain the webhook URL.
@@ -105,14 +133,25 @@ def send_discord(status, events, previous, env):
         print('Discord delivery failed', file=sys.stderr)
 
 
-def discord_main(current, events, previous):
-    if not (os.getenv('DISCORD_WEBHOOK_ALERT') or os.getenv('DISCORD_WEBHOOK_LOG')):
+def discord_main(current, events, previous, env=os.environ):
+    receipts = current.with_name('discord-alerts.json')
+    if not (env.get('DISCORD_WEBHOOK_ALERT') or env.get('DISCORD_WEBHOOK_LOG') or receipts.exists()):
         return
-    status = json.loads(current.read_text(encoding='utf-8'))
-    before = json.loads(previous.read_text(encoding='utf-8')) if previous.exists() else {}
-    if status.get('checked_at') and status['checked_at'] == before.get('checked_at'):
-        return  # The check did not produce a fresh report.
-    send_discord(status, events.read_text(encoding='utf-8'), before, os.environ)
+    status = _read_json(current, {})
+    before = _read_json(previous, {})
+    if not isinstance(before, dict):
+        before = {}
+    if (not isinstance(status, dict) or not status.get('checked_at')
+            or status['checked_at'] == before.get('checked_at')
+            or not isinstance(status.get('channels'), dict) or not status['channels']
+            or not all(isinstance(c, dict) and c.get('level') in ('ok', 'degraded', 'down')
+                       for c in status['channels'].values())):
+        send_discord(None, '', before, env)
+        return
+    changes = ''
+    if env.get('DISCOVER_OUTCOME') == 'success' and events.is_file():
+        changes = events.read_text(encoding='utf-8')
+    send_discord(status, changes, before, env, receipts)
 
 
 if __name__ == "__main__":

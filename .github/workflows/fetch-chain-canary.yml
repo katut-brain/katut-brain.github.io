@@ -79,11 +79,27 @@ jobs:
           python discover.py run | tee ../discover.txt
           if [ -s ../discover.txt ]; then echo "events=1" >> "$GITHUB_OUTPUT"; fi
 
+      - name: Notify Discord
+        if: ${{ !cancelled() && steps.canary.outcome != 'skipped' }}
+        continue-on-error: true
+        timeout-minutes: 1
+        working-directory: fetch_chain
+        env:
+          DISCOVER_OUTCOME: ${{ steps.discover.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DISCORD_WEBHOOK_ALERT: ${{ secrets.DISCORD_WEBHOOK_ALERT }}
+          DISCORD_WEBHOOK_LOG: ${{ secrets.DISCORD_WEBHOOK_LOG }}
+        run: python notify.py --discord ../state/status.json ../discover.txt ../previous.json
+
       - name: Save the record to the health branch
+        if: ${{ !cancelled() && steps.canary.outcome == 'success' }}
         working-directory: state
         run: |
           git add health.jsonl status.json
-          for f in events.jsonl plugins review; do if [ -e "$f" ]; then git add "$f"; fi; done
+          if [ -f discord-alerts.json ]; then git add discord-alerts.json; fi
+          if [ "${{ steps.discover.outcome }}" = success ]; then
+            for f in events.jsonl plugins review; do if [ -e "$f" ]; then git add "$f"; fi; done
+          fi
           if git diff --cached --quiet; then exit 0; fi   # 変わっていない日だけ飛ばす（commit の失敗は飲み込まない）
           git -c user.name=katut-brain -c user.email=katut-brain@users.noreply.github.com \
             commit -qm "canary: gha $(date -u +%FT%TZ) code=${{ steps.canary.outputs.code }}"
@@ -109,16 +125,6 @@ jobs:
                                        headers={"Content-Type": "application/json"})
           urllib.request.urlopen(req, timeout=20).read()
           PY
-
-      - name: Notify Discord
-        if: ${{ !cancelled() && steps.discover.outcome == 'success' && (steps.canary.outputs.code != '0' || steps.discover.outputs.events == '1') }}
-        continue-on-error: true
-        timeout-minutes: 1
-        working-directory: fetch_chain
-        env:
-          DISCORD_WEBHOOK_ALERT: ${{ secrets.DISCORD_WEBHOOK_ALERT }}
-          DISCORD_WEBHOOK_LOG: ${{ secrets.DISCORD_WEBHOOK_LOG }}
-        run: python notify.py --discord ../state/status.json ../discover.txt ../previous.json
 
       - name: Fail the run when the canary failed
         if: steps.canary.outputs.code != '0'
