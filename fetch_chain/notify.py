@@ -39,7 +39,7 @@ def message(status, events=""):
 def discord_messages(status, events, previous, delivered=(), run_url=''):
     """Yield (alert channel or None for logs, message)."""
     if status is None:
-        yield None, '⚠️ **SNS の取り方を点検できませんでした**'
+        yield None, '**SNS の取り方を点検できませんでした**'
         return
     for ch, result in status['channels'].items():
         name = NAMES.get(ch)
@@ -48,10 +48,10 @@ def discord_messages(status, events, previous, delivered=(), run_url=''):
         subject = {'web': 'Web ページ', 'youtube': 'YouTube の動画情報'}.get(ch, f'{name} の投稿')
         if result['level'] == 'down' and ch not in delivered:
             link = f' [詳しく](<{run_url}>)' if run_url else ''
-            yield ch, (f'🔴 **{subject}が読めなくなっています**{link}\n'
+            yield ch, (f'**{subject}が読めなくなっています**{link}\n'
                        f'→ AI に「{name} の取り方を直して」と頼んでください')
         elif result['level'] == 'degraded' and previous.get('channels', {}).get(ch, {}).get('level') != 'degraded':
-            yield None, f'🟡 **{subject}は別の方法で読めています**\n一部の取り方が使えなくなりました'
+            yield None, f'**{subject}は別の方法で読めています**\n一部の取り方が使えなくなりました'
     seen = set()
     for line in events.splitlines():
         fields = line.split()
@@ -62,9 +62,9 @@ def discord_messages(status, events, previous, delivered=(), run_url=''):
             continue
         seen.add((fields[0], ch))
         if fields[0] == 'added_trial':
-            yield None, f'🔧 **{name} の新しい取り方を試し始めました**'
+            yield None, f'**{name} の新しい取り方を試し始めました**'
         elif fields[0] == 'promoted':
-            yield None, f'✅ **{name} の新しい取り方を正式に採用しました**'
+            yield None, f'**{name} の新しい取り方を正式に採用しました**'
 
 
 def _post_discord(url, payload):

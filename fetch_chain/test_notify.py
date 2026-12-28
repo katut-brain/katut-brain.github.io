@@ -14,6 +14,10 @@ def st(**chs):
                          for ch, oks in chs.items()}}
 
 
+def kind(text):
+    return next(k for k in ('読めなくなっています', '別の方法で読めています', '試し始めました', '正式に採用しました') if k in text)
+
+
 class NotifyTest(unittest.TestCase):
     def test_healthy_says_nothing(self):
         self.assertEqual(message(st(x_post=[True, True], youtube=[None, True])), "")  # 使えない(None)は壊れたと数えない
@@ -179,10 +183,10 @@ class DiscordTest(unittest.TestCase):
         self.files[1].write_text(('added_trial channel=web name=a\nadded_trial channel=web name=b\n'
                                   'promoted channel=web\npromoted channel=x_post\n') * 2)
         notify.discord_main(*self.files, env=dict(self.env, DISCOVER_OUTCOME='failure'))
-        self.assertEqual([c.args[1]['content'][0] for c in post.call_args_list], ['🔴', '🟡'])
+        self.assertEqual([kind(c.args[1]['content']) for c in post.call_args_list], ['読めなくなっています', '別の方法で読めています'])
         post.reset_mock()
         notify.discord_main(*self.files, env=self.env)
-        self.assertEqual([c.args[1]['content'][0] for c in post.call_args_list], ['🟡', '🔧', '✅', '✅'])
+        self.assertEqual([kind(c.args[1]['content']) for c in post.call_args_list], ['別の方法で読めています', '試し始めました', '正式に採用しました', '正式に採用しました'])
 
     def test_degraded_transitions(self):
         now = {'channels': {'x_post': {'level': 'degraded'}}}
@@ -190,7 +194,7 @@ class DiscordTest(unittest.TestCase):
         for level in ('ok', 'down'):
             before = {'channels': {'x_post': {'level': level}}}
             messages = list(notify.discord_messages(now, '', before))
-            self.assertEqual([(alert, text[0]) for alert, text in messages], [(None, '🟡')])
+            self.assertEqual([(alert, kind(text)) for alert, text in messages], [(None, '別の方法で読めています')])
 
     def test_changes(self):
         before = {'channels': {'threads': {'level': 'down'}, 'x_post': {'level': 'ok'}}}
@@ -198,8 +202,8 @@ class DiscordTest(unittest.TestCase):
                             'web': {'level': 'degraded'}, 'instagram': {'level': 'ok'}}}
         events = 'added_trial channel=x_post name=m\npromoted channel=youtube\ncandidate_failed channel=web'
         messages = list(notify.discord_messages(now, events, before, {'threads'}))
-        self.assertEqual([(alert, text[0]) for alert, text in messages],
-                         [('x_post', '🔴'), (None, '🟡'), (None, '🔧'), (None, '✅')])
+        self.assertEqual([(alert, kind(text)) for alert, text in messages],
+                         [('x_post', '読めなくなっています'), (None, '別の方法で読めています'), (None, '試し始めました'), (None, '正式に採用しました')])
         self.assertIn('AI に「X の取り方を直して」', messages[0][1])
         for _, text in messages:
             self.assertLessEqual(len(text.splitlines()), 5)
