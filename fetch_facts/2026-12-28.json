@@ -196,5 +196,1492 @@
   "attempt_seq": 1,
   "prior_success": false,
   "unique_success": true
+ },
+ "https://x.com/kaihatunok/status/2127197689532366979?a=JJ7pGvBxfWz8xnTRWYE&s=12": {
+  "fetched_at": "2026-12-28T19:11:39Z",
+  "elapsed_ms": 10492,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/kaihatunok/status/2127197689532366979?a=JJ7pGvBxfWz8xnTRWYE&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1952225209,
+  "rid_source": "exact",
+  "text_chars": 312,
+  "text_sha1": "458fd0777787d77c6cf2cc5828284953319df862",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "ZUMEN SHIFTというサービスを利用して、2Dの図面PDFを1枚ずつ読み込ませ、寸法を照らし合わせながら3D CADデータへ自動変換する一連の流れと、生成された3Dモデルと元の図面の寸法を照合・…",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_audio_stream",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/kaihatunok/status/2127197689532366979?a=JJ7pGvBxfWz8xnTRWYE",
+  "success": true,
+  "transcript_reason": "no_audio_stream",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/double_burger_2/status/2127968732035354991?a=SVEt0FrrFlTpnEiEL0o&s=12": {
+  "fetched_at": "2026-12-28T19:12:04Z",
+  "elapsed_ms": 24187,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/double_burger_2/status/2127968732035354991?a=SVEt0FrrFlTpnEiEL0o&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1952582789,
+  "rid_source": "exact",
+  "text_chars": 3100,
+  "text_sha1": "4f267cde67bd656dc438147881eade8ff26eeb6b",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 10,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "Apple、Linear、Claude、Spotifyの4つの有名ブランドのUIデザインシステムとAIプロンプト用指示書をまとめたデザインガイド画像4枚。 1枚目： Appleのデザインガイド。",
+  "image_reason": "",
+  "image_read": 4,
+  "image_total": 10,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/double_burger_2/status/2127968732035354991?a=SVEt0FrrFlTpnEiEL0o",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/copyrebeldia/status/2128578145800565151?a=8thyuynidHludqoD0c8&s=12": {
+  "fetched_at": "2026-12-28T19:12:25Z",
+  "elapsed_ms": 20327,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/copyrebeldia/status/2128578145800565151?a=8thyuynidHludqoD0c8&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1955156365,
+  "rid_source": "exact",
+  "text_chars": 624,
+  "text_sha1": "0d77037738b688c67583d93718511505d7b5a9fb",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "動画では、ガウス・スプラッティングと従来の3Dモデルの視覚的・品質的な比較が映し出されています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_audio_stream",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/copyrebeldia/status/2128578145800565151?a=8thyuynidHludqoD0c8",
+  "success": true,
+  "transcript_reason": "no_audio_stream",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DgkKwdXSeEZ/?hvrq=OWZtamE2ZDFsZzF6": {
+  "fetched_at": "2026-12-28T19:12:27Z",
+  "elapsed_ms": 802,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DgkKwdXSeEZ/?hvrq=OWZtamE2ZDFsZzF6",
+  "route": "instagram",
+  "ok": false,
+  "http_status": null,
+  "depth": "none",
+  "missing": [
+   "fetch_failed"
+  ],
+  "raindrop_id": 1956661573,
+  "rid_source": "exact",
+  "text_chars": 0,
+  "text_sha1": "",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "og:meta無し（JS殻/ログイン壁の可能性）",
+  "fail_reason": "instagram_no_og_meta",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DgkKwdXSeEZ?hvrq=OWZtamE2ZDFsZzF6",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/tokufxug/status/2129395211378078012?a=QwmODvQgofe3rfElxz4&s=12": {
+  "fetched_at": "2026-12-28T19:12:38Z",
+  "elapsed_ms": 10945,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/tokufxug/status/2129395211378078012?a=QwmODvQgofe3rfElxz4&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1957758689,
+  "rid_source": "exact",
+  "text_chars": 621,
+  "text_sha1": "ac359d5ed9ee8f3f870fb9cd9a0d71028e472395",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "Rhino上でAIプラグインを使用して、スケッチベースの指示から建築モデルを自動生成する様子を映している。 動画の具体的な内容は以下の通り。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "silent",
+    "flagged": 0,
+    "duration_s": 34
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/tokufxug/status/2129395211378078012?a=QwmODvQgofe3rfElxz4",
+  "success": true,
+  "transcript_reason": "silent",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhdeJf_hMH6/?fqnt=MW9iNzk2cnB0bTViNw==": {
+  "fetched_at": "2026-12-28T19:13:05Z",
+  "elapsed_ms": 18953,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhdeJf_hMH6/?fqnt=MW9iNzk2cnB0bTViNw==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1981643053,
+  "rid_source": "exact",
+  "text_chars": 644,
+  "text_sha1": "75544b1d2c44c5bbb84521d45579a548f4367eaa",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "動画には、3DモデリングソフトやAIなどのツールで生成されたと考えられる、おしゃれな内装のインテリアのモデリング過程（ワイヤーフレームからレンダリング、カラーリングへ）が次々と映し出されています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 8
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhdeJf_hMH6?fqnt=MW9iNzk2cnB0bTViNw==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhEGANaxJkk/?fqnt=bTl5OTI2bjRvbWZn": {
+  "fetched_at": "2026-12-28T19:13:31Z",
+  "elapsed_ms": 25102,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhEGANaxJkk/?fqnt=bTl5OTI2bjRvbWZn",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1982242155,
+  "rid_source": "exact",
+  "text_chars": 357,
+  "text_sha1": "8c86a54e01618be24b89b4cc17d9be399b517e1a",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "Blenderの3D制作をAIアシスタントに指示できる95個のスキルの中から、主要な6つのスキルについて解説する動画です。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 0,
+    "duration_s": 67
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhEGANaxJkk?fqnt=bTl5OTI2bjRvbWZn",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhShrdfx6_L/?lqvp=ZGlmOThmZTk2dmU0": {
+  "fetched_at": "2026-12-28T19:13:52Z",
+  "elapsed_ms": 19823,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhShrdfx6_L/?lqvp=ZGlmOThmZTk2dmU0",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1982251375,
+  "rid_source": "exact",
+  "text_chars": 660,
+  "text_sha1": "30f09a006c849f0022ee8564c24564f1eb2da2df",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "ワイヤーフレームと完成予想図を交互に示しながら、モデリングのプロセスを紹介するものです。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 5
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhShrdfx6_L?lqvp=ZGlmOThmZTk2dmU0",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhfNw2gorC6/?avpt=MTloNmh6cXZkcWhkcg==": {
+  "fetched_at": "2026-12-28T19:14:19Z",
+  "elapsed_ms": 26840,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhfNw2gorC6/?avpt=MTloNmh6cXZkcWhkcg==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1982251894,
+  "rid_source": "exact",
+  "text_chars": 317,
+  "text_sha1": "f40bfa82a89fb4cde3022f6abbd6b88334f4eb8a",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "3DCGアニメーション作品の、さまざまなレイヤーを重ねることで仕上がっていく過程が紹介されています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 2,
+    "duration_s": 30
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhfNw2gorC6?avpt=MTloNmh6cXZkcWhkcg==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/aworker6/status/2136801702082740313?Ow=vZkPCUzIQxboCqErKoU&s=12": {
+  "fetched_at": "2026-12-28T19:14:22Z",
+  "elapsed_ms": 2142,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/aworker6/status/2136801702082740313?Ow=vZkPCUzIQxboCqErKoU&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1981616044,
+  "rid_source": "exact",
+  "text_chars": 5823,
+  "text_sha1": "71ffc2831a19143c08d116a4996c6282ea6fe6b3",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/aworker6/status/2136801702082740313?Ow=vZkPCUzIQxboCqErKoU",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/suemaruuuuuux/status/2137360017087156450?RO=0gHwPYJcfVQfnQd5iX4&s=12": {
+  "fetched_at": "2026-12-28T19:14:46Z",
+  "elapsed_ms": 22658,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/suemaruuuuuux/status/2137360017087156450?RO=0gHwPYJcfVQfnQd5iX4&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1982071400,
+  "rid_source": "exact",
+  "text_chars": 954,
+  "text_sha1": "c818c305714220da1729df5f0e75d13104bc5e4d",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "鉄道沿いの風景における、AIを用いた植物生成手法の比較。 AIツールによる景観生成の比較デモンストレーション。",
+  "image_summary": "1つのSNS投稿に添付された2枚の画像で、アニメ調の日本家屋の3DモデルやCGのブラッシュアップの変遷を比較しています。以下の通りです。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 0,
+    "duration_s": 22
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/suemaruuuuuux/status/2137360017087156450?RO=0gHwPYJcfVQfnQd5iX4",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/tanghulu188/status/2137394357275676761?AN=UGHYeGN_TUfl3fg0AoY&s=12": {
+  "fetched_at": "2026-12-28T19:14:53Z",
+  "elapsed_ms": 6303,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/tanghulu188/status/2137394357275676761?AN=UGHYeGN_TUfl3fg0AoY&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1982073084,
+  "rid_source": "exact",
+  "text_chars": 4122,
+  "text_sha1": "5f898e39dca4f993a7c8776387804c783b6774c2",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 7,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "パンや缶詰などの食品をはじめ、車の部品や工具、家電など多様な3Dモデル製品の一覧画像4枚です。以下の通りです。 1枚目の画像：食品の3Dモデル一覧です。",
+  "image_reason": "",
+  "image_read": 4,
+  "image_total": 7,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/tanghulu188/status/2137394357275676761?AN=UGHYeGN_TUfl3fg0AoY",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/natsume_aurlia/status/2137486501810430418?AN=iRv8BEBB929vBQWVdaE&s=12": {
+  "fetched_at": "2026-12-28T19:15:07Z",
+  "elapsed_ms": 13811,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/natsume_aurlia/status/2137486501810430418?AN=iRv8BEBB929vBQWVdaE&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1982274615,
+  "rid_source": "exact",
+  "text_chars": 1642,
+  "text_sha1": "5a4cc01366c29be03631bfd2753b4fa3a50de991",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "動画では、PC画面上で「Encore」というチケット購入アプリを使った決済の様子が映し出されています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/natsume_aurlia/status/2137486501810430418?AN=iRv8BEBB929vBQWVdaE",
+  "success": true,
+  "transcript_reason": "no_audio_stream",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/polynyan3000/status/2137408691976749308?2N=BqdRulir2NnUKAuU9Ac&s=12": {
+  "fetched_at": "2026-12-28T19:15:16Z",
+  "elapsed_ms": 8786,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/polynyan3000/status/2137408691976749308?2N=BqdRulir2NnUKAuU9Ac&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1982275267,
+  "rid_source": "exact",
+  "text_chars": 1419,
+  "text_sha1": "ca78356d6ed442363bbcdfe7dc3984bd23ca3036",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "3Dアセットにおける、綺麗でシンプルな状態（左側）と、細部まで描き込まれたリアルな質感（右側）の比較です。 1段目 ・左側：綺麗に塗装された黒い街灯の上部。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/polynyan3000/status/2137408691976749308?2N=BqdRulir2NnUKAuU9Ac",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/civertv/status/2137509324746568175?EC=kRPW4y0h-8gm_fJTrQY&s=12": {
+  "fetched_at": "2026-12-28T19:15:29Z",
+  "elapsed_ms": 11626,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/civertv/status/2137509324746568175?EC=kRPW4y0h-8gm_fJTrQY&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1982304924,
+  "rid_source": "exact",
+  "text_chars": 1222,
+  "text_sha1": "7b015adf0af4cc1a685aa8c4c5fc68fd11b6323a",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "AI生成ツールを使わず、BlenderとClaudeを活用し、実写風の映像内にある電車などの被写体を箱や円柱などの単純な幾何学模様に置き換えて、リアルな動きや炎を再現している様子が映し出されている。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 12
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/civertv/status/2137509324746568175?EC=kRPW4y0h-8gm_fJTrQY",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/p/DgvC17PGdLo/?hvrq=MW50aGs2Y3BuaW14bw==": {
+  "fetched_at": "2026-12-28T19:15:42Z",
+  "elapsed_ms": 11929,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/p/DgvC17PGdLo/?hvrq=MW50aGs2Y3BuaW14bw==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "audio_content"
+  ],
+  "raindrop_id": 1981639959,
+  "rid_source": "exact",
+  "text_chars": 486,
+  "text_sha1": "30e46a9995d7f60e0f9f395a28c840a016fb1350",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 14,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "雪景色の中、赤い金属製の屋根や壁と土手のような地形が組み合わさった近代的な建物を伝える投稿です。 1枚目：上空から見下ろした雪景色の敷地。",
+  "image_reason": "",
+  "image_read": 4,
+  "image_total": 14,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/p/DgvC17PGdLo?hvrq=MW50aGs2Y3BuaW14bw==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/p/Dhak071OYqO/?bqrl=NzdqODZyMGt4dzh5": {
+  "fetched_at": "2026-12-28T19:15:44Z",
+  "elapsed_ms": 1889,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/p/Dhak071OYqO/?bqrl=NzdqODZyMGt4dzh5",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "shallow",
+  "missing": [
+   "visual_content",
+   "audio_content"
+  ],
+  "raindrop_id": 1981642798,
+  "rid_source": "exact",
+  "text_chars": 0,
+  "text_sha1": "",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   }
+  },
+  "unique_url": "https://instagram.com/p/Dhak071OYqO?bqrl=NzdqODZyMGt4dzh5",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/p/DhcBOG4FY5E/?evlk=MWdwb3BudHVxbW9veQ==": {
+  "fetched_at": "2026-12-28T19:16:00Z",
+  "elapsed_ms": 14622,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/p/DhcBOG4FY5E/?evlk=MWdwb3BudHVxbW9veQ==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "audio_content"
+  ],
+  "raindrop_id": 1982242001,
+  "rid_source": "exact",
+  "text_chars": 1442,
+  "text_sha1": "4294dc3be72bc1307f644f37794023511c5ce5c9",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "画像群は、メディアアートや文化論に関する書籍の表紙や雑誌をコラージュ風に配置し、知的な探求や出版物の多様性を伝えています。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/p/DhcBOG4FY5E?evlk=MWdwb3BudHVxbW9veQ==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.threads.com/share/DlOuRDzgv": {
+  "fetched_at": "2026-12-28T19:16:04Z",
+  "elapsed_ms": 2920,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.threads.com/share/DlOuRDzgv",
+  "route": "threads",
+  "ok": true,
+  "http_status": null,
+  "depth": "shallow",
+  "missing": [
+   "visual_content",
+   "audio_content"
+  ],
+  "raindrop_id": 1982242491,
+  "rid_source": "exact",
+  "text_chars": 38,
+  "text_sha1": "7c200714ea8b6b8b6338c6cdceecc3b56e334a22",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://threads.com/share/DlOuRDzgv",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.threads.com/share/ITgIdxr4a": {
+  "fetched_at": "2026-12-28T19:16:06Z",
+  "elapsed_ms": 2246,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.threads.com/share/ITgIdxr4a",
+  "route": "threads",
+  "ok": true,
+  "http_status": null,
+  "depth": "shallow",
+  "missing": [
+   "visual_content",
+   "audio_content"
+  ],
+  "raindrop_id": 1982242904,
+  "rid_source": "exact",
+  "text_chars": 304,
+  "text_sha1": "656aa5f4d5cb49a73d0b6d5cf66957fd2ba3adeb",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://threads.com/share/ITgIdxr4a",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.threads.com/share/FT9Jsr25l": {
+  "fetched_at": "2026-12-28T19:16:07Z",
+  "elapsed_ms": 879,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.threads.com/share/FT9Jsr25l",
+  "route": "threads",
+  "ok": true,
+  "http_status": null,
+  "depth": "shallow",
+  "missing": [
+   "visual_content",
+   "audio_content"
+  ],
+  "raindrop_id": 1982243997,
+  "rid_source": "exact",
+  "text_chars": 61,
+  "text_sha1": "78dfac0a06376349748874d3bbe5771d670150a0",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://threads.com/share/FT9Jsr25l",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.threads.com/share/H-cFNMWpm": {
+  "fetched_at": "2026-12-28T19:16:08Z",
+  "elapsed_ms": 1178,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.threads.com/share/H-cFNMWpm",
+  "route": "threads",
+  "ok": true,
+  "http_status": null,
+  "depth": "shallow",
+  "missing": [
+   "visual_content",
+   "audio_content"
+  ],
+  "raindrop_id": 1982244767,
+  "rid_source": "exact",
+  "text_chars": 18,
+  "text_sha1": "94a65dfa9d0a99504a88c9873bce80d17f2ee21e",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://threads.com/share/H-cFNMWpm",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
  }
 }
