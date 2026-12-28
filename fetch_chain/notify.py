@@ -42,10 +42,11 @@ def discord_messages(status, events, previous):
         if not name:
             continue
         subject = {'web': 'Web ページ', 'youtube': 'YouTube の動画情報'}.get(ch, f'{name} の投稿')
+        if previous.get('channels', {}).get(ch, {}).get('level') == result['level']:
+            continue
         if result['level'] == 'down':
-            if previous.get('channels', {}).get(ch, {}).get('level') != 'down':
-                yield True, (f'🔴 **{subject}が読めなくなっています**\n'
-                             f'→ AI に「{name} の取り方を直して」と頼んでください')
+            yield True, (f'🔴 **{subject}が読めなくなっています**\n'
+                         f'→ AI に「{name} の取り方を直して」と頼んでください')
         elif result['level'] == 'degraded':
             yield False, f'🟡 **{subject}は別の方法で読めています**\n一部の取り方が使えなくなりました'
     for line in events.splitlines():
@@ -64,16 +65,24 @@ def _post_discord(url, payload):
     target = urlsplit(url)
     if target.scheme != 'https' or not target.hostname:
         return False
-    path = target.path + ('?' + target.query if target.query else '')
+    path = target.path + '?' + (target.query + '&' if target.query else '') + 'wait=true'
     headers = {'Content-Type': 'application/json', 'User-Agent': 'FetchChainCanary/1.0'}
     for attempt in range(2):
         conn = http.client.HTTPSConnection(target.hostname, target.port, timeout=5)
         try:
             conn.request('POST', path, json.dumps(payload).encode(), headers)
             response = conn.getresponse()
+            if 200 <= response.status < 300:
+                try:
+                    receipt = json.loads(response.read())
+                except ValueError:
+                    return False
+                return isinstance(receipt, dict) and bool(receipt.get('id'))
             if response.status != 429 or attempt:
-                return 200 <= response.status < 300
+                return False
             delay = float(json.loads(response.read())['retry_after'])
+            if not 0 <= delay <= 10:
+                return False
         finally:
             conn.close()
         time.sleep(delay)

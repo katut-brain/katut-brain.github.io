@@ -44,16 +44,48 @@ class DiscordTest(unittest.TestCase):
     def test_delivery(self, conn, sleep):
         limited = Mock(status=429)
         limited.read.return_value = b'{"retry_after":0.75}'
-        conn.return_value.getresponse.side_effect = [limited, Mock(status=204), Mock(status=200)]
-        notify.send_discord(self.status, 'promoted channel=web', {}, self.hooks)
+        delivered = Mock(status=200)
+        delivered.read.return_value = b'{"id":"123"}'
+        conn.return_value.getresponse.side_effect = [limited, delivered, delivered]
+        hooks = dict(self.hooks, DISCORD_WEBHOOK_LOG=self.hooks['DISCORD_WEBHOOK_LOG'] + '?thread_id=42')
+        with redirect_stderr(io.StringIO()) as log:
+            notify.send_discord(self.status, 'promoted channel=web', {}, hooks)
+        self.assertEqual(log.getvalue(), '')
         sleep.assert_called_once_with(0.75)
         requests = conn.return_value.request.call_args_list
-        self.assertEqual([r.args[1] for r in requests], ['/alert', '/alert', '/log'])
+        self.assertEqual([r.args[1] for r in requests],
+                         ['/alert?wait=true', '/alert?wait=true', '/log?thread_id=42&wait=true'])
         for r in requests:
             self.assertTrue(r.args[3]['User-Agent'])
             data = json.loads(r.args[2])
             self.assertEqual(data['allowed_mentions'], {'parse': []})
-            self.assertEqual(data.get('flags'), 4096 if r.args[1] == '/log' else None)
+            self.assertEqual(data.get('flags'), 4096 if r.args[1].startswith('/log?') else None)
+
+    @patch('http.client.HTTPSConnection')
+    def test_requires_receipt(self, conn):
+        for status, body in [(204, b''), (200, b'{}'), (200, b'not JSON'),
+                             (200, b'{"id":null}'), (500, b'{"id":"123"}')]:
+            with self.subTest(status=status, body=body), redirect_stderr(io.StringIO()) as log:
+                response = conn.return_value.getresponse.return_value
+                response.status = status
+                response.read.return_value = body
+                notify.send_discord(self.status, '', {}, self.hooks)
+                self.assertIn('Discord delivery failed', log.getvalue())
+
+    @patch('time.sleep')
+    @patch('http.client.HTTPSConnection')
+    def test_retry_limit(self, conn, sleep):
+        limited = Mock(status=429)
+        limited.read.return_value = b'{"retry_after":10.01}'
+        conn.return_value.getresponse.return_value = limited
+        url = self.hooks['DISCORD_WEBHOOK_ALERT']
+        self.assertFalse(notify._post_discord(url, {}))
+        sleep.assert_not_called()
+        self.assertEqual(conn.return_value.request.call_count, 1)
+        limited.read.return_value = b'{"retry_after":10}'
+        self.assertFalse(notify._post_discord(url, {}))
+        sleep.assert_called_once_with(10)
+        self.assertEqual(conn.return_value.request.call_count, 3)
 
     @patch('http.client.HTTPSConnection')
     def test_failure_isolated(self, conn):
@@ -77,7 +109,8 @@ class DiscordTest(unittest.TestCase):
     @patch('http.client.HTTPSConnection')
     def test_stale_report_and_recovery(self, conn, env):
         env.environ = self.hooks
-        conn.return_value.getresponse.return_value.status = 204
+        conn.return_value.getresponse.return_value.status = 200
+        conn.return_value.getresponse.return_value.read.return_value = b'{"id":"123"}'
         current, events, previous = Mock(), Mock(), Mock()
         current.read_text.return_value = json.dumps(dict(self.status, checked_at='today'))
         events.read_text.return_value = 'promoted channel=web'
@@ -88,6 +121,14 @@ class DiscordTest(unittest.TestCase):
                                                       'channels': {'x_post': {'level': 'ok'}}})
         notify.discord_main(current, events, previous)
         self.assertEqual(conn.return_value.request.call_count, 2)
+
+    def test_degraded_transitions(self):
+        now = {'channels': {'x_post': {'level': 'degraded'}}}
+        self.assertEqual(list(notify.discord_messages(now, '', now)), [])
+        for level in ('ok', 'down'):
+            before = {'channels': {'x_post': {'level': level}}}
+            messages = list(notify.discord_messages(now, '', before))
+            self.assertEqual([(alert, text[0]) for alert, text in messages], [(False, '🟡')])
 
     def test_changes(self):
         before = {'channels': {'threads': {'level': 'down'}, 'x_post': {'level': 'ok'}}}
