@@ -130,5 +130,71 @@
   "attempt_seq": 2,
   "prior_success": false,
   "unique_success": true
+ },
+ "https://mauml.musabi.ac.jp/wp-content/uploads/2018/12/ILN179.pdf": {
+  "fetched_at": "2026-12-28T02:58:03Z",
+  "elapsed_ms": 1615,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://mauml.musabi.ac.jp/wp-content/uploads/2018/12/ILN179.pdf",
+  "route": "web",
+  "ok": true,
+  "http_status": 200,
+  "depth": "partial",
+  "missing": [
+   "article_body_tail"
+  ],
+  "raindrop_id": 1981478112,
+  "rid_source": "exact",
+  "text_chars": 8000,
+  "text_sha1": "f6956a187ddeb242238621ba7e6cdf3ebb4dc874",
+  "body_chars": 295164,
+  "desc_chars": 0,
+  "body_truncated": true,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://mauml.musabi.ac.jp/wp-content/uploads/2018/12/ILN179.pdf",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
  }
 }
