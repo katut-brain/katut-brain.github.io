@@ -45,6 +45,11 @@ jobs:
             git -C state rm -rfq .
           fi
 
+      - name: Keep previous status for Discord
+        continue-on-error: true
+        run: |
+          if [ -f state/status.json ]; then cp state/status.json previous.json; fi
+
       - name: Run canary
         id: canary
         working-directory: fetch_chain
@@ -104,6 +109,16 @@ jobs:
                                        headers={"Content-Type": "application/json"})
           urllib.request.urlopen(req, timeout=20).read()
           PY
+
+      - name: Notify Discord
+        if: ${{ !cancelled() && steps.discover.outcome == 'success' && (steps.canary.outputs.code != '0' || steps.discover.outputs.events == '1') }}
+        continue-on-error: true
+        timeout-minutes: 1
+        working-directory: fetch_chain
+        env:
+          DISCORD_WEBHOOK_ALERT: ${{ secrets.DISCORD_WEBHOOK_ALERT }}
+          DISCORD_WEBHOOK_LOG: ${{ secrets.DISCORD_WEBHOOK_LOG }}
+        run: python notify.py --discord ../state/status.json ../discover.txt ../previous.json
 
       - name: Fail the run when the canary failed
         if: steps.canary.outputs.code != '0'
