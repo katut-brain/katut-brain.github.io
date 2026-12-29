@@ -82,7 +82,7 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
 <div class="wrap">
   <a class="back" href="../index.html">← 戻る</a>
   <h1>2026-12-29 の振り返り</h1>
-  <div class="meta">実在の街を3D映像の素材にする試み2件：PLATEAU・3DGSのテストと「Make Shibuya」・午後の主役は「AIに何を渡すと本物らしくなるか」：3Dの汚れと境界・撮影指示・知識ファイルなど14件</div>
+  <div class="meta">実在の街を3D映像の素材にする試み2件：PLATEAU・3DGSのテストと「Make Shibuya」・午後の主役は「AIに何を渡すと本物らしくなるか」：3Dの汚れと境界・撮影指示・知識ファイルなど14件・AIに渡す「作り方の型」：コードで建てる街と・思考の原則（2件）</div>
 
   <section class="summary">
     <h2>まとめ</h2>
@@ -94,6 +94,8 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
     <div class="q"><b>次に考える問い：</b>自分の敷地を映像にするとき、撮影して写し取る部分と、モデルで作り直す部分の境目をどこに引くか。</div>
   <p>追記 12/29 22:50 JST: 午後から夜にかけての保存を貫くのは、「本物らしさは、こちらがどれだけ理由と条件を言葉にできるかで決まるのではないか」という問いだった。草と舗装の境界、錆の進み方、レンズと光は、どれも「リアルに」を条件に分解している。同じ作法は知識ファイルにも現れ、経緯・指標・確定値を書いて渡すと AI の判断が人に近づく。</p>
 <p>追記 12/29 22:50 JST: 建築側では、線を引かずに小屋を設計した実験と、OMAの初期の一枚が並んだ。操作を手放すほど、何を構想しどう評価するかが問われるという含意がある。今日は「作りたい」軸が強く、AI×3Dの関心は12月24日から6日続いている。</p>
+<p>追記 12/30 04:14 JST: 2件に通じるのは、AIの出来を左右するのは一度の指示の上手さより、渡す手順の型ではないか、という関心だ。一方はBlenderの街づくりを、灰色の箱で明暗を合わせる段階、質感、霧と光の帯というあと工程に分けた実例。もう一方は、問題を事実まで分解する、失敗から逆算する、といった考え方の手順書だった。</p>
+<p>追記 12/30 04:14 JST: どちらも「知る・紹介したい」軸の保存だが、街の事例はそのまま「作りたい」にもつながる。3D×AIへの関心はこの1週間ほぼ毎日保存に現れていて、単発の流行追いというより育っている軸と言えそうだ。</p>
 </section>
 
   <h2>🔎 深掘り（関連記事）</h2>
@@ -102,6 +104,7 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
     <ul class="ilist">
       <li><a href="https://www.mlit.go.jp/plateau/use-case/uc25-13/" target="_blank" rel="noopener"><b>デジタルツインを活用した体験型コンテンツの展示（PLATEAUユースケース）</b></a> <span>→ 渋谷と京都の没入体験で都市モデル・3DGS・ワイヤーフレームを併用した事例。低解像度が続く区間は酔いを強めたため、3DGSなどで減らしている。撮影は数百〜数千枚単位で、写し取る側にも手間がかかる。</span></li>
     <li><a href="https://www.strayspark.studio/blog/procedural-weathering-blender-geometry-nodes" target="_blank" rel="noopener"><b>Procedural weathering（Blender Geometry Nodes）</b></a> <span>→ 凸の角は摩耗、隙間は汚れ、上向きの面は堆積というように、法線と曲率からマスクを作る。錆は摩耗の上に重ね、ノイズで均一さを崩すという順序が、そのまま指示文の骨格になる。</span></li>
+<li><a href="https://arxiv.org/abs/2508.08228" target="_blank" rel="noopener"><b>LL3M: Large Language 3D Modelers</b></a> <span>→ 2025年の研究。複数のLLMがBlenderのPythonを分担して書き、コードと描画結果を見て自己修正する。成果物がコードなので後から読んで直せる点が、街の事例の強みと重なる。</span></li>
 </ul>
   </section>
 
@@ -226,7 +229,26 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
     </div>
 </div>
 
-<!-- run-timing schema=v2 status=complete target=2026-12-29 run_id=9a4b2c56 saves=14 step1_s=9 step2_s=11 step2_5_s=2 step3_s=4 step4_s=377 step4_5_s=0 step5_s=0 step7_s=11 total_s=414 -->
+
+<h2>➕ 追記（12/30 04:14 JST）</h2>
+<div class="cards">
+<div class="vcard">
+      <a class="vlink" href="https://x.com/nagi_aiwatch/status/2137762490196836597?Ki=zmkGvA6vMgtYU00Czd8&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/amplify_video_thumb/1959919742153818112/img/Je-B4K15Q29Wcjic.jpg" onerror="this.remove()"><span class="ph">X @nagi_aiwatch</span></div>
+        <div class="vbody"><div class="vtitle">21体のAIがPythonで組んだ街と、霧と光の帯のあと足し</div><div class="vdesc">CGアーティストのAbrar Ahmed氏がBlenderとNukeで作った「CINEMATIC CITY」を、Prithvi-Web氏の監督でAIエージェント21体がコードだけで再構築した事例の紹介。投稿によればM5のMacBook Airで約90秒で街が建ち、太陽から見た影の地図を使うことで、光の帯は1コマ約4分の3D計算をやり直さず数秒でかけ直せる。窓の映り込みに霞が乗らないなどの弱点と失敗談も、全15章のガイドに公開されている。</div><div class="vsaved">保存 12/29 23:23</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/nagi_aiwatch/status/2137762490196836597?Ki=zmkGvA6vMgtYU00Czd8&amp;s=12" data-title="21体のAIがPythonで組んだ街と、霧と光の帯のあと足し" data-rid="1983576678">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://x.com/claudecodejyuku/status/2137773866915393938?R5=KXNVFkvcvwCxc4LpjHE&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fclaudecodejyuku%2Fstatus%2F2137773866915393938%3FR5%3DKXNVFkvcvwCxc4LpjHE%26s%3D12" onerror="this.remove()"><span class="ph">X @ClaudeCodejyuku</span></div>
+        <div class="vbody"><div class="vtitle">AIに入れる前に知りたい思考の原則10選</div><div class="vdesc">「AIに入れると返答が格段に上がる」として、自身の投稿を引用した紹介。引用元の画像は第一原理・逆転・二次的思考・ベイズ更新・認知バイアス点検など10の思考法を挙げる（全10枚のうち読み取れたのは先頭4枚）。第一原理は「前提を書き出し、物理的・論理的な事実まで分解して組み直す」、逆転は「先に失敗の原因を洗い出して防ぐ」という手順つき。返答が良くなるという効果は投稿者の主張で、検証は示されていない。</div><div class="vsaved">保存 12/29 23:25</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/claudecodejyuku/status/2137773866915393938?R5=KXNVFkvcvwCxc4LpjHE&amp;s=12" data-title="AIに入れる前に知りたい思考の原則10選" data-rid="1983579075">💬 AIと話す</button>
+    </div>
+</div>
+
+<!-- run-timing schema=v2 status=complete target=2026-12-29 run_id=6522eadf saves=2 step1_s=7 step2_s=13 step2_5_s=70 step3_s=6 step4_s=130 step4_5_s=33 step5_s=0 step7_s=4 total_s=263 -->
 </footer>
 </div>
 <script>

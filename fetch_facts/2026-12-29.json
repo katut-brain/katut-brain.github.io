@@ -1081,5 +1081,485 @@
   "attempt_seq": 1,
   "prior_success": false,
   "unique_success": true
+ },
+ "https://x.com/itarutomy/status/2129337519317680491?a=rYiFFE1x_ZRM9dM_oQw&s=12": {
+  "fetched_at": "2026-12-29T19:10:38Z",
+  "elapsed_ms": 7814,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/itarutomy/status/2129337519317680491?a=rYiFFE1x_ZRM9dM_oQw&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1957764144,
+  "rid_source": "exact",
+  "text_chars": 11806,
+  "text_sha1": "f4a38490f7d8369d79857c5fa34365732a2f86cd",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "実世界の映像から、高品質な3D再構成、メッシュインスタンス、鳥瞰図（BEV）を生成する手法の結果を示す画像です。 各画像の内容は以下の通りです。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/itarutomy/status/2129337519317680491?a=rYiFFE1x_ZRM9dM_oQw",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/jasperdai999/status/2129514987857281113?a=PsTQuIJNjZO_A6PrVgI&s=12": {
+  "fetched_at": "2026-12-29T19:10:44Z",
+  "elapsed_ms": 5627,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/jasperdai999/status/2129514987857281113?a=PsTQuIJNjZO_A6PrVgI&s=12",
+  "route": "x",
+  "ok": false,
+  "http_status": null,
+  "depth": "none",
+  "missing": [
+   "fetch_failed"
+  ],
+  "raindrop_id": 1957762151,
+  "rid_source": "exact",
+  "text_chars": 0,
+  "text_sha1": "",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "syndication 空/失敗 (status=403)",
+  "fail_reason": "x_syndication_http_403",
+  "fetched_via": "",
+  "fetch_chain_tried": "x_fxtwitter:x,x_vxtwitter:x",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/jasperdai999/status/2129514987857281113?a=PsTQuIJNjZO_A6PrVgI",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/burakkorglu/status/2131101933792612446?a=aHr8zT43zM9Fz3zrR0c&s=12": {
+  "fetched_at": "2026-12-29T19:10:51Z",
+  "elapsed_ms": 6101,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/burakkorglu/status/2131101933792612446?a=aHr8zT43zM9Fz3zrR0c&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1962642060,
+  "rid_source": "exact",
+  "text_chars": 1165,
+  "text_sha1": "ec3f4ff19e4d763c5bae3d2d5cca7583ba6d43dc",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "Claude Duetの機能を紹介し、週500米ドル相当のクレジット付きで試すよう促すポップアップ画面が写っています。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/burakkorglu/status/2131101933792612446?a=aHr8zT43zM9Fz3zrR0c",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/shion_takk/status/2131039986388717799?a=5y6BAavHCERwczoB8xA&s=12": {
+  "fetched_at": "2026-12-29T19:11:16Z",
+  "elapsed_ms": 24302,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/shion_takk/status/2131039986388717799?a=5y6BAavHCERwczoB8xA&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1962587395,
+  "rid_source": "exact",
+  "text_chars": 1671,
+  "text_sha1": "b3a490102580c965782a2201a8bf2a79d81af8c1",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 2,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "3次元点群やBIM・CIMを活用した3D都市モデルのビューア画面において、複数地点から点群データを統合する様子が示されています。",
+  "image_summary": "外観と内観の撮影において、1視点と3視点を統合した画像を異なる回転角度で比較し、視点統合による遮蔽部分の補完効果やその割合を示した図版です。",
+  "image_reason": "",
+  "image_read": 2,
+  "image_total": 2,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "silent",
+    "flagged": 0,
+    "duration_s": 19
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/shion_takk/status/2131039986388717799?a=5y6BAavHCERwczoB8xA",
+  "success": true,
+  "transcript_reason": "silent",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/ai_ai_ailover/status/2131324395906007514?a=gXx0gMj1CgBuAYoCJ-0&s=12": {
+  "fetched_at": "2026-12-29T19:11:38Z",
+  "elapsed_ms": 21540,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/ai_ai_ailover/status/2131324395906007514?a=gXx0gMj1CgBuAYoCJ-0&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1964048677,
+  "rid_source": "exact",
+  "text_chars": 407,
+  "text_sha1": "4798dee34a973081180134cfd3f3023b49ae1fe4",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "Appleの「Vision Pro」を使用することで、場所を選ばずに理想的な仕事環境を構築できる便利さについて説明しています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 9,
+    "duration_s": 166
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/ai_ai_ailover/status/2131324395906007514?a=gXx0gMj1CgBuAYoCJ-0",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/nagi_aiwatch/status/2137762490196836597?Ki=zmkGvA6vMgtYU00Czd8&s=12": {
+  "fetched_at": "2026-12-29T19:13:26Z",
+  "elapsed_ms": 33620,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/nagi_aiwatch/status/2137762490196836597?Ki=zmkGvA6vMgtYU00Czd8&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1983576678,
+  "rid_source": "exact",
+  "text_chars": 11311,
+  "text_sha1": "d6a28ccdc8f0160bc20e9ea7e5cc0cd944dd8867",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "実写のニューヨークの街並みと、3DCGによる都市景観のメイキング工程を比較しながら、制作プロセスを紹介しています。 映像は、まず実写のニューヨークの上空からの俯瞰映像で始まります。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 4,
+    "duration_s": 65
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/nagi_aiwatch/status/2137762490196836597?Ki=zmkGvA6vMgtYU00Czd8",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/claudecodejyuku/status/2137773866915393938?R5=KXNVFkvcvwCxc4LpjHE&s=12": {
+  "fetched_at": "2026-12-29T19:13:44Z",
+  "elapsed_ms": 12663,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/claudecodejyuku/status/2137773866915393938?R5=KXNVFkvcvwCxc4LpjHE&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1983579075,
+  "rid_source": "exact",
+  "text_chars": 4056,
+  "text_sha1": "03966f2f377af83aa26901258ac70a41bd89e83d",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "認知アーキテクチャの図解や10の思考法、さらに第1から第3原則の具体的な解説と実践手順が記された4枚の画像です。",
+  "image_reason": "",
+  "image_read": 4,
+  "image_total": 10,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/claudecodejyuku/status/2137773866915393938?R5=KXNVFkvcvwCxc4LpjHE",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
  }
 }
