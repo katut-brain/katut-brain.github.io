@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-29 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2026-12-29 の振り返り</h1>
+  <div class="meta">実在の街を3D映像の素材にする試み2件：PLATEAU・3DGSのテストと「Make Shibuya」</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>昼前に続けて保存された2件は、どちらも実在の街を3D映像の題材にしている。片方は実写・PLATEAU・3DGSを重ねるテストで、もう片方は渋谷を「作る」と掲げた投稿。街をゼロから作り込むより、公開データと撮影を材料にして組み立てるという含意がある。AIと3Dをめぐる関心は12月24日から6日続いていて、今日は「作りたい」軸寄り。</p>
+    <ul class="pts">
+      <li><b>材料を重ねる</b>：都市モデル、撮影由来の3DGS、実写のどれに何を受け持たせるかが設計の中心になるという含意がある</li>
+      <li><b>カメラも作る対象</b>：投稿の要素に「カメラの振り付け」が入っていて、形だけでなく見せる順路まで指示できるのかという問いを立てる</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>自分の敷地を映像にするとき、撮影して写し取る部分と、モデルで作り直す部分の境目をどこに引くか。</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">PLATEAUと3DGSで街の映像を作る</div>
+    <ul class="ilist">
+      <li><a href="https://www.mlit.go.jp/plateau/use-case/uc25-13/" target="_blank" rel="noopener"><b>デジタルツインを活用した体験型コンテンツの展示（PLATEAUユースケース）</b></a> <span>→ 渋谷と京都の没入体験で都市モデル・3DGS・ワイヤーフレームを併用した事例。低解像度が続く区間は酔いを強めたため、3DGSなどで減らしている。撮影は数百〜数千枚単位で、写し取る側にも手間がかかる。</span></li>
+    </ul>
+  </section>
+
+  <h2>🧊 3DCG・映像表現（2件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://www.threads.com/share/LIVqW8kSp" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t51.82787-15/958340402_18656065540012983_1522236806554969051_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=111&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=FFuY1IcIwLcQ7kNvwHrMjXt&amp;_nc_oc=AdpJ5eZhj_qmkttZEFfxQo--DzJ-Mqu4dCjcdSEs988vLOofh2Z2myqXobHZv-3ZdA8&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-1.cdninstagram.com&amp;_nc_gid=NnSjbjVWa08JkRPbfNTDEA&amp;_nc_ss=7c30f&amp;_nc_ct=FQQlFBUKLDwVChUKAAAA&amp;oh=00_AQZnop7EbQIxbBHZYuyfLoLdoZtyFIKFS_AVxvM40dXzwg&amp;oe=6B38CEEE" onerror="this.remove()"><span class="ph">Threads</span></div>
+        <div class="vbody"><div class="vtitle">GPT6.3 Astraテスト：実写×PLATEAU×3DGS</div><div class="vdesc">投稿者 ____mks._ が挙げる要素は、実写、PLATEAU、3DGS、独自レンダー、カメラの振り付け。タグは #codex と #富山。※画像の内容は未取得。※音声の内容は未取得。</div><div class="vsaved">保存 12/29 11:02</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.threads.com/share/LIVqW8kSp" data-title="GPT6.3 Astraテスト：実写×PLATEAU×3DGS" data-rid="1982933304">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.threads.com/share/NxBCns9JQ" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fco2-1.cdninstagram.com/v/t51.71878-15/985192508_1606100004887240_8879328197265866925_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=107&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=TRRfTw0lLEkQ7kNvwHN26NN&amp;_nc_oc=AdrkHujiShUgsACB-CkmEPBkwBZewCIBOcdPuvgNjgKsejT1eQUuArDiQSEsQ93pSVw&amp;_nc_zt=23&amp;_nc_ht=scontent-fco2-1.cdninstagram.com&amp;_nc_gid=aKGfQYYfZ9XwL2EkxMzOGw&amp;_nc_ss=7c30f&amp;_nc_ct=FQQlAhUKLDwVChUKAAAA&amp;oh=00_AQZ8uwmBTWiOppbwDiquBy6HRzbwrALgLsh6Yru7dy6N7g&amp;oe=6B38ED3B" onerror="this.remove()"><span class="ph">Threads</span></div>
+        <div class="vbody"><div class="vtitle">Make Shibuya（Uzume Visuals）</div><div class="vdesc">Uzume Visuals の投稿。本文は「Make Shibuya」の2語だけで、作り方の説明は本文からは読み取れない。※画像の内容は未取得。※音声の内容は未取得。</div><div class="vsaved">保存 12/29 11:02</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.threads.com/share/NxBCns9JQ" data-title="Make Shibuya（Uzume Visuals）" data-rid="1982935031">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain<!-- run-timing schema=v2 status=complete target=2026-12-29 run_id=17cc94aa saves=2 step1_s=7 step2_s=10 step2_5_s=1 step3_s=3 step4_s=3 step4_5_s=37 step5_s=0 step7_s=13 total_s=74 -->
+</footer>
+</div>
+<script>
+ function openChat(btn) {
+   var url = btn.getAttribute('data-url');
+   var title = btn.getAttribute('data-title');
+   var rid = btn.getAttribute('data-rid');
+   var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+   var workdir = 'C:\\Users\\katut';
+   var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+   var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+     'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+     bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+     'あればそのノートに今回の深掘り内容を追記する。' +
+     'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+     '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+   var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+   location.href = link;
+ }
+
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>
