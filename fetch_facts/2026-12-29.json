@@ -132,5 +132,954 @@
   "attempt_seq": 1,
   "prior_success": false,
   "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhftD8UC4DI/?hvrq=bHczdmpjbHBjdDA3": {
+  "fetched_at": "2026-12-29T13:49:04Z",
+  "elapsed_ms": 69982,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhftD8UC4DI/?hvrq=bHczdmpjbHBjdDA3",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1983096605,
+  "rid_source": "exact",
+  "text_chars": 508,
+  "text_sha1": "c204251ca4c10d29288e255f29aff703d81df3c7",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "3DプリンターでOrcaslicerと非平面印刷プラグインを使い、積層痕を残さず曲面を滑らかに仕上げるノンプラナー印刷の手法と通常印刷との違いを紹介する動画。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.6-flash",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "exception:ServerError:503",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 3,
+    "duration_s": 26
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhftD8UC4DI?hvrq=bHczdmpjbHBjdDA3",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/Dhgu1_nKA7Q/?bqrl=cDlzOTFvYm1lYW54": {
+  "fetched_at": "2026-12-29T13:44:28Z",
+  "elapsed_ms": 28940,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/Dhgu1_nKA7Q/?bqrl=cDlzOTFvYm1lYW54",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1983096750,
+  "rid_source": "exact",
+  "text_chars": 1090,
+  "text_sha1": "717fcce97f7683a345b3c44351bb791c430bc0b6",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "ポリゴン数を増やさずに3Dマテリアルに深みを出せる、Blenderの無料アドオン「Parallax Node」について解説するものです。 以下は、動画の詳細な要約です。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 0,
+    "duration_s": 31
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/Dhgu1_nKA7Q?bqrl=cDlzOTFvYm1lYW54",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/liuguang710820/status/2137508663103545471?Ow=pDxBEvsmW__ydFptG-M&s=12": {
+  "fetched_at": "2026-12-29T13:44:54Z",
+  "elapsed_ms": 25842,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/liuguang710820/status/2137508663103545471?Ow=pDxBEvsmW__ydFptG-M&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1983042709,
+  "rid_source": "exact",
+  "text_chars": 966,
+  "text_sha1": "07d7eb88d357716e1a80e9af990596bfe4135042",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "PythonとBlenderを活用し、OpenStreetMapとLiDARデータを用いて再構築したエディンバラの街並みを紹介する映像である。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 2,
+    "duration_s": 30
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/liuguang710820/status/2137508663103545471?Ow=pDxBEvsmW__ydFptG-M",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/ai_300/status/2137322639119044976?AN=nfgXmiXuAJ1mCmdyGdU&s=12": {
+  "fetched_at": "2026-12-29T13:45:08Z",
+  "elapsed_ms": 12972,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/ai_300/status/2137322639119044976?AN=nfgXmiXuAJ1mCmdyGdU&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1983044402,
+  "rid_source": "exact",
+  "text_chars": 5707,
+  "text_sha1": "fd3753e12d699d21903cd8092f5fe0e680cefd4c",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 3,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "ゲームや物理シミュレーションで使えるNVIDIAの3D素材集「NVIDIA SimReady Assets」の概要、フォルダ構成、AI活用手順を解説した3枚の画像。",
+  "image_reason": "",
+  "image_read": 3,
+  "image_total": 3,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/ai_300/status/2137322639119044976?AN=nfgXmiXuAJ1mCmdyGdU",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/codelamp_dev/status/2137584047698444642?LW=Wrcf9McUphWAH8GqEdQ&s=12": {
+  "fetched_at": "2026-12-29T13:45:41Z",
+  "elapsed_ms": 32720,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/codelamp_dev/status/2137584047698444642?LW=Wrcf9McUphWAH8GqEdQ&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1983044763,
+  "rid_source": "exact",
+  "text_chars": 1528,
+  "text_sha1": "e579b16018946791d14cf6787f7a7487d442ba4b",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 2,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "AI技術を用いたグラフィック描写の比較を示す動画で、プロンプトの指定の細かさがシーンの自然さにどう影響するかを解説しています。",
+  "image_summary": "ブロック舗装と人工的な芝生の間に土とコケの境界線が追加される前の画像と、追加された後の画像です。 1枚目の画像：ブロック舗装と、その手前に広がる均一な緑色の芝生の様子。",
+  "image_reason": "",
+  "image_read": 2,
+  "image_total": 3,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 0,
+    "duration_s": 22
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/codelamp_dev/status/2137584047698444642?LW=Wrcf9McUphWAH8GqEdQ",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/kfkouda/status/2137367188260688006?Dk=7UCRDQdRIoh_Gnx5LCM&s=12": {
+  "fetched_at": "2026-12-29T13:45:48Z",
+  "elapsed_ms": 6068,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/kfkouda/status/2137367188260688006?Dk=7UCRDQdRIoh_Gnx5LCM&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1983045071,
+  "rid_source": "exact",
+  "text_chars": 555,
+  "text_sha1": "095881a5103d78e33b5ec1e9ecda79a8ec7548e6",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "レム・コールハース率いるOMAによる1982年のヴィルピュルのコンペ案を示す図面です。以下の通りです。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/kfkouda/status/2137367188260688006?Dk=7UCRDQdRIoh_Gnx5LCM",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/unjeon_auto/status/2137479684644577647?Ob=FK3n8qTug3vZBpvx3-A&s=12": {
+  "fetched_at": "2026-12-29T13:46:04Z",
+  "elapsed_ms": 14835,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/unjeon_auto/status/2137479684644577647?Ob=FK3n8qTug3vZBpvx3-A&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1983047283,
+  "rid_source": "exact",
+  "text_chars": 1953,
+  "text_sha1": "d995dc93ca648b17ede76827c285c675287e8a88",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "2人の女性が海が見えるテラスのイスに座り、穏やかだった昔の夏を懐かしく語り合っている。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/unjeon_auto/status/2137479684644577647?Ob=FK3n8qTug3vZBpvx3-A",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/shion_takk/status/2137551888082202857?EC=gTw4yGk60rVYg291l0I&s=12": {
+  "fetched_at": "2026-12-29T13:46:09Z",
+  "elapsed_ms": 4763,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/shion_takk/status/2137551888082202857?EC=gTw4yGk60rVYg291l0I&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1983069791,
+  "rid_source": "exact",
+  "text_chars": 1127,
+  "text_sha1": "1cf4bf41f24b0c88641b3cb3a9451f8ecca080ca",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 3,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "1つのSNS投稿に添付された4枚の画像で、それぞれ異なるコンクリートやトタンの外壁を持つ建築物の3Dモデル等における経年劣化やサビの段階的な進行具合を複数の視点から伝えています。",
+  "image_reason": "",
+  "image_read": 3,
+  "image_total": 3,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/shion_takk/status/2137551888082202857?EC=gTw4yGk60rVYg291l0I",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/super_bonochin/status/2122300818963751054?Yg=SRWNIBlByRiuWuMr6XY&s=12": {
+  "fetched_at": "2026-12-29T13:46:26Z",
+  "elapsed_ms": 15937,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/super_bonochin/status/2122300818963751054?Yg=SRWNIBlByRiuWuMr6XY&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1983081673,
+  "rid_source": "exact",
+  "text_chars": 4224,
+  "text_sha1": "58884fc334de53d0fdb349273eca2e4b1b3396ca",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 4,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "AIエージェントと育てる個人ナレッジベースの構築方法を、3層の構成やフォルダツリーを用いて解説している画像4枚です。",
+  "image_reason": "",
+  "image_read": 4,
+  "image_total": 4,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/super_bonochin/status/2122300818963751054?Yg=SRWNIBlByRiuWuMr6XY",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/light940/status/2126456534943092819?Ki=82jOF2uzy9QKvrB49EU&s=12": {
+  "fetched_at": "2026-12-29T13:46:28Z",
+  "elapsed_ms": 1753,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/light940/status/2126456534943092819?Ki=82jOF2uzy9QKvrB49EU&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1983081704,
+  "rid_source": "exact",
+  "text_chars": 8220,
+  "text_sha1": "272e5be6f3c84c6fd924c0518f315487b204ab72",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/light940/status/2126456534943092819?Ki=82jOF2uzy9QKvrB49EU",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/oktamajun/status/2137571083603874175?LW=BzDayNe7nuRWNf1eqnE&s=12": {
+  "fetched_at": "2026-12-29T13:46:45Z",
+  "elapsed_ms": 16349,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/oktamajun/status/2137571083603874175?LW=BzDayNe7nuRWNf1eqnE&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1983302379,
+  "rid_source": "exact",
+  "text_chars": 456,
+  "text_sha1": "4ca26043a7157164b9e0e4fec042fbcff7f405f0",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "3DCGのガードレールや道路標識の質感を、AIテクスチャ生成とSubstance Painterで比較する様子が映し出されている。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/oktamajun/status/2137571083603874175?LW=BzDayNe7nuRWNf1eqnE",
+  "success": true,
+  "transcript_reason": "no_audio_stream",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/p/Dg8HomSEhOO/?img_index=9&evlk=ZDg1bm0yM2ZoMWdl": {
+  "fetched_at": "2026-12-29T13:49:16Z",
+  "elapsed_ms": 11017,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/p/Dg8HomSEhOO/?img_index=9&evlk=ZDg1bm0yM2ZoMWdl",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "shallow",
+  "missing": [
+   "visual_content",
+   "audio_content"
+  ],
+  "raindrop_id": 1983078816,
+  "rid_source": "exact",
+  "text_chars": 1303,
+  "text_sha1": "1b23e2ae7f6492306a3305e272f6e1bdff67c415",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 7,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "exception:ServerError:503",
+  "image_read": 0,
+  "image_total": 7,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": true,
+  "primary_reason": "exception:ServerError:503",
+  "fallback_reason": "exception:ServerError:503",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "fail",
+    "reason": "exception:ServerError:503"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "exception:ServerError:503"
+   }
+  },
+  "unique_url": "https://instagram.com/p/Dg8HomSEhOO?evlk=ZDg1bm0yM2ZoMWdl",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://www.instagram.com/p/DhfHV3bnZo3/?img_index=6&knvt=ZG0wankxZDh4ZzRw": {
+  "fetched_at": "2026-12-29T13:46:49Z",
+  "elapsed_ms": 1512,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/p/DhfHV3bnZo3/?img_index=6&knvt=ZG0wankxZDh4ZzRw",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "shallow",
+  "missing": [
+   "visual_content",
+   "audio_content"
+  ],
+  "raindrop_id": 1983096789,
+  "rid_source": "exact",
+  "text_chars": 398,
+  "text_sha1": "b2adba5ea7ef9bf8d6b68179c5f3ed1fddb1dbd5",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "not_understood"
+   }
+  },
+  "unique_url": "https://instagram.com/p/DhfHV3bnZo3?knvt=ZG0wankxZDh4ZzRw",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.threads.com/share/FUnSCpYqQ": {
+  "fetched_at": "2026-12-29T13:46:53Z",
+  "elapsed_ms": 2900,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.threads.com/share/FUnSCpYqQ",
+  "route": "threads",
+  "ok": true,
+  "http_status": null,
+  "depth": "shallow",
+  "missing": [
+   "visual_content",
+   "audio_content"
+  ],
+  "raindrop_id": 1983097396,
+  "rid_source": "exact",
+  "text_chars": 114,
+  "text_sha1": "0d9bf9e4fea469bffbe9f9c49cc26f9dc25a0b2a",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://threads.com/share/FUnSCpYqQ",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
  }
 }
