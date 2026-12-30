@@ -1,0 +1,548 @@
+{
+ "https://x.com/khazix0918/status/2131536108823662964?a=DyeZ4mAHZ_nuOcv3l0M&s=12": {
+  "fetched_at": "2026-12-30T19:11:02Z",
+  "elapsed_ms": 23909,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/khazix0918/status/2131536108823662964?a=DyeZ4mAHZ_nuOcv3l0M&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1964071261,
+  "rid_source": "exact",
+  "text_chars": 789,
+  "text_sha1": "1aa6edf911fec3a3ab3ec1eaeb45b693caa1e17d",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "宇宙エレベーターが地球から宇宙へと上昇し、地表から壮大な宇宙空間へと視野が広がっていく様子が描かれています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 3,
+    "duration_s": 60
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/khazix0918/status/2131536108823662964?a=DyeZ4mAHZ_nuOcv3l0M",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/rewind02/status/2130641948059017411?a=nckZOs6He3HLQzRJeN8&s=12": {
+  "fetched_at": "2026-12-30T19:11:13Z",
+  "elapsed_ms": 10343,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/rewind02/status/2130641948059017411?a=nckZOs6He3HLQzRJeN8&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1964052686,
+  "rid_source": "exact",
+  "text_chars": 360,
+  "text_sha1": "2284d4cdc6b742bb124fa24a4809a12152520cac",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "都市の上空をカメラが移動しながら撮影した映像。 建物と高速道路が密集した市街地から、住宅が立ち並ぶ地域、複数の線路が交差する上空へと移り変わり、高架を走る電車が映し出されている。音声はない。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 2,
+    "duration_s": 14
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/rewind02/status/2130641948059017411?a=nckZOs6He3HLQzRJeN8",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/h_y_per/status/1952924175615836180?a=pzMQ9xwSovWLg0lY1wU&s=12": {
+  "fetched_at": "2026-12-30T19:11:42Z",
+  "elapsed_ms": 28007,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/h_y_per/status/1952924175615836180?a=pzMQ9xwSovWLg0lY1wU&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1964053334,
+  "rid_source": "exact",
+  "text_chars": 962,
+  "text_sha1": "6c8a93a103899fa4cb9410cac0826bf59c33c18c",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "美しい自然の景色が広がる洗練された室内空間の映像とともに、「Blender×UE」の建築CG講座の予約販売開始を伝える動画です。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 10
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/h_y_per/status/1952924175615836180?a=pzMQ9xwSovWLg0lY1wU",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/kanaworks_ai/status/2131718284865405311?a=Olx1tw-l3MPaC5yIyik&s=12": {
+  "fetched_at": "2026-12-30T19:12:06Z",
+  "elapsed_ms": 23533,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/kanaworks_ai/status/2131718284865405311?a=Olx1tw-l3MPaC5yIyik&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1964672278,
+  "rid_source": "exact",
+  "text_chars": 1130,
+  "text_sha1": "12b74f7f76987290cac677219b70b53a8e52b07a",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "雪に覆われた線路を赤い機関車型の除雪車が勢いよく走り抜け、大量の雪を巻き上げる様子が写っている。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 17
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/kanaworks_ai/status/2131718284865405311?a=Olx1tw-l3MPaC5yIyik",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/nayuengin/status/2134144694364111073?a=x-hQz_cBCvLrpvohGLg&s=12": {
+  "fetched_at": "2026-12-30T19:12:08Z",
+  "elapsed_ms": 1570,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/nayuengin/status/2134144694364111073?a=x-hQz_cBCvLrpvohGLg&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1972033309,
+  "rid_source": "exact",
+  "text_chars": 2231,
+  "text_sha1": "24c9f4294d7be1496032bcbff496b6ce2819ed74",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/nayuengin/status/2134144694364111073?a=x-hQz_cBCvLrpvohGLg",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/Dhh-BjRIx97/?jplx=MTY5eWJlbGhveWszdg==": {
+  "fetched_at": "2026-12-30T19:12:28Z",
+  "elapsed_ms": 14850,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/Dhh-BjRIx97/?jplx=MTY5eWJlbGhveWszdg==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1984398830,
+  "rid_source": "exact",
+  "text_chars": 715,
+  "text_sha1": "ca3fc10c1f61e2d604acf5ffb39e45b73197e9b8",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "映画のシーンを再現するための泥や水のエフェクトシミュレーション過程について解説しています。 以下がその具体的な要約です。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 12
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/Dhh-BjRIx97?jplx=MTY5eWJlbGhveWszdg==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DheRfxOttiS/?fqnt=MWRrNnJxemVnZXN5YQ==": {
+  "fetched_at": "2026-12-30T19:13:49Z",
+  "elapsed_ms": 935,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DheRfxOttiS/?fqnt=MWRrNnJxemVnZXN5YQ==",
+  "route": "instagram",
+  "ok": false,
+  "http_status": 429,
+  "depth": "none",
+  "missing": [
+   "fetch_failed"
+  ],
+  "raindrop_id": 1984399039,
+  "rid_source": "exact",
+  "text_chars": 0,
+  "text_sha1": "",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "HTTP 429",
+  "fail_reason": "instagram_http_429",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DheRfxOttiS?fqnt=MWRrNnJxemVnZXN5YQ==",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://www.instagram.com/reel/DhiLgI9oxn_/?evlk=MXRvcmh5bnhsN2R3bw==": {
+  "fetched_at": "2026-12-30T19:12:45Z",
+  "elapsed_ms": 14903,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhiLgI9oxn_/?evlk=MXRvcmh5bnhsN2R3bw==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1984399075,
+  "rid_source": "exact",
+  "text_chars": 764,
+  "text_sha1": "2079e3578e72e5a0f58ce3c8d608f42ce735efaf",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "Houdiniを用いた3DグラフィックスやVFXの制作過程の画面と、それによって生成された映像が映されている。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 13
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhiLgI9oxn_?evlk=MXRvcmh5bnhsN2R3bw==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ }
+}

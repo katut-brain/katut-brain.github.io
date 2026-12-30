@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-30 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2026-12-30 の振り返り</h1>
+  <div class="meta">Houdiniで作る湿地の映像「The Marsh」の制作解説2本と、内容を取得できなかったリール1件（計3件）</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>昼の1分ほどの間に保存された3件のうち、2件は @oacs.mp4 の「The Marsh」。嵐の湿地という一つの絵を、泥、水、葦、カラス、ブーツといった要素に分けて、それぞれの動きを計算で作っている。通して見えるのは「本物らしい一瞬は、どこまで分解すれば作れるのか」という関心だ。</p>
+    <p>ユーザーコメントは無いが、完成映像だけでなく作り方の解説を続けて残しているので、「作りたい」軸寄りに読める。同じ作品の解説は12月28日の保存にもあり、この1週間で3本目になる。</p>
+    <ul class="pts">
+      <li><b>見せ場を絞って詰める</b>：泥を蹴る瞬間を何方向からも確かめる手つきには、全体より接触の一点が説得力を決めるという含意がある</li>
+      <li><b>仕上げは別の道具で</b>：計算、合成、色調整を分けていて、どの段階で雰囲気が決まるのかという問いを立てる</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>自分の映像で、時間をかけてシミュレーションする「接触の一瞬」を一つ選ぶなら、どこにするか。</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">Houdini MPMで泥と水をつくる</div>
+    <ul class="ilist">
+      <li><a href="https://www.sidefx.com/docs/houdini/mpm/overview.html" target="_blank" rel="noopener"><b>MPM overview（SideFX公式ドキュメント）</b></a> <span>→ 泥・水・土などを同じ計算の中で相互に影響させられる。構成は Source・Collider・Container・Solver の4つが基本で、衝突物はVDBのみ。小さな「ブーツと泥」から試すと骨組みがつかみやすそう。</span></li>
+    </ul>
+  </section>
+
+  <h2>🧊 3DCG・映像表現（2件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/Dhh-BjRIx97/?jplx=MTY5eWJlbGhveWszdg==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t51.71878-15/985451445_1898552111273349_2258212684806801687_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=Hr00nwKJuqUQ7kNvwGk1BT0&amp;_nc_oc=AdoIxD0P6WLhcMd4UzO5kQlEiG63SmSkU1MsZUBHxa0J3R6-g_uWIkhFKwDxs3nmtYc&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-1.cdninstagram.com&amp;_nc_gid=YRVfhEl-W-lX7QLkkubOGw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUOAAAA&amp;oh=00_AQZsVsB4zTxqkT4-922K9whPjOeuZMX73IX17KHilO2TGQ&amp;oe=6B3A4F1E" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">@oacs.mp4：The Marsh の泥と水のシミュレーション解説</div><div class="vdesc">MPMで泥と水の粒子を計算し、速さを色で確認（青は静止、橙は高速）。ブーツが泥を蹴り上げる瞬間をHoudiniのビューポートで回して検証し、完成映像と上下に並べて比べる。</div><div class="vsaved">保存 12/30 13:01</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/Dhh-BjRIx97/?jplx=MTY5eWJlbGhveWszdg==" data-title="@oacs.mp4：The Marsh の泥と水のシミュレーション解説" data-rid="1984398830">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DhiLgI9oxn_/?evlk=MXRvcmh5bnhsN2R3bw==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-mad1-1.cdninstagram.com/v/t51.71878-15/958331138_2373928756736058_6842911996006148665_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=110&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=ljG2gLhoKHEQ7kNvwGUJkCO&amp;_nc_oc=Adp-2XbXXxVfLpcwk6bivnJGQ5uxrDAicSm_RQPCRaLBu-Fi7J_M29CsSe0fsPYujdI&amp;_nc_zt=23&amp;_nc_ht=scontent-mad1-1.cdninstagram.com&amp;_nc_gid=Q2be6ASCvtV-BLtKvclJJg&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUOAAAA&amp;oh=00_AQbOl78YPIxsABJRb7836kzjA1yu1cJaqWxTgzSfEhAd4Q&amp;oe=6B3A3AD2" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">@oacs.mp4：The Marsh、湿地と落ちるカラス</div><div class="vdesc">風の荒れ地、落雷、落ちるカラス、泥を踏むブーツ。葦を育てて曲げるノードや mpm_solver が画面に出る。投稿文によるとHoudiniでレンダー、After Effectsで合成、DaVinci Resolveで色調整。</div><div class="vsaved">保存 12/30 13:02</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhiLgI9oxn_/?evlk=MXRvcmh5bnhsN2R3bw==" data-title="@oacs.mp4：The Marsh、湿地と落ちるカラス" data-rid="1984399075">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <h2>📌 その他（1件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DheRfxOttiS/?fqnt=MWRrNnJxemVnZXN5YQ==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-2.cdninstagram.com/v/t51.82787-15/958296917_18092500880564802_5153079781322516414_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=108&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=cPYymcX68xYQ7kNvwFgoLO3&amp;_nc_oc=Ado97BvWhfR4Lgq1OgNnyCiqytaQjUgbbisn0mElL_lubjnLj0yroil7-7VEJFkmjlE&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-2.cdninstagram.com&amp;_nc_gid=sVVBm4d4mMz_ZHQD1Ul2tA&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUEAAAA&amp;oh=00_AQYy7haFE14azAzuZ_fHfBds6KoYZ1OYiEcYBCzvXF594g&amp;oe=6B3A5B56" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">Kyokko（@kyokkoaisensei）のリール</div><div class="vdesc">今回は投稿本文も動画の内容も取得できなかった（Instagram側の一時的な制限）。※動画の内容は未取得</div><div class="vsaved">保存 12/30 13:01</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DheRfxOttiS/?fqnt=MWRrNnJxemVnZXN5YQ==" data-title="Kyokko（@kyokkoaisensei）のリール" data-rid="1984399039">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain<!-- run-timing schema=v2 status=complete target=2026-12-30 run_id=5a200326 saves=3 step1_s=8 step2_s=11 step2_5_s=92 step3_s=3 step4_s=98 step4_5_s=38 step5_s=0 step7_s=1 total_s=251 -->
+</footer>
+</div>
+<script>
+ function openChat(btn) {
+   var url = btn.getAttribute('data-url');
+   var title = btn.getAttribute('data-title');
+   var rid = btn.getAttribute('data-rid');
+   var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+   var workdir = 'C:\\Users\\katut';
+   var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+   var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+     'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+     bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+     'あればそのノートに今回の深掘り内容を追記する。' +
+     'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+     '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+   var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+   location.href = link;
+ }
+
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>
