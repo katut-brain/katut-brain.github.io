@@ -1,0 +1,70 @@
+{
+ "https://x.com/boooogifq/status/2137891438939848959?R5=ln8MAZWBkn0QEdLbA8k&s=12": {
+  "fetched_at": "2026-12-30T23:48:13Z",
+  "elapsed_ms": 8597,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/boooogifq/status/2137891438939848959?R5=ln8MAZWBkn0QEdLbA8k&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1985449932,
+  "rid_source": "exact",
+  "text_chars": 2072,
+  "text_sha1": "748c74449a95e60dea9102dbfa015f87e5c239d7",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "1つのSNS投稿に添付された9枚の画像で、自然景観を構成する岩石、植物、地面などの様々な3Dアセットやシーン素材を提示している。 1. 赤褐色で層状のテクスチャを持つ大きな岩石の3Dモデル。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/boooogifq/status/2137891438939848959?R5=ln8MAZWBkn0QEdLbA8k",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ }
+}
