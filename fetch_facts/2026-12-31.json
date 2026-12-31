@@ -66,5 +66,277 @@
   "attempt_seq": 1,
   "prior_success": false,
   "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhljpHJAtlK/?hvrq=MXdqcnBsbmVyN2Q1aw==": {
+  "fetched_at": "2026-12-31T06:55:42Z",
+  "elapsed_ms": 18545,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhljpHJAtlK/?hvrq=MXdqcnBsbmVyN2Q1aw==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1985675624,
+  "rid_source": "exact",
+  "text_chars": 321,
+  "text_sha1": "9975d097287683268849ca5d716f9e4f4358f849",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "動画では、CADソフトウェアを使用した建築設計の図面表示や編集プロセスが示されています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 16,
+    "duration_s": 58
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhljpHJAtlK?hvrq=MXdqcnBsbmVyN2Q1aw==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/kyrieming11/status/2138112979615055913?Dk=uAN3spBNVkw9WWdeIMY&s=12": {
+  "fetched_at": "2026-12-31T06:53:51Z",
+  "elapsed_ms": 14782,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/kyrieming11/status/2138112979615055913?Dk=uAN3spBNVkw9WWdeIMY&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1985605226,
+  "rid_source": "exact",
+  "text_chars": 640,
+  "text_sha1": "6af02e5c4f6954e77bc5f75f3f8ffc86fdc70ed3",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "バルセロナの街並みをゲームのように探索・プレイできるブラウザゲーム「VOLTA」のプロモーション動画である。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 4,
+    "duration_s": 82
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/kyrieming11/status/2138112979615055913?Dk=uAN3spBNVkw9WWdeIMY",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/codexneo4/status/2138228857107022054?2N=DD-9O6BZfcKwtj0K_ko&s=12": {
+  "fetched_at": "2026-12-31T06:54:09Z",
+  "elapsed_ms": 17265,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/codexneo4/status/2138228857107022054?2N=DD-9O6BZfcKwtj0K_ko&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1985605389,
+  "rid_source": "exact",
+  "text_chars": 3260,
+  "text_sha1": "18b3ae1d5114cdc86c60548c50fc752a0b077f84",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "Mac miniを操作するClaudeアプリの画面。ボットの管理状況や、動画制作・切り抜きの進捗、システムエラーが表示されている。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/codexneo4/status/2138228857107022054?2N=DD-9O6BZfcKwtj0K_ko",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/gittrend0x/status/2138122932907843841?5F=YNgLLSgc2WCJSpEcCWQ&s=12": {
+  "fetched_at": "2026-12-31T06:54:13Z",
+  "elapsed_ms": 2669,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/gittrend0x/status/2138122932907843841?5F=YNgLLSgc2WCJSpEcCWQ&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1985605835,
+  "rid_source": "exact",
+  "text_chars": 8257,
+  "text_sha1": "0f0c0b45daf9400a97ed34b655b774c26b4c832b",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/gittrend0x/status/2138122932907843841?5F=YNgLLSgc2WCJSpEcCWQ",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
  }
 }
