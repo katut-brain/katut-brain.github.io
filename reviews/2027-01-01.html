@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027-01-01 の振り返り</title>
+<style>
+:root {
+  --bg: #ffffff; --bg-sec: #f5f5f7; --panel: #ffffff;
+  --text: #1d1d1f; --sub: #6e6e73; --ter: #aeaeb2;
+  --border: rgba(0,0,0,0.10); --border-s: rgba(0,0,0,0.20);
+  --chip: #f5f5f7; --accent: #0071e3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --bg-sec: #1c1c1e; --panel: #2c2c2e;
+    --text: #f5f5f7; --sub: #98989d; --ter: #636366;
+    --border: rgba(255,255,255,0.10); --border-s: rgba(255,255,255,0.20);
+    --chip: #1c1c1e; --accent: #0a84ff;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: -apple-system, "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; font-size: 15px; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 64px; }
+a.back { color: var(--accent); text-decoration: none; font-size: 13px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 24px; margin: 14px 0 2px; font-weight: 600; letter-spacing: -.01em; }
+.meta { color: var(--sub); font-size: 13px; margin-bottom: 24px; }
+h2 { font-size: 13px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ter); margin: 32px 0 12px; }
+
+.summary { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 18px 18px 14px; }
+.summary h2 { margin-top: 0; }
+.summary p { margin: 0 0 12px; }
+.summary .pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.summary .pts li { font-size: 13.5px; padding-left: 18px; position: relative; color: var(--text); }
+.summary .pts li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.q { font-size: 13px; color: var(--sub); margin-top: 12px; }
+.q b { color: var(--text); }
+
+.notes { background: var(--bg-sec); border: 0.5px solid var(--border); border-radius: 14px; padding: 6px 18px 14px; }
+.ntag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; margin: 16px 0 8px; }
+.ilist, .qlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ilist li, .qlist li { font-size: 13.5px; padding-left: 18px; position: relative; }
+.ilist li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.qlist li::before { content: "?"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+.ilist b, .qlist b { color: var(--text); }
+.ilist span, .qlist span { color: var(--sub); }
+.ilist a, .qlist a { color: inherit; text-decoration: none; border-bottom: 0.5px solid var(--border); }
+.ilist a:hover, .qlist a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.cards { display: grid; gap: 12px; }
+.vcard { display: flex; align-items: center; gap: 8px; background: var(--bg-sec);
+  border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.vcard:hover { border-color: var(--border-s); }
+.vlink { display: flex; gap: 14px; text-decoration: none; color: inherit; flex: 1; min-width: 0; transition: transform .15s; }
+.vcard:hover .vlink { transform: translateY(-1px); }
+.thumb { flex: none; width: 104px; min-height: 88px; background: var(--chip); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 11px; color: var(--ter); letter-spacing: .03em; }
+.vbody { padding: 12px 14px 12px 0; min-width: 0; }
+.vtitle { font-weight: 500; font-size: 14.5px; margin-bottom: 3px; }
+.vdesc { color: var(--sub); font-size: 12.5px; }
+.vsaved { color: var(--ter); font-size: 10.5px; margin-top: 2px; }
+.deepdive { flex: none; margin-right: 10px; background: none; border: 0.5px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 11px; color: var(--sub); cursor: pointer; white-space: nowrap;
+  font-family: inherit; }
+.deepdive:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 460px) {
+  .vlink { flex-direction: column; }
+  .thumb { width: 100%; height: 150px; }
+  .vbody { padding: 0 14px 14px; }
+  .deepdive { display: none; }
+}
+footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 戻る</a>
+  <h1>2027-01-01 の振り返り</h1>
+  <div class="meta">大晦日の保存16件。主役はClaudeとBlenderで3Dをつくる話</div>
+
+  <section class="summary">
+    <h2>まとめ</h2>
+    <p>大晦日の保存を貫くのは「AIに作らせたものを、何で確かめるか」という問いだった。街並みも名古屋の空も温室も実写合成も指示だけで立ち上がる一方、OpenCVを定規にする話、独立した試行に古い記憶を混ぜない話、AIくさい文章を直す話は、どれも出来上がりを点検する側の工夫になっている。Blenderまわりの関心は今週5日目にあたり、単発の流行ではなく育っている軸と言える。</p>
+    <p>接続の軸は建築ビジュアル×AI。PLATEAUという公開データを土台にした名古屋の3Dや、スケッチから写実CGへの変化、Photoshopの雪景色コラージュが並び、「作りたい」側の熱が「紹介したい」側より強く動いた。前日以前の保存16件を含む。</p>
+    <ul class="pts">
+      <li><b>作る速さ</b>：2日で街、プロンプトだけで温室。手を動かす工程が指示に置き換わりつつあるという含意がある</li>
+      <li><b>確かめる道具</b>：輪郭比較や差分ヒートマップのように、見た目の印象を数値に変える工夫が次の差になる</li>
+      <li><b>土台のデータ</b>：名古屋の例は実測や公開の都市モデルがあってこそ。何を正として渡すかへの問いを立てる</li>
+    </ul>
+    <div class="q"><b>次に考える問い：</b>AIが建てた3Dが「正しい」ことを、レンダーの見た目以外の何で測るか？</div>
+  </section>
+
+  <h2>🔎 深掘り（関連記事）</h2>
+  <section class="notes">
+    <div class="ntag">AIの3D制作をどう検証するか</div>
+    <ul class="ilist">
+      <li><a href="https://arxiv.org/html/2606.01057v1" target="_blank" rel="noopener"><b>3DCodeBench（コードによる手続き的3Dモデリングの評価）</b></a> <span>→ エラー文を返して再試行すると実行成功率は約0.70から0.97に上がるが、動いた後の形の質は改善しにくく、部品が浮く・離れる問題が残る。「動く」と「形が正しい」は別に点検する必要がある。</span></li>
+    </ul>
+    <div class="ntag">PLATEAUをブラウザで動かす</div>
+    <ul class="ilist">
+      <li><a href="https://www.mlit.go.jp/plateau/learning/tpc12-2/" target="_blank" rel="noopener"><b>PLATEAU公式チュートリアル TOPIC 12（Three.js）</b></a> <span>→ 3D Tilesは座標の中心値を専用プラグインで補正しないと正しく置けず、地形を読み込まないと建物が浮いて見える。街を飛ばす作品を自作するときの最初の関門。</span></li>
+    </ul>
+  </section>
+
+  <h2>🧊 Claudeに3Dをつくらせる（5件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/toiwa_cse/status/2138372462136144147?RO=eXtYPXWV8dpJKV1augI&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Ftoiwa_cse%2Fstatus%2F2138372462136144147%3FRO%3DeXtYPXWV8dpJKV1augI%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Claudeへの指示だけで2日、日本の街並みワールドができた</div><div class="vdesc">引用元の@monoisakuraVRはClaudeに指示を出し続け、2日で駅・線路・商店街のある街をワールド容量250MB程度で作成。添付4枚には路線案内板や店の看板の文字まで作り込まれている。保存の一言は「ブレンダーとかツインモーション使う必要なくなったな」。</div><div class="vsaved">保存 12/31 17:54</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/toiwa_cse/status/2138372462136144147?RO=eXtYPXWV8dpJKV1augI&amp;s=12" data-title="Claudeへの指示だけで2日、日本の街並みワールドができた" data-rid="1985812410">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/tatsu_studio/status/2138506345787871439?Ki=WzYGimvCRpo_Sxd9YUs&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/ext_tw_video_thumb/2138506292071391232/pu/img/wVaB2avIhPiKf9EM.jpg" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Claude CodeとBlenderで作った「飛べる名古屋」</div><div class="vdesc">国交省の3D都市モデルPLATEAUを土台に3万棟以上を実位置・実高さで配置し、名古屋城の天守は実測図から再現。描画はThree.jsで、スマホのブラウザからそのまま飛び回れる。</div><div class="vsaved">保存 12/31 21:54</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/tatsu_studio/status/2138506345787871439?Ki=WzYGimvCRpo_Sxd9YUs&amp;s=12" data-title="Claude CodeとBlenderで作った「飛べる名古屋」" data-rid="1985969437">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/aly12138/status/2138296553404309850?9W=hVvIoo7MGiQqZXcAw4c&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Faly12138%2Fstatus%2F2138296553404309850%3F9W%3DhVvIoo7MGiQqZXcAw4c%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">AIの3D造形にOpenCVという「定規」を持たせる</div><div class="vdesc">白黒の輪郭比較、差分ヒートマップ、問題箇所の自動拡大、多角度の突き合わせの4手をPythonで回し、AIに自分のレンダーを点検させる。2〜3視点を検収用に伏せて過学習を防ぐ工夫まで書かれている。</div><div class="vsaved">保存 12/31 21:57</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/aly12138/status/2138296553404309850?9W=hVvIoo7MGiQqZXcAw4c&amp;s=12" data-title="AIの3D造形にOpenCVという「定規」を持たせる" data-rid="1985971313">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/Dg_-655tvx4/?fqnt=azVteWQyZHJ2MXNj" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/958132471_18233128492338490_1424725937922982826_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=KkBpUIeLBE8Q7kNvwGotDwS&amp;_nc_oc=Adp0V6nIbbefV0XEutkIH2A2VyrFA-pvdLu0Yzk807SYL6z6e2sJBDtINUB70Q9rX3c&amp;_nc_zt=23&amp;_nc_ht=scontent-iad3-1.cdninstagram.com&amp;_nc_gid=N03hbJ_bjLgkclCUu7cubQ&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUEAAAA&amp;oh=00_AQbSaPr1ugare_JFB7ZfjI_9cncEhMMeFqZmCXDQOXc80A&amp;oe=6B3C4C22" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">廃墟の温室を、プロンプトだけでBlenderに建てる</div><div class="vdesc">ダウンロード素材ゼロで、床→鉄骨→ガラス→シダや蔦→小物の順にClaudeがクレイ状態から組み、最後に色と光を入れる。作り直し用の修正プロンプトが「本物らしさ」の鍵だという。</div><div class="vsaved">保存 12/31 22:42</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/Dg_-655tvx4/?fqnt=azVteWQyZHJ2MXNj" data-title="廃墟の温室を、プロンプトだけでBlenderに建てる" data-rid="1986011755">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/yokohara_h/status/2138286985911685263?I9=7L6_zOvAyz_07RG1eYg&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/amplify_video_thumb/2138271846361620480/img/yVZswgDMby-01cmu.jpg" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">iPhone動画1本から実写合成を丸ごと自動化</div><div class="vdesc">カメラトラッキング、BlenderでのCG、コンポジット、書き出しまでをOpus 5.6に任せた簡易テスト。自販機前に空き缶が散らばる映像で、各工程が順に示される。</div><div class="vsaved">保存 12/31 22:46</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/yokohara_h/status/2138286985911685263?I9=7L6_zOvAyz_07RG1eYg&amp;s=12" data-title="iPhone動画1本から実写合成を丸ごと自動化" data-rid="1986013797">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <h2>🌲 CG表現と制作の裏側（3件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/Dhikd5QR370/?gwpx=czR6c2YweHJuZzJ0" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/989571810_17994437786947354_2422151288081551169_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=vYGBfUTsXvAQ7kNvwEuAj9R&amp;_nc_oc=Adpl84eeRaY49GB2JlAGdCi_UxWRfSuulC1UfWQp0Dfir_2buMZDeWQZNTQXkgbBtkc&amp;_nc_zt=23&amp;_nc_ht=scontent-iad3-1.cdninstagram.com&amp;_nc_gid=Bu_2TMLPK7UbRfDG-3kVnw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUEAAAA&amp;oh=00_AQb3Sr39vtEtTyoS3BO66J8BoIWuON7mR9g-2WC3XJ3VNw&amp;oe=6B3C45D0" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">640万ポリゴンの木が0.9秒で生える「OpenTree」</div><div class="vdesc">Julien Rollinの開発中デモで、高さ17.9mのプロシージャル樹木を表示上934ミリ秒で生成。風の強さをタイムライン上のキーフレームで編集し、枝葉と影がその場で揺れる。AI動画ではなく実ポリゴン。</div><div class="vsaved">保存 12/31 21:34</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/Dhikd5QR370/?gwpx=czR6c2YweHJuZzJ0" data-title="640万ポリゴンの木が0.9秒で生える「OpenTree」" data-rid="1985961287">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DhhnPDnguMz/?bqrl=MTZ5Z3hyMWNqZjJocQ==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/972899861_18140698441888383_5802246756945848322_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=gg4JNZzFIEwQ7kNvwEHIX45&amp;_nc_oc=AdqV_Wl6RdCfJk_io8MNbwH6HY8Z8skj4hu8IUnzWyU3xHX9HjZcjbCgEbDe2Z5D5SI&amp;_nc_zt=23&amp;_nc_ht=scontent-iad3-1.cdninstagram.com&amp;_nc_gid=_Pvafp-b_H0dUwuvnacrvg&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUOAAAA&amp;oh=00_AQZ9-EvSSMvvWpuiNPpqgiCE-GciXxrqcizMXJAW4yOXbg&amp;oe=6B3C5811" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">惑星の輪を抜ける宇宙船と、その舞台裏</div><div class="vdesc">Blender製の映画風ショット。輪の隙間を縫って飛ぶ完成映像のあとに、メッシュやアニメーションの組み立てが見える。</div><div class="vsaved">保存 12/31 22:39</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhhnPDnguMz/?bqrl=MTZ5Z3hyMWNqZjJocQ==" data-title="惑星の輪を抜ける宇宙船と、その舞台裏" data-rid="1986009000">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DhmXKTnIyiG/?gwpx=cWNjYjlzbWM3YW1k" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-iad3-2.cdninstagram.com/v/t51.71878-15/958273944_1259385583156075_2648383901015750926_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=110&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=he6ij_l83YwQ7kNvwFNPilG&amp;_nc_oc=AdqN8U6Zz5WX2wNnScVmAlE89Vfo7O61UCdGffaRNV5tVVaWyLQJjeqJJBWxNzEeZu0&amp;_nc_zt=23&amp;_nc_ht=scontent-iad3-2.cdninstagram.com&amp;_nc_gid=TFFKlQISi61XN7XpeAdj6Q&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUOAAAA&amp;oh=00_AQZP16RGjziXw5Mvs41tGerg8-OFvxrR2Sr5EF-MvdFd2w&amp;oe=6B3C4713" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">様式化テラコッタ瓦のマテリアル制作</div><div class="vdesc">Substance Designerで瓦の凹凸と色を段階的に積み上げ、最後に複数の作風のバリエーションを並べて比較する。</div><div class="vsaved">保存 12/31 22:34</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhmXKTnIyiG/?gwpx=cWNjYjlzbWM3YW1k" data-title="様式化テラコッタ瓦のマテリアル制作" data-rid="1986006614">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <h2>🏠 建築・空間のビジュアル（3件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DhmzYvIM2Ie/?avpt=MTh2a3FmeWRlMXF3Mw==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-iad3-1.cdninstagram.com/v/t51.71878-15/966535288_2305197050209766_4978156881548311095_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=100&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=_X9l-DAE9oYQ7kNvwHts-eb&amp;_nc_oc=AdrsF47IOwtWaVGxntqNyy4bGqM8AP__LYQ3WNpMY-lNB5BbG_gxdy2bcF7P6BatXyU&amp;_nc_zt=23&amp;_nc_ht=scontent-iad3-1.cdninstagram.com&amp;_nc_gid=hRad1D92qhnz_ZBquJUHkA&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUKAAAA&amp;oh=00_AQbJmuneIQd7e0ZypEwR0nK_LgSRZAnHYoA9jcigAZNbDA&amp;oe=6B3C5734" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">昼の光の部屋を、スケッチから写実CGへ</div><div class="vdesc">AX.FORMAがバーやダイニング、住宅の4場面を、線画から完成レンダーまで3段階で見せる。「実際に過ごすならどれ？」という問いかけ付き。</div><div class="vsaved">保存 12/31 22:40</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhmzYvIM2Ie/?avpt=MTh2a3FmeWRlMXF3Mw==" data-title="昼の光の部屋を、スケッチから写実CGへ" data-rid="1986009291">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/Dg8Q1tKIGll/?cnvx=em04Y3I2MXNrcnJs" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/985232381_18084876668758523_180324463663711194_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=GSp1PcgbydsQ7kNvwH1myD-&amp;_nc_oc=AdprzLvJIRLFM-pGVKZ5RXUtby3xUdxcwz1hqu2atY7qvY2YjWn8nO2urNhoekSTBR0&amp;_nc_zt=23&amp;_nc_ht=scontent-iad3-2.cdninstagram.com&amp;_nc_gid=dozUPf6D-_hZacONxa4Bvw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUMAAAA&amp;oh=00_AQYrRWptRGp6l2hI9NVgbQfeaoGSB88JjbY881qAbg649w&amp;oe=6B3C4B1D" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">Photoshopで雪景色の建築コラージュを組む</div><div class="vdesc">建築の背景に冬の風景や植栽をレイヤーで重ねていく、ポストデジタル系のドローイング手法の実演。</div><div class="vsaved">保存 12/31 22:42</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/Dg8Q1tKIGll/?cnvx=em04Y3I2MXNrcnJs" data-title="Photoshopで雪景色の建築コラージュを組む" data-rid="1986012039">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/p/DhiZdJADpa8/?fqnt=MXFhY29iMzJhaWN5cQ==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/991868695_18655533556057312_1685234509436253233_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=SxiLYd4v-EcQ7kNvwFTfRjD&amp;_nc_oc=Adrp77CUkMhTpwialVJVvuYp8md110zXgc9Q25MkRyOQ9ZxTmfNFeUK5x4X2O4c3iRo&amp;_nc_zt=23&amp;_nc_ht=scontent-iad3-2.cdninstagram.com&amp;_nc_gid=JPqoKOtfTwPfLWxc_QitfA&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlFBUKLDwVChUKAAAA&amp;oh=00_AQZtBl0KOLHUK7abO69UkHmfwDYf9hdc4M2t4FQefjW8Aw&amp;oe=6B3C53E0" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">レンダー好きによる雪の日の室内（Amaury Dubois）</div><div class="vdesc">キャプションは#magnific #archviz。読めた1枚目は、雪の窓辺にソファと椅子を置いた室内をBlenderで開いた画面で、下部に材質をフランス語で指示する入力欄がある。</div><div class="vsaved">保存 12/31 22:33</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/p/DhiZdJADpa8/?fqnt=MXFhY29iMzJhaWN5cQ==" data-title="レンダー好きによる雪の日の室内（Amaury Dubois）" data-rid="1986004828">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <h2>🧠 AIの使いこなし（3件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/anag2bgod/status/2138467933127106750?2N=fOtiIZR4T4p9Lb9mqdo&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fanag2bgod%2Fstatus%2F2138467933127106750%3F2N%3DfOtiIZR4T4p9Lb9mqdo%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Claude Codeの自動メモリは切った方がいい、という主張</div><div class="vdesc">同一リポの全ワークツリーでAuto Memoryが共有されるため、独立試行のはずのエージェントに過去の誤った知見が混ざる。CLAUDE_CODE_DISABLE_AUTO_MEMORY=1で無効化できるという。引用元のTim Sweeneyも履歴を切ったら賢さが戻ったと書いている。</div><div class="vsaved">保存 12/31 18:06</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/anag2bgod/status/2138467933127106750?2N=fOtiIZR4T4p9Lb9mqdo&amp;s=12" data-title="Claude Codeの自動メモリは切った方がいい、という主張" data-rid="1985819214">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/claudecodejyuku/status/2138142286395617345?I9=AWadPDYY2xJXU1ewAA0&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/media/HawzdC8aQAAIq3r.png?name=orig" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">2026年内に押さえたいAI用語20選</div><div class="vdesc">読めた4枚はトークン・埋め込み・システムプロンプト・温度。各語に身近な例と「自分で試して確かめる」手順が付き、温度は事実の正確さを保証する設定ではないと明記している。</div><div class="vsaved">保存 12/31 22:46</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/claudecodejyuku/status/2138142286395617345?I9=AWadPDYY2xJXU1ewAA0&amp;s=12" data-title="2026年内に押さえたいAI用語20選" data-rid="1986013659">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://x.com/ds_consultants/status/2138472898335744183?5F=1hQHInDf8GBj8sqq8No&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/card_img/2138472900319711232/LLtfv1t2?format=jpg&amp;name=medium" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">日本語の「AIくささ」を直す推敲スキル</div><div class="vdesc">GitHubのanti-ai-writing-jaはClaude CodeとCodexで共通のSKILL.md。書き手の口調、数字や条件、伝聞のニュアンスは残して読みにくい箇所を直す。skill化したら過去一読みやすくなったという投稿。</div><div class="vsaved">保存 12/31 23:09</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/ds_consultants/status/2138472898335744183?5F=1hQHInDf8GBj8sqq8No&amp;s=12" data-title="日本語の「AIくささ」を直す推敲スキル" data-rid="1986022167">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <h2>⏳ 今回は中身を取れなかった保存（2件）</h2>
+  <div class="cards">
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DhfnEmBB1fg/?avpt=MWxmMWJ6azBqdmkwZQ==" target="_blank" rel="noopener">
+        <div class="thumb"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">Instagramのリール（中身は未確認）</div><div class="vdesc">今回は取得できなかった（アクセス制限）。リンクから直接確認を。※動画の内容は未取得</div><div class="vsaved">保存 12/31 22:41</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhfnEmBB1fg/?avpt=MWxmMWJ6azBqdmkwZQ==" data-title="Instagramのリール（中身は未確認）" data-rid="1986011623">💬 AIと話す</button>
+    </div>
+    <div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/p/DhhvQUtDHhp/?img_index=7&amp;bqrl=b2tpZnhmcGFlemMy" target="_blank" rel="noopener">
+        <div class="thumb"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">Instagramの投稿（中身は未確認）</div><div class="vdesc">今回は取得できなかった（アクセス制限）。リンクから直接確認を。※画像の内容は未取得</div><div class="vsaved">保存 12/31 22:43</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/p/DhhvQUtDHhp/?img_index=7&amp;bqrl=b2tpZnhmcGFlemMy" data-title="Instagramの投稿（中身は未確認）" data-rid="1986012154">💬 AIと話す</button>
+    </div>
+  </div>
+
+  <footer>毎朝の同期で自動生成 ｜ katut-brain<!-- run-timing schema=v2 status=complete target=2027-01-01 run_id=83d38a0e saves=16 step1_s=7 step2_s=13 step2_5_s=1 step3_s=6 step4_s=360 step4_5_s=19 step5_s=36 step7_s=1 total_s=443 -->
+</footer>
+</div>
+<script>
+function openChat(btn) {
+  var url = btn.getAttribute('data-url');
+  var title = btn.getAttribute('data-title');
+  var rid = btn.getAttribute('data-rid');
+  var vault = 'C:\\Users\\katut\\Documents\\ObsidianVault';
+  var workdir = 'C:\\Users\\katut';
+  var bookmarksDir = vault + '\\Explore\\bookmarks\\';
+  var prompt = '次のブックマークについて一緒に調べて、学びをVaultに書き残して。\n' +
+    'URL: ' + url + '\n' + 'タイトル: ' + title + '\n' + 'raindrop_id: ' + rid + '\n\n' +
+    bookmarksDir + ' で raindrop_id: ' + rid + ' を grep で探す。' +
+    'あればそのノートに今回の深掘り内容を追記する。' +
+    'なければ rd-' + rid + '-<内容を表す英語kebab-caseスラッグ>.md を同フォルダに新規作成する' +
+    '（frontmatter: date / tags: [type/bookmark] / raindrop_id / source）。';
+  var link = 'claude://code/new?folder=' + encodeURIComponent(workdir) + '&q=' + encodeURIComponent(prompt);
+  location.href = link;
+}
+</script>
+<script src="../deepdive-mark.js" defer></script>
+</body>
+</html>

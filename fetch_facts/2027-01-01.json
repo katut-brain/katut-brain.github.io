@@ -1,0 +1,1077 @@
+{
+ "https://www.instagram.com/reel/Dhikd5QR370/?gwpx=czR6c2YweHJuZzJ0": {
+  "fetched_at": "2026-12-31T15:29:40Z",
+  "elapsed_ms": 18377,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/Dhikd5QR370/?gwpx=czR6c2YweHJuZzJ0",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1985961287,
+  "rid_source": "exact",
+  "text_chars": 1425,
+  "text_sha1": "af42412ca5bead0bc7340a1d7a1808362dd9fd89",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "オープンソースの3Dツリー作成ソフトウェア「OpenTree」によって生成された、640万ポリゴンを持つ詳細な3Dツリーのリアルタイムレンダリングと風の影響を示すデモンストレーション映像です。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 6,
+    "duration_s": 34
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/Dhikd5QR370?gwpx=czR6c2YweHJuZzJ0",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhmXKTnIyiG/?gwpx=cWNjYjlzbWM3YW1k": {
+  "fetched_at": "2026-12-31T15:32:41Z",
+  "elapsed_ms": 18518,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhmXKTnIyiG/?gwpx=cWNjYjlzbWM3YW1k",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986006614,
+  "rid_source": "exact",
+  "text_chars": 374,
+  "text_sha1": "367f639054097193e1f703c8286da2577581922b",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "動画では、デジタルでタイルのテクスチャー（質感）を作成する手順と完成形が紹介されています。 具体的な内容は以下の通りです。 - 音声は歌です。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 0,
+    "duration_s": 63
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhmXKTnIyiG?gwpx=cWNjYjlzbWM3YW1k",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhhnPDnguMz/?bqrl=MTZ5Z3hyMWNqZjJocQ==": {
+  "fetched_at": "2026-12-31T15:29:58Z",
+  "elapsed_ms": 15970,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhhnPDnguMz/?bqrl=MTZ5Z3hyMWNqZjJocQ==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986009000,
+  "rid_source": "exact",
+  "text_chars": 383,
+  "text_sha1": "2a54602d3a593d5c7d80b54445151413b7e6c028",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "SF風の映画で使われるような迫力ある宇宙船の映像とその3Dアニメーションのメイキング映像。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 0,
+    "duration_s": 28
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhhnPDnguMz?bqrl=MTZ5Z3hyMWNqZjJocQ==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhmzYvIM2Ie/?avpt=MTh2a3FmeWRlMXF3Mw==": {
+  "fetched_at": "2026-12-31T15:33:40Z",
+  "elapsed_ms": 13896,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhmzYvIM2Ie/?avpt=MTh2a3FmeWRlMXF3Mw==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986009291,
+  "rid_source": "exact",
+  "text_chars": 307,
+  "text_sha1": "f1a412225dc248c9f22dca76e1c2d3d453fdab96",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "スケッチからフォトリアルなインテリアCGへ変化していく4つのシーンが、それぞれ3段階のプロセスで次々と紹介されています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 8
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhmzYvIM2Ie?avpt=MTh2a3FmeWRlMXF3Mw==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhfnEmBB1fg/?avpt=MWxmMWJ6azBqdmkwZQ==": {
+  "fetched_at": "2026-12-31T15:34:27Z",
+  "elapsed_ms": 1041,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhfnEmBB1fg/?avpt=MWxmMWJ6azBqdmkwZQ==",
+  "route": "instagram",
+  "ok": false,
+  "http_status": 429,
+  "depth": "none",
+  "missing": [
+   "fetch_failed"
+  ],
+  "raindrop_id": 1986011623,
+  "rid_source": "exact",
+  "text_chars": 0,
+  "text_sha1": "",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "HTTP 429",
+  "fail_reason": "instagram_http_429",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhfnEmBB1fg?avpt=MWxmMWJ6azBqdmkwZQ==",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://www.instagram.com/reel/Dg_-655tvx4/?fqnt=azVteWQyZHJ2MXNj": {
+  "fetched_at": "2026-12-31T15:30:14Z",
+  "elapsed_ms": 13776,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/Dg_-655tvx4/?fqnt=azVteWQyZHJ2MXNj",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986011755,
+  "rid_source": "exact",
+  "text_chars": 895,
+  "text_sha1": "42b820ce260ab3163dad781096223c7a93134055",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "AIツールと3D制作ソフトを用いて、植物園が徐々に詳細に作られていく様子を見せています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 15
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/Dg_-655tvx4?fqnt=azVteWQyZHJ2MXNj",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/Dg8Q1tKIGll/?cnvx=em04Y3I2MXNrcnJs": {
+  "fetched_at": "2026-12-31T15:30:29Z",
+  "elapsed_ms": 14337,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/Dg8Q1tKIGll/?cnvx=em04Y3I2MXNrcnJs",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986012039,
+  "rid_source": "exact",
+  "text_chars": 241,
+  "text_sha1": "857e88d89f88efadc75eb4c9c57a78b0f461cb17",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "Adobe Photoshopでの画像編集の様子で、建築の背景に冬景色や植物などをレイヤーで重ねて配置している。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 2,
+    "duration_s": 33
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/Dg8Q1tKIGll?cnvx=em04Y3I2MXNrcnJs",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/toiwa_cse/status/2138372462136144147?RO=eXtYPXWV8dpJKV1augI&s=12": {
+  "fetched_at": "2026-12-31T15:30:38Z",
+  "elapsed_ms": 8261,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/toiwa_cse/status/2138372462136144147?RO=eXtYPXWV8dpJKV1augI&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1985812410,
+  "rid_source": "exact",
+  "text_chars": 778,
+  "text_sha1": "b0cfc540b16b4b6be641972b049982643c8c215c",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "都市の景観や駅構内、街並みなど、現実のロケーションを精巧に再現した日本の市街地の様子が多角的な視点から写されています。",
+  "image_reason": "",
+  "image_read": 4,
+  "image_total": 10,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/toiwa_cse/status/2138372462136144147?RO=eXtYPXWV8dpJKV1augI",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/anag2bgod/status/2138467933127106750?2N=fOtiIZR4T4p9Lb9mqdo&s=12": {
+  "fetched_at": "2026-12-31T15:30:42Z",
+  "elapsed_ms": 3462,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/anag2bgod/status/2138467933127106750?2N=fOtiIZR4T4p9Lb9mqdo&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1985819214,
+  "rid_source": "exact",
+  "text_chars": 2076,
+  "text_sha1": "190394e213754edd7a8125e1fb24eafc7b03e8ea",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "1枚目の画像には、チャットインターフェース上のメッセージが写っており、集合論と型の理論における圏論的構成の限界と、等価性についての考察を伝えている。 チャットのテキストは以下の通りである。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/anag2bgod/status/2138467933127106750?2N=fOtiIZR4T4p9Lb9mqdo",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/tatsu_studio/status/2138506345787871439?Ki=WzYGimvCRpo_Sxd9YUs&s=12": {
+  "fetched_at": "2026-12-31T15:30:56Z",
+  "elapsed_ms": 13150,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/tatsu_studio/status/2138506345787871439?Ki=WzYGimvCRpo_Sxd9YUs&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1985969437,
+  "rid_source": "exact",
+  "text_chars": 880,
+  "text_sha1": "cf6a9ce18825e9f7ea706ad88b28585490c1e0cd",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "4分割された画面のドローン飛行映像を通じて、異なる環境下でのデモの様子を視覚的に伝える動画です。 各画面では以下の内容が確認できます。 - 左上の画面：緑豊かな公園や屋外の景色が広がっています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_audio_stream",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/tatsu_studio/status/2138506345787871439?Ki=WzYGimvCRpo_Sxd9YUs",
+  "success": true,
+  "transcript_reason": "no_audio_stream",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/aly12138/status/2138296553404309850?9W=hVvIoo7MGiQqZXcAw4c&s=12": {
+  "fetched_at": "2026-12-31T15:30:57Z",
+  "elapsed_ms": 1038,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/aly12138/status/2138296553404309850?9W=hVvIoo7MGiQqZXcAw4c&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1985971313,
+  "rid_source": "exact",
+  "text_chars": 1393,
+  "text_sha1": "a5520e851bc9c8f82e4cda1359ab220411b15cf7",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/aly12138/status/2138296553404309850?9W=hVvIoo7MGiQqZXcAw4c",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/claudecodejyuku/status/2138142286395617345?I9=AWadPDYY2xJXU1ewAA0&s=12": {
+  "fetched_at": "2026-12-31T15:31:05Z",
+  "elapsed_ms": 6976,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/claudecodejyuku/status/2138142286395617345?I9=AWadPDYY2xJXU1ewAA0&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986013659,
+  "rid_source": "exact",
+  "text_chars": 1233,
+  "text_sha1": "21374e34929d33aad2e74a61dadec70eab19877f",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 20,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "AI用語の基礎を解説する全20枚のうちの4枚で、トークンから温度までの4つの基本概念を図解と文章で分かりやすく伝えています。",
+  "image_reason": "",
+  "image_read": 4,
+  "image_total": 20,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/claudecodejyuku/status/2138142286395617345?I9=AWadPDYY2xJXU1ewAA0",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/yokohara_h/status/2138286985911685263?I9=7L6_zOvAyz_07RG1eYg&s=12": {
+  "fetched_at": "2026-12-31T15:31:24Z",
+  "elapsed_ms": 18536,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/yokohara_h/status/2138286985911685263?I9=7L6_zOvAyz_07RG1eYg&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986013797,
+  "rid_source": "exact",
+  "text_chars": 499,
+  "text_sha1": "9dba0b2df38ae8452e749d360a0de2c6e16ace48",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "日本の自動販売機の前で大量の空き缶が散乱する様子に、CGの仕掛けが重なる映像のVFXプロセスが英語で紹介されています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "silent",
+    "flagged": 0,
+    "duration_s": 46
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/yokohara_h/status/2138286985911685263?I9=7L6_zOvAyz_07RG1eYg",
+  "success": true,
+  "transcript_reason": "silent",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/ds_consultants/status/2138472898335744183?5F=1hQHInDf8GBj8sqq8No&s=12": {
+  "fetched_at": "2026-12-31T15:31:26Z",
+  "elapsed_ms": 1494,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/ds_consultants/status/2138472898335744183?5F=1hQHInDf8GBj8sqq8No&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986022167,
+  "rid_source": "exact",
+  "text_chars": 3858,
+  "text_sha1": "980aa899618f5f716972ac8490c6c663feeaaec0",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/ds_consultants/status/2138472898335744183?5F=1hQHInDf8GBj8sqq8No",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/p/DhiZdJADpa8/?fqnt=MXFhY29iMzJhaWN5cQ==": {
+  "fetched_at": "2026-12-31T15:31:28Z",
+  "elapsed_ms": 1634,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/p/DhiZdJADpa8/?fqnt=MXFhY29iMzJhaWN5cQ==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "shallow",
+  "missing": [
+   "visual_content",
+   "audio_content"
+  ],
+  "raindrop_id": 1986004828,
+  "rid_source": "exact",
+  "text_chars": 83,
+  "text_sha1": "cfd58289c06ad2a67b0ccbf9d07d427b8bd3c379",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "not_understood"
+   }
+  },
+  "unique_url": "https://instagram.com/p/DhiZdJADpa8?fqnt=MXFhY29iMzJhaWN5cQ==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/p/DhhvQUtDHhp/?img_index=7&bqrl=b2tpZnhmcGFlemMy": {
+  "fetched_at": "2026-12-31T15:35:13Z",
+  "elapsed_ms": 873,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/p/DhhvQUtDHhp/?img_index=7&bqrl=b2tpZnhmcGFlemMy",
+  "route": "instagram",
+  "ok": false,
+  "http_status": 429,
+  "depth": "none",
+  "missing": [
+   "fetch_failed"
+  ],
+  "raindrop_id": 1986012154,
+  "rid_source": "exact",
+  "text_chars": 0,
+  "text_sha1": "",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "HTTP 429",
+  "fail_reason": "instagram_http_429",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/p/DhhvQUtDHhp?bqrl=b2tpZnhmcGFlemMy",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": false
+ }
+}
