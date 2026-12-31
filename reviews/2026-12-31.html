@@ -82,7 +82,7 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
 <div class="wrap">
   <a class="back" href="../index.html">← 戻る</a>
   <h1>2026-12-31 の振り返り</h1>
-  <div class="meta">Quixel Megascans の無料公開を伝える投稿（1件）・AIに作らせる環境とAIが作った街（4件）</div>
+  <div class="meta">Quixel Megascans の無料公開を伝える投稿（1件）・AIに作らせる環境とAIが作った街（4件）・大晦日の夜更け・AIを働かせる環境と3D・建築の表現を見た10件</div>
 
   <section class="summary">
     <h2>まとめ</h2>
@@ -95,6 +95,8 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
     <div class="q"><b>次に考える問い：</b>約23,000点の中から一つの風景に使う素材を選ぶとき、何を基準に削るか。</div>
   <p>追記 12/31 15:56 JST: 昼の4件を貫くのは、AIの性能より「周りに何を用意するか」。13個の道具をつないで動画スタジオにする投稿と、Hermes に記憶や追跡の拡張を足すまとめは、どちらもモデルの外側を組み立てる話。Volta は、素材を買わずにコードで実在の街を作ったという成果の側にあたる。</p>
 <p>追記 12/31 15:56 JST: AutoCAD のブロック集は、手で作り込んだ部品を配る昔ながらの形で、並べると対照的。ユーザーコメントは無いが、朝のスキャン素材に続いて「作りたい」軸の保存が中心で、AIと3Dへの関心はこの1週間ずっと続いている。</p>
+<p>追記 01/01 04:15 JST: 通奏低音は「出来ばえを決めるのはモデル名より、その周りの組み方」。同じOpus 5.6でも開始時の荷物が違うと仕上がりが変わるという比較、安全確認を安いモデルに分ける構成、記憶をSQLで引けるようにする話、履歴の設定を疑う話は、どれも環境の側を整える工夫だった。</p>
+<p>追記 01/01 04:15 JST: 3D・建築側も同じ形で、軽い素材で全体を組んで寄る1点だけ上げる、仕組みを組んで試行を回す、図面で考えの筋道をたどる、と「何をどう組むか」に目が向いていた。Claude CodeとBlenderでの3D制作は今週の保存に繰り返し現れており、単発の流行追いより「作る」軸の継続した関心に見える。一方でSara Venustiの投稿は、道具の出力と自分の力を混同しないという線を引いていた。（保存はすべて1月1日未明）</p>
 </section>
 
   <h2>🔎 深掘り（関連記事）</h2>
@@ -103,6 +105,7 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
     <ul class="ilist">
       <li><a href="https://digitalproduction.com/2026/11/13/quixel-megascans-free-again" target="_blank" rel="noopener"><b>Quixel Megascans Free Again（Digital Production）</b></a> <span>→ Fab で入手した分は商用利用と同じ案件の共同作業者への共有ができ、素材単体の再配布は禁止。シーン全体に使う前に、代表の1点で大きさ・テクスチャの色空間・ポリゴン量を試すことを勧めている。</span></li>
     <li><a href="https://navan.com/blog/build-proactive-ai-agents" target="_blank" rel="noopener"><b>Building proactive AI agents（Navan Tech Blog）</b></a> <span>→ 選択肢は「今送る・待つ・黙る」の3つで、同意や通知頻度の規則はモデルを呼ぶ前に決定的に適用する。根拠が古いなら黙るほうが安全で、失敗を「黙る判断」と混同しないことが要点。</span></li>
+<li><a href="https://www.firecrawl.dev/blog/claude-code-token-efficiency" target="_blank" rel="noopener"><b>Claude Codeのトークン効率を上げる方法（Firecrawl）</b></a> <span>→ 入力前の土台だけで2〜3万トークン、MCPは1サーバーあたり1〜2万という目安（提供元の記事の数字）。/contextで内訳を見て、使わない接続を切り、定義の読み込みを後回しにするのが手堅い。</span></li>
 </ul>
   </section>
 
@@ -150,7 +153,82 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
     </div>
 </div>
 
-<!-- run-timing schema=v2 status=complete target=2026-12-31 run_id=576009cb saves=4 step1_s=15 step2_s=11 step2_5_s=2 step3_s=3 step4_s=132 step4_5_s=40 step5_s=0 step7_s=2 total_s=205 -->
+
+<h2>➕ 追記（01/01 04:15 JST）</h2>
+<div class="cards">
+<div class="vcard">
+      <a class="vlink" href="https://x.com/hinoki_kai_/status/2138633872967676350?Ki=G4r2ZVQ3ZvK03xtiLL0&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/media/Ha30K_gakAEAj8K.jpg?name=orig" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Claude Codeはデスクトップ版とCLIで開始時の荷物が約6倍違う</div><div class="vdesc">添付の比較表では、開始時の合計がCLI約13k対デスクトップ約79k。差の大きい項目は道具の説明（7.3k対32.4k）とMCP（0対23.6k）。引用元の動画では、同じOpus 5.6の同じ課題で端末側の3D映像がずっと精細に仕上がっている。投稿者の結論は「ハーネスは大事」。</div><div class="vsaved">保存 1/1 02:21</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/hinoki_kai_/status/2138633872967676350?Ki=G4r2ZVQ3ZvK03xtiLL0&amp;s=12" data-title="Claude Codeはデスクトップ版とCLIで開始時の荷物が約6倍違う" data-rid="1986167455">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://x.com/savvy_luvvvv/status/2138560793973260600?Ki=BSPxgWK_kH8kJ4gRMmo&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/amplify_video_thumb/2137233192717352960/img/z3C3SkN6zN0Vpsir.jpg" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Hermes Agentの小さな安全確認を、安いモデルJevに肩代わりさせる</div><div class="vdesc">「この命令は安全？」のたびにOpusが課金される無駄を外す構成。作者が156件の実コマンドで測ると、1回3.97秒→0.41秒、人の承認は42回→10回。進展の無い定期実行ではOpusを起こさない門もある。</div><div class="vsaved">保存 1/1 01:31</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/savvy_luvvvv/status/2138560793973260600?Ki=BSPxgWK_kH8kJ4gRMmo&amp;s=12" data-title="Hermes Agentの小さな安全確認を、安いモデルJevに肩代わりさせる" data-rid="1986135283">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://x.com/shisyu_gaku/status/2138150531457757488?Yg=YLMm2Ot6-I8pHRolOBg&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fshisyu_gaku%2Fstatus%2F2138150531457757488%3FYg%3DYLMm2Ot6-I8pHRolOBg%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">AIの記憶と判断は、DBとSQLが握るという見立て</div><div class="vdesc">似た記憶はベクトル検索、つながる記憶はグラフ（SQL/PGQ）を同じSQL1本で引く。SQLiteから Oracle Autonomous AI DB に移し、学んだルールで失敗が減ったかを測る評価基盤も同じDBに置いている。</div><div class="vsaved">保存 1/1 01:51</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/shisyu_gaku/status/2138150531457757488?Yg=YLMm2Ot6-I8pHRolOBg&amp;s=12" data-title="AIの記憶と判断は、DBとSQLが握るという見立て" data-rid="1986145498">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://x.com/proxyhikaru/status/2138263032958419402?R5=3OvEJ48Hke8MFXJhw2Y&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fproxyhikaru%2Fstatus%2F2138263032958419402%3FR5%3D3OvEJ48Hke8MFXJhw2Y%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">「GPT-6.3 Astraが劣化した」は時間帯より設定の問題らしい</div><div class="vdesc">Epic GamesのTim Sweeneyの不満に、OpenAIのTiboが「時間帯は影響しないはず、履歴のオンオフは挙動を変える」と返答。性能を引き出すならmax subagentsを16か32にしてUltra、という助言。まず履歴を切って同じ問題で比べるのが早い。</div><div class="vsaved">保存 1/1 01:33</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/proxyhikaru/status/2138263032958419402?R5=3OvEJ48Hke8MFXJhw2Y&amp;s=12" data-title="「GPT-6.3 Astraが劣化した」は時間帯より設定の問題らしい" data-rid="1986135708">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://x.com/rmtatom/status/2138526118319706352?Ki=u0Ot7jSoPVRQDCfJFzk&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Frmtatom%2Fstatus%2F2138526118319706352%3FKi%3Du0Ot7jSoPVRQDCfJFzk%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">8GBのグラボで700B超のDeepSeekを動かすLocalMaxxer</div><div class="vdesc">グラボから溢れた分をメモリ、さらにSSDから流して動かす無料・オープンソースのアプリ。30tok/sは精度を少し落とすTurbo時の配布元の計測で、切ると1〜3tok/s。ダウンロードは約236GB。</div><div class="vsaved">保存 1/1 01:39</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/rmtatom/status/2138526118319706352?Ki=u0Ot7jSoPVRQDCfJFzk&amp;s=12" data-title="8GBのグラボで700B超のDeepSeekを動かすLocalMaxxer" data-rid="1986139578">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://x.com/chikaidev/status/2138471376877138117?WB=-AUxcKoqEibmyWTxB1w&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://rdl.ink/render/https%3A%2F%2Fx.com%2Fchikaidev%2Fstatus%2F2138471376877138117%3FWB%3D-AUxcKoqEibmyWTxB1w%26s%3D12" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">自作のAIエージェント統合ランチャーのUI、「導入決定」</div><div class="vdesc">引用元の自作アプリFUSERは、右下の＋ボタンからAIモデルや設定を切り替えて新しいチャットを始める画面。作者は純正アプリに戻れないと書いている。</div><div class="vsaved">保存 1/1 01:46</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/chikaidev/status/2138471376877138117?WB=-AUxcKoqEibmyWTxB1w&amp;s=12" data-title="自作のAIエージェント統合ランチャーのUI、「導入決定」" data-rid="1986142868">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://x.com/nagi_aiwatch/status/2138497011167191286?RO=-lAfgTieJ7oUqGzLRBQ&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/ext_tw_video_thumb/2040096995743002624/pu/img/pJh__T9pAktGM8ol.jpg" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">無料素材4つ・約94MBで実写級の苔の谷を組む</div><div class="vdesc">Quixel Megascansの無料化を使い、崖・苔の岩・土の床材・シダの4点をClaude CodeやCodexに並べさせる手順。崖1つでもRawは約100万面、Midは約3千面なので、全体はMidで組んで寄る1点だけHighにする。裏が空洞の素材と実寸の確認が落とし穴。</div><div class="vsaved">保存 1/1 01:47</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/nagi_aiwatch/status/2138497011167191286?RO=-lAfgTieJ7oUqGzLRBQ&amp;s=12" data-title="無料素材4つ・約94MBで実写級の苔の谷を組む" data-rid="1986143720">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://x.com/h_y_per/status/2138566267401585009?Ob=P-AUAJ3fR5HqKIGaSgg&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/amplify_video_thumb/2138564304748326913/img/UpcqQ2S3_13umfCt.jpg" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Geometry Nodesは、AIより待たずに試行を回せる</div><div class="vdesc">仕組みを一度組めばプロシージャルモデリングは即座に試行を重ねられ、デザインに向くという投稿。添付動画はBlenderの室内に家具を足し、素材と照明を変えていく様子。この仕組みの製品は来年2月の公開目標。</div><div class="vsaved">保存 1/1 01:31</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/h_y_per/status/2138566267401585009?Ob=P-AUAJ3fR5HqKIGaSgg&amp;s=12" data-title="Geometry Nodesは、AIより待たずに試行を回せる" data-rid="1986135350">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://x.com/kenchiku_info/status/2138539322404213134?2A=0IT-O2f2bMJfLxoIcsY&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/card_img/2138539312342048769/RKQQyCPo?format=jpg&amp;name=medium" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">ArchDaily、2026年の建築ドローイング傑作選を公開</div><div class="vdesc">配置図・平面・断面・立面・アクソメ・施工図・スケッチなど種類ごとに並ぶ年末特集。図面を、建物の内側の論理と意図をたどる入口として扱っている。</div><div class="vsaved">保存 1/1 01:47</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/kenchiku_info/status/2138539322404213134?2A=0IT-O2f2bMJfLxoIcsY&amp;s=12" data-title="ArchDaily、2026年の建築ドローイング傑作選を公開" data-rid="1986143871">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DhjNXIcIqkR/?lqvp=cmdvYW1jdXIxNms0" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-iad3-1.cdninstagram.com/v/t51.71878-15/990114162_1182265270835629_5361615175771412332_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=_N_uL84AgY4Q7kNvwHvXR4l&amp;_nc_oc=Ado8JeKw0SR6kK6WZqxrBkO06RwKo7kW0e0TlIhafJ8EZ-VfDOkV4ABiS6mVU45nR_M&amp;_nc_zt=23&amp;_nc_ht=scontent-iad3-1.cdninstagram.com&amp;_nc_gid=ijnOv97ABWuVefY_MYqUZw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUOAAAA&amp;oh=00_AQYTD8IW3C4goLF5gczAVlL1X9n6PLXMgaP1e7Lnw2236w&amp;oe=6B3C7991" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">絵の中に建築が、建築の中に絵が見える</div><div class="vdesc">アーティスト兼建築デザイナーの投稿。AIは力のある作り手の創造性を広げうるが、機械の出力を自分の力と取り違えるほど頼るのは別物で、魂を与えるのは人の視点・経験・意図だと書く。今回は動画の内容を取得できなかった。※動画の内容は未取得</div><div class="vsaved">保存 1/1 01:19</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhjNXIcIqkR/?lqvp=cmdvYW1jdXIxNms0" data-title="絵の中に建築が、建築の中に絵が見える" data-rid="1986131668">💬 AIと話す</button>
+    </div>
+</div>
+
+<!-- run-timing schema=v2 status=complete target=2026-12-31 run_id=3a4dbb5f saves=10 step1_s=10 step2_s=16 step2_5_s=80 step3_s=7 step4_s=138 step4_5_s=45 step5_s=0 step7_s=6 total_s=302 -->
 </footer>
 </div>
 <script>

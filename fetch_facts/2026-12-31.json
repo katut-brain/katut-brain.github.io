@@ -338,5 +338,1037 @@
   "attempt_seq": 1,
   "prior_success": false,
   "unique_success": true
+ },
+ "https://x.com/_ryu15_/status/2128725141391876231?a=-ISb1dK1o1W2GdygkBI&s=12": {
+  "fetched_at": "2026-12-31T19:10:44Z",
+  "elapsed_ms": 11388,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/_ryu15_/status/2128725141391876231?a=-ISb1dK1o1W2GdygkBI&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1958164704,
+  "rid_source": "exact",
+  "text_chars": 1616,
+  "text_sha1": "7ed6a1610b0a0021e0c9751ec13af91d8abcf418",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "左側の画面ではAIチャットによる開発・プログラミング支援のやり取りが、右側の画面ではモデルのステータス情報が表示されている。",
+  "image_summary": "マルチエージェントシステムを活用し、LLMの推論性能最適化に向けたDecodeとPrefillの各5体、計10項目の詳細なタスクと設計方針を報告している画像である。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "silent",
+    "flagged": 0,
+    "duration_s": 14
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/_ryu15_/status/2128725141391876231?a=-ISb1dK1o1W2GdygkBI",
+  "success": true,
+  "transcript_reason": "silent",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/cnemalek/status/2129632334282633500?a=4sdpAZ6YE_fyj55DaL4&s=12": {
+  "fetched_at": "2026-12-31T19:10:48Z",
+  "elapsed_ms": 4100,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/cnemalek/status/2129632334282633500?a=4sdpAZ6YE_fyj55DaL4&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1958515033,
+  "rid_source": "exact",
+  "text_chars": 1996,
+  "text_sha1": "271af021350c7082a9fe7bbb33ffcbce5b361531",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "GitHubのリポジトリ「Diagram Design」の紹介ページで、ブランドに合わせたHTML+SVG図形を描画するスキルについて説明しています。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/cnemalek/status/2129632334282633500?a=4sdpAZ6YE_fyj55DaL4",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/claudecode_love/status/2129783961010524284?a=v3riZHH7vwoTxKUq1Ao&s=12": {
+  "fetched_at": "2026-12-31T19:11:12Z",
+  "elapsed_ms": 23126,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/claudecode_love/status/2129783961010524284?a=v3riZHH7vwoTxKUq1Ao&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1958601643,
+  "rid_source": "exact",
+  "text_chars": 6055,
+  "text_sha1": "b36228ce812de5b3ae6a91336b0bc826cb798751",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "中世の港町の様子が美しいグラフィックで描かれています。石造りの城壁、木造の建物、そして多くの船が停泊する港が画面いっぱいに広がり、かつての活気ある雰囲気が伝わってきます。",
+  "image_summary": "公式LINE登録限定で、Claude CodeとObsidianを組み合わせたAI社員構築に役立つ6つの無料プレゼントを紹介している画像です。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 0,
+    "duration_s": 9
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/claudecode_love/status/2129783961010524284?a=v3riZHH7vwoTxKUq1Ao",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/daigo_3_8/status/2134119622702162067?a=8GiduPVvnfvrhHXbKfk&s=12": {
+  "fetched_at": "2026-12-31T19:11:15Z",
+  "elapsed_ms": 2949,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/daigo_3_8/status/2134119622702162067?a=8GiduPVvnfvrhHXbKfk&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1972579016,
+  "rid_source": "exact",
+  "text_chars": 590,
+  "text_sha1": "d5d82cf748bcbb41d3cef922937248b667617d44",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "Slackのメッセージ画面のスクリーンショットで、横田大吾氏が金銭面でAIを使えていない人に向けた金銭支援の案内を共有している。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/daigo_3_8/status/2134119622702162067?a=8GiduPVvnfvrhHXbKfk",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/naito0051/status/2134582142588113365?a=V_Y7UxXOTpyaAHTbfOU&s=12": {
+  "fetched_at": "2026-12-31T19:11:50Z",
+  "elapsed_ms": 34392,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/naito0051/status/2134582142588113365?a=V_Y7UxXOTpyaAHTbfOU&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1973087280,
+  "rid_source": "exact",
+  "text_chars": 982,
+  "text_sha1": "4930d31b01466ffd1c5490c81728db5cacf21b08",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "ロンドンの街並みが白黒のモデル図から徐々に建物やディテールが追加され、最後にはリアルなカラー映像になる様子を描いた動画。",
+  "image_summary": "上空から撮影されたイギリス・ロンドンの交差点周辺の高密度な都市景観で、金融街の歴史的建造物と現代的なビルが並ぶ様子を伝えている。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_audio_stream",
+    "flagged": 0,
+    "duration_s": 0
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/naito0051/status/2134582142588113365?a=V_Y7UxXOTpyaAHTbfOU",
+  "success": true,
+  "transcript_reason": "no_audio_stream",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhjNXIcIqkR/?lqvp=cmdvYW1jdXIxNms0": {
+  "fetched_at": "2026-12-31T19:12:08Z",
+  "elapsed_ms": 10440,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhjNXIcIqkR/?lqvp=cmdvYW1jdXIxNms0",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "partial",
+  "missing": [
+   "video_content"
+  ],
+  "raindrop_id": 1986131668,
+  "rid_source": "exact",
+  "text_chars": 1077,
+  "text_sha1": "b7aa260b4c9584f2c58ac10435f90b84224bfae8",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "instagram_relay_thumbnail_only",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "fail",
+    "reason": "instagram_relay_thumbnail_only"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "fail",
+    "reason": "instagram_relay_thumbnail_only"
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhjNXIcIqkR?lqvp=cmdvYW1jdXIxNms0",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/savvy_luvvvv/status/2138560793973260600?Ki=BSPxgWK_kH8kJ4gRMmo&s=12": {
+  "fetched_at": "2026-12-31T19:12:20Z",
+  "elapsed_ms": 11389,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/savvy_luvvvv/status/2138560793973260600?Ki=BSPxgWK_kH8kJ4gRMmo&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986135283,
+  "rid_source": "exact",
+  "text_chars": 637,
+  "text_sha1": "3ac202b9596e102a41d424011e8f68ac40446284",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "Hermes Agentの仕組みについて解説した、図解や説明文のあるページが映されている。 以下の内容が説明されている。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 18
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/savvy_luvvvv/status/2138560793973260600?Ki=BSPxgWK_kH8kJ4gRMmo",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/h_y_per/status/2138566267401585009?Ob=P-AUAJ3fR5HqKIGaSgg&s=12": {
+  "fetched_at": "2026-12-31T19:12:41Z",
+  "elapsed_ms": 20037,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/h_y_per/status/2138566267401585009?Ob=P-AUAJ3fR5HqKIGaSgg&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986135350,
+  "rid_source": "exact",
+  "text_chars": 503,
+  "text_sha1": "ff3857aafd698ad6f165ae6c2449d4ce81856700",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "Blenderを使用して室内を3Dモデリングしていく様子を映した画面です。音声はありません。 映像の内容は以下の通りです。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "silent",
+    "flagged": 0,
+    "duration_s": 352
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/h_y_per/status/2138566267401585009?Ob=P-AUAJ3fR5HqKIGaSgg",
+  "success": true,
+  "transcript_reason": "silent",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/proxyhikaru/status/2138263032958419402?R5=3OvEJ48Hke8MFXJhw2Y&s=12": {
+  "fetched_at": "2026-12-31T19:12:44Z",
+  "elapsed_ms": 3098,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/proxyhikaru/status/2138263032958419402?R5=3OvEJ48Hke8MFXJhw2Y&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986135708,
+  "rid_source": "exact",
+  "text_chars": 1373,
+  "text_sha1": "a6e8392b9db4f68fbb8cc7626bfdd894d3c7d1b6",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "Tim SweeneyとTiboによる、AIモデルの挙動や履歴記録の影響について言及したXでのやり取りが写っている。",
+  "image_reason": "",
+  "image_read": 2,
+  "image_total": 2,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/proxyhikaru/status/2138263032958419402?R5=3OvEJ48Hke8MFXJhw2Y",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/rmtatom/status/2138526118319706352?Ki=u0Ot7jSoPVRQDCfJFzk&s=12": {
+  "fetched_at": "2026-12-31T19:13:04Z",
+  "elapsed_ms": 18911,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/rmtatom/status/2138526118319706352?Ki=u0Ot7jSoPVRQDCfJFzk&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986139578,
+  "rid_source": "exact",
+  "text_chars": 1333,
+  "text_sha1": "00c9b79ad3f78a5da3e996ccc8d9e12da23aaad0",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "動画では、748Bパラメータを持つ大型AIモデル「DeepSeek」を、一般的な8GBのグラフィックカードを搭載した通常のゲーミングPC上で動作させることに成功したことが説明されています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/rmtatom/status/2138526118319706352?Ki=u0Ot7jSoPVRQDCfJFzk",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/chikaidev/status/2138471376877138117?WB=-AUxcKoqEibmyWTxB1w&s=12": {
+  "fetched_at": "2026-12-31T19:13:14Z",
+  "elapsed_ms": 9674,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/chikaidev/status/2138471376877138117?WB=-AUxcKoqEibmyWTxB1w&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986142868,
+  "rid_source": "exact",
+  "text_chars": 286,
+  "text_sha1": "f6ed463bba883ee85b13acf06c6b0060da99c391",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "FUSERアプリのホーム画面で、右下のプラスボタンから様々なAIモデルや設定を切り替えて新規チャットを開始する様子が映っています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/chikaidev/status/2138471376877138117?WB=-AUxcKoqEibmyWTxB1w",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/nagi_aiwatch/status/2138497011167191286?RO=-lAfgTieJ7oUqGzLRBQ&s=12": {
+  "fetched_at": "2026-12-31T19:13:38Z",
+  "elapsed_ms": 23344,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/nagi_aiwatch/status/2138497011167191286?RO=-lAfgTieJ7oUqGzLRBQ&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986143720,
+  "rid_source": "exact",
+  "text_chars": 4371,
+  "text_sha1": "07ff2113c54cf17a337723580f457e9536ea47aa",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "映画のようなクオリティの3Dアニメーションの背景に、3D素材や背景を構築して制作していく様子を捉えている。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 24
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/nagi_aiwatch/status/2138497011167191286?RO=-lAfgTieJ7oUqGzLRBQ",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/kenchiku_info/status/2138539322404213134?2A=0IT-O2f2bMJfLxoIcsY&s=12": {
+  "fetched_at": "2026-12-31T19:13:40Z",
+  "elapsed_ms": 1513,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/kenchiku_info/status/2138539322404213134?2A=0IT-O2f2bMJfLxoIcsY&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986143871,
+  "rid_source": "exact",
+  "text_chars": 8201,
+  "text_sha1": "35ae06ef68837f37d8390f5ed940d3e34cea5294",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/kenchiku_info/status/2138539322404213134?2A=0IT-O2f2bMJfLxoIcsY",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/shisyu_gaku/status/2138150531457757488?Yg=YLMm2Ot6-I8pHRolOBg&s=12": {
+  "fetched_at": "2026-12-31T19:13:42Z",
+  "elapsed_ms": 1217,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/shisyu_gaku/status/2138150531457757488?Yg=YLMm2Ot6-I8pHRolOBg&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986145498,
+  "rid_source": "exact",
+  "text_chars": 454,
+  "text_sha1": "fff84706e7b72a63b34e5c651e02952b84670ffc",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/shisyu_gaku/status/2138150531457757488?Yg=YLMm2Ot6-I8pHRolOBg",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/hinoki_kai_/status/2138633872967676350?Ki=G4r2ZVQ3ZvK03xtiLL0&s=12": {
+  "fetched_at": "2026-12-31T19:13:57Z",
+  "elapsed_ms": 14355,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/hinoki_kai_/status/2138633872967676350?Ki=G4r2ZVQ3ZvK03xtiLL0&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986167455,
+  "rid_source": "exact",
+  "text_chars": 1287,
+  "text_sha1": "099d7e6c03a035ea8136a1f07cbf88bcda5e7b1f",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "同じ「Opus 5.6」モデルを用いた「Claude Code App（桌面端）」と「Terminal（终端）」の2つの環境で同一のタスクを実行した際の出力結果を比較する内容です。",
+  "image_summary": "CLIとデスクトップにおける各機能・項目の内容ごとのデータ量を比較した表です。 中身、CLI、デスクトップの3列構成の表です。 行ごとの項目と数値は以下の通りです。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 1,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 11
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/hinoki_kai_/status/2138633872967676350?Ki=G4r2ZVQ3ZvK03xtiLL0",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
  }
 }
