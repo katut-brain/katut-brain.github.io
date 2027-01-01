@@ -1073,5 +1073,339 @@
   "attempt_seq": 2,
   "prior_success": false,
   "unique_success": false
+ },
+ "https://www.instagram.com/reel/DhceTDpyxBC/?hvrq=MTV4ZDc5cDZocmRjaQ==": {
+  "fetched_at": "2027-01-01T02:55:17Z",
+  "elapsed_ms": 14801,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhceTDpyxBC/?hvrq=MTV4ZDc5cDZocmRjaQ==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986647681,
+  "rid_source": "exact",
+  "text_chars": 698,
+  "text_sha1": "1bc0bd6531170c90d13acdeac69b843ba2de5c92",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "建築CGのレンダリングにおいて、カラーグレーディングがいかに仕上がりの印象を大きく変えるかを、加工前後の比較を通して紹介する動画です。 前半では、自然の中に佇む白い建物の外観が映し出されます。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 0,
+    "duration_s": 16
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhceTDpyxBC?hvrq=MTV4ZDc5cDZocmRjaQ==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/Dhmj8m-PEEY/?lqvp=dWhzZ3V0ZmtqMWpu": {
+  "fetched_at": "2027-01-01T02:56:29Z",
+  "elapsed_ms": 811,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/Dhmj8m-PEEY/?lqvp=dWhzZ3V0ZmtqMWpu",
+  "route": "instagram",
+  "ok": false,
+  "http_status": 429,
+  "depth": "none",
+  "missing": [
+   "fetch_failed"
+  ],
+  "raindrop_id": 1986660546,
+  "rid_source": "exact",
+  "text_chars": 0,
+  "text_sha1": "",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "HTTP 429",
+  "fail_reason": "instagram_http_429",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/Dhmj8m-PEEY?lqvp=dWhzZ3V0ZmtqMWpu",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://www.instagram.com/reel/DhlRmdwABgx/?lqvp=MTd0ZDl2MnhmaW5lcA==": {
+  "fetched_at": "2027-01-01T02:56:30Z",
+  "elapsed_ms": 551,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhlRmdwABgx/?lqvp=MTd0ZDl2MnhmaW5lcA==",
+  "route": "instagram",
+  "ok": false,
+  "http_status": 429,
+  "depth": "none",
+  "missing": [
+   "fetch_failed"
+  ],
+  "raindrop_id": 1986661841,
+  "rid_source": "exact",
+  "text_chars": 0,
+  "text_sha1": "",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "HTTP 429",
+  "fail_reason": "instagram_http_429",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhlRmdwABgx?lqvp=MTd0ZDl2MnhmaW5lcA==",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/tokei389950/status/2138765921334575183?Ow=2OukmzaIl5pFgOg3d2Q&s=12": {
+  "fetched_at": "2027-01-01T02:55:30Z",
+  "elapsed_ms": 8920,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/tokei389950/status/2138765921334575183?Ow=2OukmzaIl5pFgOg3d2Q&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986652424,
+  "rid_source": "exact",
+  "text_chars": 11309,
+  "text_sha1": "a668e7ce96d36a66289fe5f9514525d88b5cc1de",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 20,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "図表のつくりかたをテーマに、フローチャートや表の効果的なレイアウト、改善例を解説した4枚の画像です。 1枚目（表紙画像）： - 中央に「4」という数字と「図表をつくる」という見出しが配置されています。",
+  "image_reason": "",
+  "image_read": 4,
+  "image_total": 20,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/tokei389950/status/2138765921334575183?Ow=2OukmzaIl5pFgOg3d2Q",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/communismharuh1/status/2138540844055675324?EC=JJztptcFoovgNm8GGgI&s=12": {
+  "fetched_at": "2027-01-01T02:55:35Z",
+  "elapsed_ms": 4232,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/communismharuh1/status/2138540844055675324?EC=JJztptcFoovgNm8GGgI&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1986720131,
+  "rid_source": "exact",
+  "text_chars": 2217,
+  "text_sha1": "854ba4f098d29939a17a56e253b37d5c79db282c",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 4,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "SNS投稿に添付された4枚の画像で、Seabornライブラリを使用した様々な統計データの可視化グラフの出力結果が示されています。以下の通りです。",
+  "image_reason": "",
+  "image_read": 4,
+  "image_total": 4,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/communismharuh1/status/2138540844055675324?EC=JJztptcFoovgNm8GGgI",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
  }
 }
