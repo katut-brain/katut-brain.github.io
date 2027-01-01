@@ -82,7 +82,7 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
 <div class="wrap">
   <a class="back" href="../index.html">← 戻る</a>
   <h1>2027-01-01 の振り返り</h1>
-  <div class="meta">大晦日の保存16件。主役はClaudeとBlenderで3Dをつくる話・元日の朝の保存5件。主役は研究や作品を「伝わる見た目」に仕上げる道具</div>
+  <div class="meta">大晦日の保存16件。主役はClaudeとBlenderで3Dをつくる話・元日の朝の保存5件。主役は研究や作品を「伝わる見た目」に仕上げる道具・AIに建築の「周り」を作らせる日。添景・3Dスキル・写真合成と・使う側の環境づくりまで9件</div>
 
   <section class="summary">
     <h2>まとめ</h2>
@@ -95,6 +95,8 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
     </ul>
     <div class="q"><b>次に考える問い：</b>AIが建てた3Dが「正しい」ことを、レンダーの見た目以外の何で測るか？</div>
   <p>追記 01/01 11:57 JST: 元日の朝に足された5件では、作った中身をどう見せれば伝わるかが目立つ。名古屋大学の図表の作法、論文グラフを助けるAI Skills、建築CGのカラーグレーディング比較は、研究と建築表現をまたいで「仕上げの段階で何を変えるか」を扱っている。「知る」だけでなく「作りたい」側にすぐ使える材料で、Blender周辺の関心は今週も続いている。2件のリールは今回は中身を取得できなかった。</p>
+<p>追記 01/02 04:17 JST: 今日の保存を貫くのは「AIの出来は、モデルの外に何を用意するかで決まる」という問い意識。同じOpus 5.6でも使う画面で結果が変わるという比較、3D専用のスキル集、周辺住宅の添景を作る仕組み、思考の原則の明文化は、どれも頼み方の一言より、素材・道具・手順の側を整える話になっている。建築の側でも、添景や地図の3Dタイル、写真への合成と、主役の建物より「周り」をどう立ち上げるかに目が向いていた。</p>
+<p>追記 01/02 04:17 JST: 活性化したのは「作りたい」軸。AIと3Dを掛け合わせる保存は今週7日続いていて、単発の流行追いより、自分の制作に組み込もうとする関心として育っている。日付をまたいだ深夜の保存3件を含む。</p>
 </section>
 
   <h2>🔎 深掘り（関連記事）</h2>
@@ -103,6 +105,7 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
     <ul class="ilist">
       <li><a href="https://arxiv.org/html/2606.01057v1" target="_blank" rel="noopener"><b>3DCodeBench（コードによる手続き的3Dモデリングの評価）</b></a> <span>→ エラー文を返して再試行すると実行成功率は約0.70から0.97に上がるが、動いた後の形の質は改善しにくく、部品が浮く・離れる問題が残る。「動く」と「形が正しい」は別に点検する必要がある。</span></li>
     <li><a href="https://ashbi.kyoto-u.ac.jp/cms/wp-content/uploads/ASHBi_KAKENHI2019_02-Ono.pdf" target="_blank" rel="noopener"><b>科研費研究計画調書のグラフィックデザイン（京都大学ASHBi・小野英理）</b></a> <span>→ 順番は「伝えるメッセージ→構図→作図」。見た目だけを直しても、何が仮説かが分からなければ読み手に想像を強いる。グラフ用のAIに頼む前に決めるのはこの1点目。</span></li>
+<li><a href="https://developers.openai.com/ko-KR/blog/architectural-visualization-with-astra" target="_blank" rel="noopener"><b>Astraで建築ビジュアライゼーション（OpenAI開発者ブログ）</b></a> <span>→ 最初に細部を指定し尽くすより、プレビューを見て次の具体的な指示を出す方が進んだという事例。モデリング前に平面図を確認し、テクスチャなし表示で形を点検する手順は建築課題にも移せる。</span></li>
 </ul>
     <div class="ntag">PLATEAUをブラウザで動かす</div>
     <ul class="ilist">
@@ -282,7 +285,75 @@ footer { color: var(--ter); font-size: 11px; margin-top: 40px; opacity: .8; }
     </div>
 </div>
 
-<!-- run-timing schema=v2 status=complete target=2027-01-01 run_id=54ebdf20 saves=5 step1_s=9 step2_s=11 step2_5_s=2 step3_s=5 step4_s=101 step4_5_s=57 step5_s=0 step7_s=2 total_s=187 -->
+
+<h2>➕ 追記（01/02 04:17 JST）</h2>
+<div class="cards">
+<div class="vcard">
+      <a class="vlink" href="https://x.com/nano515yu/status/2138933614935261603?wN=nCwfd07hgUVAC1V7xWM&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://jf.x.com/images/media-preview/2138933614935261603" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">AIで日本の周辺住宅の添景を100棟</div><div class="vdesc">4日かけて建築パース用の住宅添景を生成する仕組みを作り、まず100棟が完成。VR用より少し重いが建築モデリングにはめ込むには十分という手応えで、画像には平屋の和風から2階建て洋風まで屋根や外壁の違う模型が並ぶ。</div><div class="vsaved">保存 1/1 23:25</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/nano515yu/status/2138933614935261603?wN=nCwfd07hgUVAC1V7xWM&amp;s=12" data-title="AIで日本の周辺住宅の添景を100棟" data-rid="1987135613">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://x.com/mugen_drift/status/2138866809675583619?AN=43EsnBk_dNiLDucRtXI&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://pbs.twimg.com/card_img/2138196249870225408/RQbPQ09g?format=jpg&amp;name=medium" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">AI×Blenderの「プラスチック感」を消す4つのGitHub</div><div class="vdesc">投稿の紹介は、28スキル・45ツールで材質・リグ・カメラワーク・自動品質チェックまで扱うBlender Agent Skills、NVlabsのNanolize（実験でトークン68.7%減・費用53.2%減）、MengTo Skills、630の映像スタイル集。4本で累計2.8万Star。</div><div class="vsaved">保存 1/1 23:26</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/mugen_drift/status/2138866809675583619?AN=43EsnBk_dNiLDucRtXI&amp;s=12" data-title="AI×Blenderの「プラスチック感」を消す4つのGitHub" data-rid="1987135660">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/Dhm5bY9IJlE/?cnvx=eWt2YWdqNzdvZ2Ro" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-2.cdninstagram.com/v/t51.82787-15/985192823_18665349571001397_6864146022108448142_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=rybzoJn8q3gQ7kNvwFMKDOt&amp;_nc_oc=Adq4QvgqEn9uL8XMDXqptUjlNA7tdGvqnt-Eb71wMwQSA0x_x2ixPLnwvHpXS0ZjSW0&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-2.cdninstagram.com&amp;_nc_gid=Ku8zEA49VXPZo57OOoHJXw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUOAAAA&amp;oh=00_AQYrJJZOJ4Gi3bPVLye_zRUtIx8I7NbIoYdo1v5rN8bCMA&amp;oe=6B3D8FD7" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">Googleの3Dタイルを「実写」へ</div><div class="vdesc">「google tiles to real」の一言つき。映像は雪の残る山を背にした環状の建物で、馬車が横切り、石のアーチ越しに犬が走り、夜は雪の中を灯りが通る。地図由来の立体が暮らしの気配をもつ情景になる。</div><div class="vsaved">保存 1/2 01:43</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/Dhm5bY9IJlE/?cnvx=eWt2YWdqNzdvZ2Ro" data-title="Googleの3Dタイルを「実写」へ" data-rid="1987260440">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DgC_fqaIkqH/?knvt=dHc5cWcxMzNqYzk=" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-1.cdninstagram.com/v/t15.5256-10/902309244_2244704922747130_427233043871286718_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=105&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=iyGSaqKOKosQ7kNvwG3e9h4&amp;_nc_oc=Adr59nmaQzpSsWUMo_iW4PB3bayBrXsM29ZVNmbBgoLMPUF_VfJghntbaMXsM0v1wEg&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-1.cdninstagram.com&amp;_nc_gid=6FBGE35CB4zWO54L3Thzzw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUEAAAA&amp;oh=00_AQYhTrQclSIwbG0DQDqeTAHTaxtHTfW5T3dmaifmtZEk9g&amp;oe=6B3DD03B" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">2Dで描いて3Dで見る「Vorform」</div><div class="vdesc">建物を2Dで描くと3Dで確認でき、自作モデルの読み込みも可能。映像の手順は、自分の写真をカメラの背景に設定し、3Dビューで位置を合わせて「レンダリング」を押すだけの写真合成。</div><div class="vsaved">保存 1/2 02:57</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DgC_fqaIkqH/?knvt=dHc5cWcxMzNqYzk=" data-title="2Dで描いて3Dで見る「Vorform」" data-rid="1987321608">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/Dhf4dQPuYp5/?avpt=MTg0NGlmZDd0MDkydA==" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-cph2-1.cdninstagram.com/v/t51.82787-15/958126864_18447035965182601_324476159082877007_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=111&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=21JSvh2CKs0Q7kNvwHskItX&amp;_nc_oc=Adp_YIkLMzODFeDHCQI6-FT7smt43ly9cH38M_4Gcbtt44k49XFiayY7RtLbrJJgrNU&amp;_nc_zt=23&amp;_nc_ht=scontent-cph2-1.cdninstagram.com&amp;_nc_gid=vIS2y97jzZF0G0Xqol_rcQ&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUEAAAA&amp;oh=00_AQYAh8s89VhPHLm0lOfP9MYGWQhMi62IY2Q_Dv9QXUOmuA&amp;oe=6B3DB5B2" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">建築学生向けの図面・CAD素材サイト</div><div class="vdesc">CADブロックや施工図などの資料を配るサイトを紹介する短い動画。キャプションは「DPC（建築の防湿層）はDPIみたいなもの？」という学生らしい小ネタで、firstinarchitectureを挙げている。</div><div class="vsaved">保存 1/2 02:57</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/Dhf4dQPuYp5/?avpt=MTg0NGlmZDd0MDkydA==" data-title="建築学生向けの図面・CAD素材サイト" data-rid="1987321702">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DhmvDb3toLU/?lqvp=MTZ5NnQwdDM1YmRs" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra3-2.cdninstagram.com/v/t51.82787-15/983239393_29906649645618681_8221212846847911273_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=107&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=5vsj3TEqHBcQ7kNvwGrk0gH&amp;_nc_oc=Adr0DlP1TjtVfM3_nD7RJenmq3gFBcaJsYZ2qwbPxDuRlDrWlZ__QtXI3nb1wlwLvVA&amp;_nc_zt=23&amp;_nc_ht=scontent-fra3-2.cdninstagram.com&amp;_nc_gid=b5IhRMLdFApUQBJXD_mN9w&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUMAAAA&amp;oh=00_AQberOEIO6vrZyjBQmfZEkHg7V4V_nJYkIzhJtQt_d8N5Q&amp;oe=6B3D136F" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">ゲーム衣装の装飾はUVで軽くリアルに</div><div class="vdesc">今回は動画の内容を取得できなかった。表紙には「ゲーム衣装制作 装飾はUVで軽くリアルに」の文字とBlenderやAIらしきアイコンがあり、デニムの縫い目のような細部を軽いデータで見せる話とみられる。※動画の内容は未取得</div><div class="vsaved">保存 1/1 13:09</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhmvDb3toLU/?lqvp=MTZ5NnQwdDM1YmRs" data-title="ゲーム衣装の装飾はUVで軽くリアルに" data-rid="1986798145">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://x.com/gagarot200/status/2138895246612390302?P7=F8h6TW-54BPuU4oT41k&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://jf.x.com/images/media-preview/2138895246612390302" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">Claude CodeとCodexの前に固めたい思考の原則10選</div><div class="vdesc">第一原理、逆転思考、二次的思考、オッカムとハンロンの剃刀、ベイズ更新、バイアス点検、推論のはしご、思考実験、システム思考、知的謙虚さの10個。逆転思考では「失敗した」と仮定して原因を逆算し、防御策を先に作る。</div><div class="vsaved">保存 1/1 23:23</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/gagarot200/status/2138895246612390302?P7=F8h6TW-54BPuU4oT41k&amp;s=12" data-title="Claude CodeとCodexの前に固めたい思考の原則10選" data-rid="1987134298">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://x.com/asher_0210/status/2138477937720725972?WB=6uMQzOuv_5hdkhrT2JA&amp;s=12" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://jf.x.com/images/media-preview/2138477937720725972" onerror="this.remove()"><span class="ph">X</span></div>
+        <div class="vbody"><div class="vtitle">同じOpus 5.6でもデスクトップ版と端末版で出来が違う</div><div class="vdesc">ヘリから雪山に飛び降りるスノーボーダーという同じ課題で、左がClaude Codeのデスクトップ版、右が端末版。投稿者いわく「知らなければ左が無料版、右が有料版に見える」ほどの差。1件の比較例。</div><div class="vsaved">保存 1/1 23:26</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://x.com/asher_0210/status/2138477937720725972?WB=6uMQzOuv_5hdkhrT2JA&amp;s=12" data-title="同じOpus 5.6でもデスクトップ版と端末版で出来が違う" data-rid="1987136058">💬 AIと話す</button>
+    </div>
+<div class="vcard">
+      <a class="vlink" href="https://www.instagram.com/reel/DhptCB4KRsV/?bqrl=ajV4dm04Y3Jua2F3" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://scontent-fra9-1.cdninstagram.com/v/t51.82787-15/983075543_17989582958960855_5075833098563805767_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=lQcbuuxEGDYQ7kNvwHD7x-l&amp;_nc_oc=AdpWx7Fgu523aMJv6-IJY7wukVI0SkwdQT3Ivtb_3hMg1CDOJoKeeBafAhyAq8rsNrg&amp;_nc_zt=23&amp;_nc_ht=scontent-fra9-1.cdninstagram.com&amp;_nc_gid=ANcHKA3J_u0SYFO7I889Iw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUEAAAA&amp;oh=00_AQaa5mMIBpXmVaOjP61QdlTNJcd0KKoFLaA02ev6DU3Tag&amp;oe=6B3D72EF" onerror="this.remove()"><span class="ph">Instagram</span></div>
+        <div class="vbody"><div class="vtitle">Claude CodeでMacが疲れないための3つの設定</div><div class="vdesc">コードと.claudeフォルダをSpotlightの対象から外す、残ったChromeとシミュレータを終了する（メモリ15〜25GBを使う例）、古いビルドとAIの一時ファイルを掃除する（98GB空いた例、空きの目安60〜80GB）。まず何も変えない診断から。</div><div class="vsaved">保存 1/1 23:27</div></div>
+      </a>
+      <button class="deepdive" onclick="openChat(this)" data-url="https://www.instagram.com/reel/DhptCB4KRsV/?bqrl=ajV4dm04Y3Jua2F3" data-title="Claude CodeでMacが疲れないための3つの設定" data-rid="1987136368">💬 AIと話す</button>
+    </div>
+</div>
+
+<!-- run-timing schema=v2 status=complete target=2027-01-01 run_id=b600240b saves=9 step1_s=12 step2_s=16 step2_5_s=102 step3_s=7 step4_s=259 step4_5_s=50 step5_s=4 step7_s=7 total_s=457 -->
 </footer>
 </div>
 <script>

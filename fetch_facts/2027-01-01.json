@@ -1407,5 +1407,955 @@
   "attempt_seq": 1,
   "prior_success": false,
   "unique_success": true
+ },
+ "https://x.com/hayashimon1/status/2129555932346712418?a=aMEZQCIcnjFqS5o_fl4&s=12": {
+  "fetched_at": "2027-01-01T19:10:54Z",
+  "elapsed_ms": 18327,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/hayashimon1/status/2129555932346712418?a=aMEZQCIcnjFqS5o_fl4&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1958605097,
+  "rid_source": "exact",
+  "text_chars": 427,
+  "text_sha1": "e34ff867fc2758ea88755beb483381d21fcd5d7d",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "ヘッドホンが置いてある部屋の中で音楽が流れている様子が映っている。 この動画は、スタイリッシュなデザインのヘッドホンと、ヘッドホンが置かれている部屋が映し出されています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 20
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/hayashimon1/status/2129555932346712418?a=aMEZQCIcnjFqS5o_fl4",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/kogugamedev/status/2132394073487212583?a=hkwCVp_DlofKZB2Qz4M&s=12": {
+  "fetched_at": "2027-01-01T19:11:36Z",
+  "elapsed_ms": 41039,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/kogugamedev/status/2132394073487212583?a=hkwCVp_DlofKZB2Qz4M&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1966648359,
+  "rid_source": "exact",
+  "text_chars": 1564,
+  "text_sha1": "582ef8436b60ac23e63cd3c49dd431e62aedd4e3",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 4,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "3Dテクスチャ生成ソフトウェアであるSubstance 3D Samplerの画面操作を通じて、マテリアルの編集機能が実演されている。",
+  "image_summary": "1枚目は、コンクリートブロックのテクスチャ素材が直方体に適用されて表示されているプレビュー画面の画像です。",
+  "image_reason": "",
+  "image_read": 4,
+  "image_total": 4,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 12,
+    "duration_s": 249
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/kogugamedev/status/2132394073487212583?a=hkwCVp_DlofKZB2Qz4M",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/tetumemo/status/2117731048104861968?a=l4qvmDxX44hmBTRSlGQ&s=12": {
+  "fetched_at": "2027-01-01T19:11:47Z",
+  "elapsed_ms": 10441,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/tetumemo/status/2117731048104861968?a=l4qvmDxX44hmBTRSlGQ&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1912810955,
+  "rid_source": "exact",
+  "text_chars": 3901,
+  "text_sha1": "ab8e600c0a333e690075819d84b8b32b4697ae95",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "この画像は、複数の秘書AIと1つの常駐Macを連携させ、共通の台帳を用いて効率的に作業を進める体制の全体像を表した図解です。 「秘書は複数、部下と台帳は共通」というタイトルの図解。",
+  "image_reason": "",
+  "image_read": 1,
+  "image_total": 2,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/tetumemo/status/2117731048104861968?a=l4qvmDxX44hmBTRSlGQ",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/igz0/status/2117645588754014494?a=CgZtlLuJhLHaFCDi0Jo&s=12": {
+  "fetched_at": "2027-01-01T19:12:02Z",
+  "elapsed_ms": 14257,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/igz0/status/2117645588754014494?a=CgZtlLuJhLHaFCDi0Jo&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1913085176,
+  "rid_source": "exact",
+  "text_chars": 2816,
+  "text_sha1": "2b9c18f6ac7861a0a9bdfd1c2c58d691e032b799",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 3,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "西本願寺の宿・聞法会館の料金、食事、客室詳細やアメニティを案内するWebサイトのスクリーンショット3点です。",
+  "image_reason": "",
+  "image_read": 3,
+  "image_total": 4,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://x.com/igz0/status/2117645588754014494?a=CgZtlLuJhLHaFCDi0Jo",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/oikon48/status/2118085586859053565?a=Tnp_Fjqak2ctwpLZOBk&s=12": {
+  "fetched_at": "2027-01-01T19:12:14Z",
+  "elapsed_ms": 11003,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/oikon48/status/2118085586859053565?a=Tnp_Fjqak2ctwpLZOBk&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1914559690,
+  "rid_source": "exact",
+  "text_chars": 393,
+  "text_sha1": "dcc5675660db783202af78b695aeba0a8d4052ab",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "Claudeアプリ内からPCのストレージ使用状況を確認し、古いタスクやワークツリーを削除して空き容量を増やす手順を説明しています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 16
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/oikon48/status/2118085586859053565?a=Tnp_Fjqak2ctwpLZOBk",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhmvDb3toLU/?lqvp=MTZ5NnQwdDM1YmRs": {
+  "fetched_at": "2027-01-01T19:14:51Z",
+  "elapsed_ms": 745,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhmvDb3toLU/?lqvp=MTZ5NnQwdDM1YmRs",
+  "route": "instagram",
+  "ok": false,
+  "http_status": null,
+  "depth": "none",
+  "missing": [
+   "fetch_failed"
+  ],
+  "raindrop_id": 1986798145,
+  "rid_source": "exact",
+  "text_chars": 0,
+  "text_sha1": "",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": null,
+  "image_total": null,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "og:meta無し（JS殻/ログイン壁の可能性）",
+  "fail_reason": "instagram_no_og_meta",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": ""
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhmvDb3toLU?lqvp=MTZ5NnQwdDM1YmRs",
+  "success": false,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": false
+ },
+ "https://x.com/gagarot200/status/2138895246612390302?P7=F8h6TW-54BPuU4oT41k&s=12": {
+  "fetched_at": "2027-01-01T19:12:35Z",
+  "elapsed_ms": 8917,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/gagarot200/status/2138895246612390302?P7=F8h6TW-54BPuU4oT41k&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1987134298,
+  "rid_source": "exact",
+  "text_chars": 3722,
+  "text_sha1": "cdde53587039337b29922cc43571c4ee056c34b5",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 10,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "思考の技術と判断力を高める10の思考法を解説する実践ガイドの構成資料全4ページ。（77字） 以下は各画像の内容です。",
+  "image_reason": "",
+  "image_read": 4,
+  "image_total": 10,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/gagarot200/status/2138895246612390302?P7=F8h6TW-54BPuU4oT41k",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/nano515yu/status/2138933614935261603?wN=nCwfd07hgUVAC1V7xWM&s=12": {
+  "fetched_at": "2027-01-01T19:12:41Z",
+  "elapsed_ms": 4912,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/nano515yu/status/2138933614935261603?wN=nCwfd07hgUVAC1V7xWM&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1987135613,
+  "rid_source": "exact",
+  "text_chars": 480,
+  "text_sha1": "42f70139216b2ee1140196ef6bba39c84069330d",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 7,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "1枚目の画像は、さまざまな建築模型が整然と並べられた俯瞰図で、住宅や建物のバリエーションを網羅的に伝えている。",
+  "image_reason": "",
+  "image_read": 4,
+  "image_total": 7,
+  "video_model": "",
+  "image_model": "gemini-3.5-flash-lite",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/nano515yu/status/2138933614935261603?wN=nCwfd07hgUVAC1V7xWM",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/mugen_drift/status/2138866809675583619?AN=43EsnBk_dNiLDucRtXI&s=12": {
+  "fetched_at": "2027-01-01T19:12:44Z",
+  "elapsed_ms": 2508,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/mugen_drift/status/2138866809675583619?AN=43EsnBk_dNiLDucRtXI&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1987135660,
+  "rid_source": "exact",
+  "text_chars": 8770,
+  "text_sha1": "dd87c0c8b8db028f666b67c4d373c5c7107a0031",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/mugen_drift/status/2138866809675583619?AN=43EsnBk_dNiLDucRtXI",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/asher_0210/status/2138477937720725972?WB=6uMQzOuv_5hdkhrT2JA&s=12": {
+  "fetched_at": "2027-01-01T19:12:55Z",
+  "elapsed_ms": 9860,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/asher_0210/status/2138477937720725972?WB=6uMQzOuv_5hdkhrT2JA&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1987136058,
+  "rid_source": "exact",
+  "text_chars": 371,
+  "text_sha1": "9d0196f0ae884504e7d3396dee112fa2d5fc33d5",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "動画では、同じ「Opus 5.6」というモデルを、左側では「Claude Code App（桌面端）」、右側では「Terminal（終端）」の異なる環境で実行し、同じタスク処理を比較しています。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": ""
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 11
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/asher_0210/status/2138477937720725972?WB=6uMQzOuv_5hdkhrT2JA",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DhptCB4KRsV/?bqrl=ajV4dm04Y3Jua2F3": {
+  "fetched_at": "2027-01-01T19:13:19Z",
+  "elapsed_ms": 24075,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhptCB4KRsV/?bqrl=ajV4dm04Y3Jua2F3",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1987136368,
+  "rid_source": "exact",
+  "text_chars": 1117,
+  "text_sha1": "274b4dc8c4824bd3ec1accb50bd84ecbf6fc9b27",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "Claude Codeを使用してMacのSSDやメモリの負担を軽減し、寿命を守るための3つの防御設定について説明する動画。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 0,
+    "duration_s": 89
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhptCB4KRsV?bqrl=ajV4dm04Y3Jua2F3",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/Dhm5bY9IJlE/?cnvx=eWt2YWdqNzdvZ2Ro": {
+  "fetched_at": "2027-01-01T19:13:36Z",
+  "elapsed_ms": 15494,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/Dhm5bY9IJlE/?cnvx=eWt2YWdqNzdvZ2Ro",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1987260440,
+  "rid_source": "exact",
+  "text_chars": 478,
+  "text_sha1": "25f05ec5ee44830f69268c1d9adc945a24df9259",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "雪が少し積もった牧歌的な風景の中に佇む美しい建築物や、馬車、そこで暮らす様子を描いた動画です。 以下の通りです。 0:00~0:03 雪が少し積もった山を背にして佇む環状の建物の映像です。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 1,
+    "duration_s": 27
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/Dhm5bY9IJlE?cnvx=eWt2YWdqNzdvZ2Ro",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/DgC_fqaIkqH/?knvt=dHc5cWcxMzNqYzk=": {
+  "fetched_at": "2027-01-01T19:15:25Z",
+  "elapsed_ms": 12803,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DgC_fqaIkqH/?knvt=dHc5cWcxMzNqYzk=",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1987321608,
+  "rid_source": "exact",
+  "text_chars": 366,
+  "text_sha1": "0654fc3912b5100f06bec5ce63f27953f94172e2",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "動画では、話者が3Dモデルを写真にレンダリングする方法について説明しており、画面にはその手順が映し出されています。 まず、指定されたウェブサイトを開き、カメラの背景写真に自分の写真を設定します。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 0,
+    "duration_s": 12
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DgC_fqaIkqH?knvt=dHc5cWcxMzNqYzk=",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://www.instagram.com/reel/Dhf4dQPuYp5/?avpt=MTg0NGlmZDd0MDkydA==": {
+  "fetched_at": "2027-01-01T19:16:01Z",
+  "elapsed_ms": 14646,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/Dhf4dQPuYp5/?avpt=MTg0NGlmZDd0MDkydA==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1987321702,
+  "rid_source": "exact",
+  "text_chars": 294,
+  "text_sha1": "ff26320f274e4056eeff3046518d15235ec9977b",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "建築学生向けのウェブサイトを紹介する動画で、CADブロックや施工図などのリソースを提供するウェブサイトを紹介している。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 0,
+    "duration_s": 20
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/Dhf4dQPuYp5?avpt=MTg0NGlmZDd0MDkydA==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 2,
+  "prior_success": false,
+  "unique_success": true
  }
 }
