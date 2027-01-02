@@ -1,0 +1,136 @@
+{
+ "https://www.instagram.com/reel/DhhtktJBAZt/?evlk=MW1pOGI3eG1tZTcycQ==": {
+  "fetched_at": "2027-01-02T07:55:12Z",
+  "elapsed_ms": 16201,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://www.instagram.com/reel/DhhtktJBAZt/?evlk=MW1pOGI3eG1tZTcycQ==",
+  "route": "instagram",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1987773912,
+  "rid_source": "exact",
+  "text_chars": 489,
+  "text_sha1": "8979d7656bc06d9e8fc8c99b1efcc860dd4a1c4e",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 1,
+  "has_video": true,
+  "video_understood": true,
+  "video_summary": "Claude Codeの無料プラグインである「Mobile Agent Testers」を使用して、20代以上の仮想スマホで同時にアプリをテストし、バグを自動で見つける機能について解説している。",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": null,
+  "video_model": "gemini-3.5-flash-lite",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "",
+  "fetch_chain_tried": "",
+  "x_primary_skipped": "",
+  "x_primary_reason": "",
+  "stages": {
+   "download": {
+    "status": "ok",
+    "reason": "local"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "gemini_native"
+   },
+   "transcription": {
+    "status": "ok",
+    "reason": "",
+    "flagged": 0,
+    "duration_s": 43
+   },
+   "understanding": {
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "unique_url": "https://instagram.com/reel/DhhtktJBAZt?evlk=MW1pOGI3eG1tZTcycQ==",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ },
+ "https://x.com/imas_silver/status/2138916476153426253?wN=dlYvH1dp-uIwDptA0g4&s=12": {
+  "fetched_at": "2027-01-02T07:55:14Z",
+  "elapsed_ms": 1424,
+  "fetcher_version": "2026-12-25.1",
+  "url": "https://x.com/imas_silver/status/2138916476153426253?wN=dlYvH1dp-uIwDptA0g4&s=12",
+  "route": "x",
+  "ok": true,
+  "http_status": null,
+  "depth": "full",
+  "missing": [],
+  "raindrop_id": 1987839590,
+  "rid_source": "exact",
+  "text_chars": 410,
+  "text_sha1": "bfc58f93b08c7f8f78ece162d41fd87cc06dfe72",
+  "body_chars": null,
+  "desc_chars": null,
+  "body_truncated": null,
+  "image_count": 0,
+  "has_video": false,
+  "video_understood": false,
+  "video_summary": "",
+  "image_summary": "",
+  "image_reason": "",
+  "image_read": 0,
+  "image_total": 0,
+  "video_model": "",
+  "image_model": "",
+  "primary_skipped": false,
+  "primary_reason": "",
+  "fallback_reason": "",
+  "deadline_skipped": [],
+  "video_reason": "",
+  "video_reason_detail": "",
+  "reason": "",
+  "fail_reason": "",
+  "fetched_via": "fetch_chain",
+  "fetch_chain_tried": "x_fxtwitter:ok",
+  "x_primary_skipped": "x_grokbot",
+  "x_primary_reason": "missing:GROKBOT_WEBHOOK_URL",
+  "stages": {
+   "download": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "frames": {
+    "status": "skipped",
+    "reason": "no_video"
+   },
+   "transcription": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "understanding": {
+    "status": "skipped",
+    "reason": "no_media"
+   },
+   "quote": {
+    "status": "skipped",
+    "reason": "no_quote"
+   }
+  },
+  "unique_url": "https://x.com/imas_silver/status/2138916476153426253?wN=dlYvH1dp-uIwDptA0g4",
+  "success": true,
+  "transcript_reason": "",
+  "attempt_seq": 1,
+  "prior_success": false,
+  "unique_success": true
+ }
+}
